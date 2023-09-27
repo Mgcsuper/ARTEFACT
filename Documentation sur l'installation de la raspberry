@@ -1,1 +1,27 @@
+-Installation de wsl sur nos machines personnelles.
 
+-Installation de Raspberrypi Imager du site web:
+https://www.raspberrypi.com/software/
+
+-Choix de l'os: RASPBERRY PI OS LITE (64-BIT) 
+-Paramètres que nous avons régler dans le "storage":
+    -hostname: turtlepi.local
+    -Enable ssh: nous avons utilisé une authentification par mot de passe.
+    -username: ikmarama
+    -on a aussi configuré le "wireless LAN" avec le routeur "belkin.6cc avec FR(France) comme le pays de la connection à Wireless Lan
+    -local settings: Europe/France
+
+Pour ouvrir la RPI depuis le terminal:
+ssh ikmarama@robotpi-18.enst.fr
+
+Sur le terminal:
+-On installe le git sur la RPI.
+
+Les commandes à écrire:
+sudo apt update
+sudo apt install git
+
+Pour s'assurer que c'est bien installé:
+sudo mkdir /repo
+cd /
+ls 
