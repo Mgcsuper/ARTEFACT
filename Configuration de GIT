@@ -1,0 +1,22 @@
+-Configuration des clés SSH publiques et privées sur les machines personnelles. (je vais détailler les commandes)
+
+-Ajout de la clé SSH publique sur notre espace GIT.
+     -Cliquer sur l'icone de l'image.
+     -Preferences.
+     -SSH keys.
+     -Ajout de la clé publique à mes clés.
+
+-Création d'un fichier nommé projet_artefact (On doit éviter d'utiliser les espaces dans les noms car ça peut créer des problèmes) où sauvegarder les documents du projet.
+
+-On clique sur clone (clone with SSH key) puis sur le terminal on écrit git clone lien_copié
+
+-Sur le terminal:
+cd teamd                #ouvrir le fichier teamd
+ls                      #voir les documents du fichier
+
+git status              #voir l'état des fichiers (s'ils sont à jour)
+(après tu exécutes les modifications que tu veux sur les documents)
+git add nom_du_fichier
+git status              #les dossiers modifiés vont paraître en vert
+git commit -m "message à écrire"
+git push
