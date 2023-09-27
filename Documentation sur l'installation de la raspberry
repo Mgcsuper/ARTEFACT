@@ -26,4 +26,5 @@ sudo mkdir /repo
 cd /
 ls 
 
-Une fois qu'on trouve repo dans la liste des fichiers, c'est bon!
+Une fois qu'on trouve repo dans la liste des fichiers, c'est bon! 
+Démarche trouvée dans https://www.geeksforgeeks.org/how-to-install-git-on-raspberry-pi/amp/
