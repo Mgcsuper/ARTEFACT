@@ -20,3 +20,5 @@ git add nom_du_fichier
 git status              #les dossiers modifiés vont paraître en vert
 git commit -m "message à écrire"
 git push
+
+nano nom_du_fichier (ouvre dans le fichier et permet sa modification directement du terminal)
