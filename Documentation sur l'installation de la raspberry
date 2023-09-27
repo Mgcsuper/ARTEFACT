@@ -25,3 +25,5 @@ Pour s'assurer que c'est bien installé:
 sudo mkdir /repo
 cd /
 ls 
+
+Une fois qu'on trouve repo dans la liste des fichiers, c'est bon!
