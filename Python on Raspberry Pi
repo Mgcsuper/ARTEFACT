@@ -2,6 +2,7 @@ https://raspberrytips.com/top-python-libraries-rasbperry-pi/
 
 libraries that we can use in python to program:
 - gpiozero (c'est plus facile que RPI.GPIO)
+- https://gpiozero.readthedocs.io/en/stable/recipes.html
 
 Start with:
 https://raspberrytips.com/python-tutorial-raspberry-pi/
