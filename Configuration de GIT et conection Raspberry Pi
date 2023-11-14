@@ -24,3 +24,6 @@ git push
 nano nom_du_fichier (ouvre dans le fichier et permet sa modification directement du terminal)
 
 Pour plus de détails: https://philippes.ddns.net/documentation/Raspberry_pi/31%20Raspberry%20Git%20%20Github.pdf
+
+-pour se connecter à la Raspberry Pi il faut utiliser la commande :
+ssh ikmarama@robotpi-18.enst.fr
