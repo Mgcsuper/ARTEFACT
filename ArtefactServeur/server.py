@@ -29,6 +29,8 @@ def action():
         print("Serveur : Une requête non conforme a été envoyée au serveur.")
         return
     
+    print("Action réalisée")
+    
     if action == "up" :
         Moteur.Avancer(100, 0.1)
     elif action == "down" :

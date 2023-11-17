@@ -53,12 +53,3 @@ class MotorDriver():
     def Stop(self):
         pwm.setDutycycle(self.PWMA, 0)
         pwm.setDutycycle(self.PWMB, 0)
-
-
-Moteur = MotorDriver()
-
-Moteur.Avancer(100,2)
-Moteur.Tourner(1)
-Moteur.Reculer(50,4)
-Moteur.Tourner(0)
-Moteur.Stop()
