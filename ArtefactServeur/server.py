@@ -39,7 +39,8 @@ def action():
         Moteur.Tourner(0, 0.1)
     elif action == "right" :
         Moteur.Tourner(1, 0.1)
-    Moteur.Stop()
+    if action == "stop" :
+        Moteur.Stop()
          
     response.add_header("Access-Control-Allow-Origin", "*")
     print("Requête\taction="+action+"")

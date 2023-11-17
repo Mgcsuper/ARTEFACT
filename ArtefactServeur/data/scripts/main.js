@@ -32,6 +32,11 @@ document.addEventListener("keydown", function (event) {
         sendRequest("left");
 
     }
+
+    if (event.code == 'KeyP') {
+        sendRequest("stop");
+
+    }
 });
 
 document.addEventListener("keyup", function (event) {
