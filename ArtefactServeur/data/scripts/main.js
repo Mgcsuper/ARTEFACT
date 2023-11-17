@@ -37,6 +37,7 @@ document.addEventListener("keydown", function (event) {
         sendRequest("stop");
 
     }
+
 });
 
 document.addEventListener("keyup", function (event) {
@@ -52,6 +53,9 @@ document.addEventListener("keyup", function (event) {
     if (event.code == 'KeyA') {
         button_q.classList.remove("button-pressed");
     }
+
+    sendRequest("stop");
+
 
 });
 
