@@ -45,7 +45,7 @@ class MotorDriver():
             pwm.setLevel(self.AIN1, 0)
             pwm.setLevel(self.AIN2, 1)
 
-            pwm.setLevel(self.BIN1, 1)
+            pwm.setLevel(self.BIN1, 1) 
             pwm.setLevel(self.BIN2, 0)
         time.sleep(0.5)
 
