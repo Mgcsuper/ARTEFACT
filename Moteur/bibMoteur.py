@@ -31,7 +31,7 @@ class MotorDriver():
         pwm.setLevel(self.BIN2, 1)
         time.sleep(temps)
 
-    def Tourner(self, direction):
+    def Tourner(self, direction, temps):
         # direction == 1 sens trigo, sinon sens antitrigo
         pwm.setDutycycle(self.PWMB, 50)
         pwm.setDutycycle(self.PWMA, 50)
@@ -47,14 +47,12 @@ class MotorDriver():
 
             pwm.setLevel(self.BIN1, 1) 
             pwm.setLevel(self.BIN2, 0)
-        time.sleep(0.5)
+        time.sleep(temps)
 
 
     def Stop(self):
         pwm.setDutycycle(self.PWMA, 0)
         pwm.setDutycycle(self.PWMB, 0)
-        pwm.setLevel(self.AIN1, 0)
-        pwm.setLevel(self.AIN2, 0)
 
 
 Moteur = MotorDriver()
