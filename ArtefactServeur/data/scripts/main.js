@@ -47,11 +47,13 @@ document.addEventListener("keyup", function (event) {
     if (event.code == 'KeyA') {
         button_q.classList.remove("button-pressed");
     }
+
+    sendRequest("stop")
 });
 
 
 function sendRequest(action) {
-    const url = "http://robotpi-18.enst.fr:8080/action="+action;
+    const url = "http://robotpi-18.enst.fr:8080/action?action="+action;
   
     fetch(url, {
         method: "GET"
