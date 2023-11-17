@@ -1,5 +1,10 @@
 from bottle import *
 
+
+import sys
+sys.path.append("../Moteur/")
+from bibMoteur import *
+
 @get('/hello')
 def hello():
     return static_file("index.html", root='')
