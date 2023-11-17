@@ -51,7 +51,7 @@ document.addEventListener("keyup", function (event) {
 
 
 function sendRequest(action) {
-    const url = "http://localhost:8080/action?action="+action;
+    const url = "http://robotpi-18.enst.fr:8080/action="+action;
   
     fetch(url, {
         method: "GET"
