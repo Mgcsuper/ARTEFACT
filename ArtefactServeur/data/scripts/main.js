@@ -48,7 +48,6 @@ document.addEventListener("keyup", function (event) {
         button_q.classList.remove("button-pressed");
     }
 
-    sendRequest("stop")
 });
 
 
