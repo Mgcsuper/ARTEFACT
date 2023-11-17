@@ -1,5 +1,4 @@
 from bottle import *
-from hashlib import sha256
 
 @get('/hello')
 def hello():
@@ -13,28 +12,18 @@ def icone():
 def envoyerFichierDonnee(path):
     return static_file(path, root="data/")
 
-
 @get('/action')
 def action():
     try:
-        prenom = request.query["user"]
-        psw    = request.query["password"]
-        ll = request.query["llevel"]
-        rl = request.query["rlevel"]
+        action = request.query["action"]
     except:
         print("Serveur : Une requête non conforme a été envoyée au serveur.")
         return
         
-    
-    
-    if psw == "jmdm":
-        print("Serveur : Bonjour, {} !".format(prenom))
-        with open("history.log", 'a') as f:
-            f.write("Requête\tuser="+prenom+"\taction=("+ll+","+rl+")\n")
-
-        
-    else:
-        print("Serveur : Mot de passe incorrect")
+    response.add_header("Access-Control-Allow-Origin", "*")
+    print("Requête\taction="+action+"")
+    with open("history.log", 'a') as f:
+        f.write("Requête\taction="+action+"\n")
 
 @error(404)
 def error404(error):

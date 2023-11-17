@@ -7,13 +7,20 @@
         <link rel="stylesheet" href="data/styles/main.css">
     </head>
     <body>
-        <h1>Controles du Raspberry PI...</h1>
-        <input type="text" id="guess-zone"/>
+        <h1>Controles du Raspberry PI</h1>
+        <div class="button-container">
+            <div class="button" id="button-z">Z</div>
+            <br/>
+            <div class="button" id="button-q">Q</div>
+            <div class="button" id="button-s">S</div>
+            <div class="button" id="button-d">D</div>
+        </div>
 
-        <h1>Message? </h1>
-        <button id="left">
-            Guess
-        </button>
+        <input type="checkbox" id="auto"/>
+        
+        <span id="status"></span>
+        
+        
         <script src="data/scripts/main.js"></script>
 
     </body>

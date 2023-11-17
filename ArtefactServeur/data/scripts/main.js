@@ -1,28 +1,72 @@
-let input = document.querySelector('#guess-zone');
-let button = document.querySelector('#left');
-let message = document.querySelector('h1');
+let button_z = document.querySelector("#button-z");
+let button_q = document.querySelector("#button-q");
+let button_s = document.querySelector("#button-s");
+let button_d = document.querySelector("#button-d");
 
-button.addEventListener("click", function () {
-    const psw = "jmdm";
-    const usr = "usr"
-    const ll = "8"
-    const rl = "4"
-    const url = "http://localhost:8080/action?password="+psw+"&user="+usr+"&llevel="+ll+"&rlevel="+rl;
+let s = document.querySelector("#status");
+let auto = document.querySelector("#auto");
 
+
+auto.addEventListener("change", function () {
+    if(auto.checked) sendRequest("auto")
+    else sendRequest("notauto")
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.code == 'KeyD') {
+        button_d.classList.add("button-pressed");
+        sendRequest("right");
+    }
+    if (event.code == 'KeyW') {
+        button_z.classList.add("button-pressed");
+        sendRequest("up");
+
+    }
+    if (event.code == 'KeyS') {
+        button_s.classList.add("button-pressed");
+        sendRequest("down");
+
+    }
+    if (event.code == 'KeyA') {
+        button_q.classList.add("button-pressed");
+        sendRequest("left");
+
+    }
+});
+
+document.addEventListener("keyup", function (event) {
+    if (event.code == 'KeyD') {
+        button_d.classList.remove("button-pressed");
+    }
+    if (event.code == 'KeyW') {
+        button_z.classList.remove("button-pressed");
+    }
+    if (event.code == 'KeyS') {
+        button_s.classList.remove("button-pressed");
+    }
+    if (event.code == 'KeyA') {
+        button_q.classList.remove("button-pressed");
+    }
+});
+
+
+function sendRequest(action) {
+    const url = "http://localhost:8080/action?action="+action;
+  
     fetch(url, {
         method: "GET"
     })
     .then((response) => {
         if (response.ok) {
             // La requête a réussi
-            alert("ok")
+            s.innerHTML = "Ok"
         } else {
             // La requête a échoué
-            alert("echec")
+            s.innerHTML = "Not Ok"
         }
     })
     .catch((error) => {
         // Une erreur s'est produite
         alert("Erreur "+error)
     });
-})
+  }
