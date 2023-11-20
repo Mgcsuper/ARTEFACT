@@ -12,32 +12,49 @@ auto.addEventListener("change", function () {
     else sendRequest("notauto")
 });
 
+
+
+button_z.addEventListener("click", function () {
+    sendRequest("up");
+});
+button_q.addEventListener("click", function () {
+    sendRequest("left");
+});
+button_s.addEventListener("click", function () {
+    sendRequest("down");
+});
+button_d.addEventListener("click", function () {
+    sendRequest("right");
+});
+
+
+
 document.addEventListener("keydown", function (event) {
-    if (event.code == 'KeyD') {
-        button_d.classList.add("button-pressed");
-        sendRequest("right");
+    if (!event.repeat){
+        if (event.code == 'KeyD') {
+            button_d.classList.add("button-pressed");
+            sendRequest("right");
+        }
+
+        if (event.code == 'KeyW') {
+            button_z.classList.add("button-pressed");
+            sendRequest("up");
+        }
+
+        if (event.code == 'KeyS') {
+            button_s.classList.add("button-pressed");
+            sendRequest("down");
+        }
+
+        if (event.code == 'KeyA') {
+            button_q.classList.add("button-pressed");
+            sendRequest("left");
+        }
+
+        if (event.code == 'KeyP') {
+            sendRequest("stop")
+        }
     }
-    if (event.code == 'KeyW') {
-        button_z.classList.add("button-pressed");
-        sendRequest("up");
-
-    }
-    if (event.code == 'KeyS') {
-        button_s.classList.add("button-pressed");
-        sendRequest("down");
-
-    }
-    if (event.code == 'KeyA') {
-        button_q.classList.add("button-pressed");
-        sendRequest("left");
-
-    }
-
-    if (event.code == 'KeyP') {
-        sendRequest("stop");
-
-    }
-
 });
 
 document.addEventListener("keyup", function (event) {
@@ -53,9 +70,7 @@ document.addEventListener("keyup", function (event) {
     if (event.code == 'KeyA') {
         button_q.classList.remove("button-pressed");
     }
-
     sendRequest("stop");
-
 
 });
 

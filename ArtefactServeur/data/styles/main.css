@@ -23,6 +23,9 @@ h1  {
     background-color: rgb(66, 66, 66);
 }
 
+.button:active {
+    background-color: rgb(66, 66, 66);
+}
 
 .button-container {
     text-align: center;
