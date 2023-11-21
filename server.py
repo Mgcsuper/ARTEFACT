@@ -1,14 +1,9 @@
-from bottle import *
+from ArtefactServeur.bottle import *
 import json
-
-
-import sys
-sys.path.append("../Moteur/")
-from bibMoteur import *
+from Moteur.bibMoteur import *
 
 
 Moteur = MotorDriver()
-
 mot_de_passe = "drivingd"
 
 @get('/hello')
