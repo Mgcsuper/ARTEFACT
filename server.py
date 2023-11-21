@@ -1,22 +1,26 @@
 from ArtefactServeur.bottle import *
+#from Moteur.bibMoteur import *
 import json
-from Moteur.bibMoteur import *
 
 
-Moteur = MotorDriver()
+#Moteur = MotorDriver()
 mot_de_passe = "drivingd"
 
 @get('/hello')
 def hello():
-    return static_file("index.html", root='')
+    return static_file("index.html", root='ArtefactServeur/')
 
 @get('/favicon.ico')
 def icone():
     return None
 
+@get('/login')
+def login():
+    return static_file("page_login.html", root='ArtefactServeur/')
+
 @get('/data/<path:path>')
 def envoyerFichierDonnee(path):
-    return static_file(path, root="data/")
+    return static_file(path, root="ArtefactServeur/data/")
 
 @get('/action')
 def action():
@@ -30,16 +34,16 @@ def action():
 
     temps = 0
     
-    if action == "up" :
-        Moteur.Avancer(100, temps)
-    elif action == "down" :
-        Moteur.Reculer(100, temps)
-    elif action == "left" :
-        Moteur.Tourner(0, temps)
-    elif action == "right" :
-        Moteur.Tourner(1, temps)
-    if action == "stop" :
-        Moteur.Stop()
+    # # if action == "up" :
+    # #     Moteur.Avancer(100, temps)
+    # # elif action == "down" :
+    # #     Moteur.Reculer(100, temps)
+    # # elif action == "left" :
+    # #     Moteur.Tourner(0, temps)
+    # # elif action == "right" :
+    # #     Moteur.Tourner(1, temps)
+    # # if action == "stop" :
+    # #     Moteur.Stop()
          
     response.add_header("Access-Control-Allow-Origin", "*")
     print("Requête  GET\taction="+action+"")
@@ -60,16 +64,16 @@ def action():
 
     temps = 0
     
-    if action == "up" :
-        Moteur.Avancer(100, temps)
-    elif action == "down" :
-        Moteur.Reculer(100, temps)
-    elif action == "left" :
-        Moteur.Tourner(0, temps)
-    elif action == "right" :
-        Moteur.Tourner(1, temps)
-    if action == "stop" :
-        Moteur.Stop()
+    # if action == "up" :
+    #     Moteur.Avancer(100, temps)
+    # elif action == "down" :
+    #     Moteur.Reculer(100, temps)
+    # elif action == "left" :
+    #     Moteur.Tourner(0, temps)
+    # elif action == "right" :
+    #     Moteur.Tourner(1, temps)
+    # if action == "stop" :
+    #     Moteur.Stop()
          
     response.add_header("Access-Control-Allow-Origin", "*")
     print("Requête POST\taction="+action+"")
