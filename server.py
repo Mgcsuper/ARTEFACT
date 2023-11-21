@@ -8,6 +8,8 @@ mot_de_passe = "drivingd"
 
 @get('/hello')
 def hello():
+    if request.cookies.get('mdp', 'UNDEFINED') != mot_de_passe:
+        redirect('/login')
     return static_file("index.html", root='ArtefactServeur/')
 
 @get('/favicon.ico')
@@ -16,6 +18,8 @@ def icone():
 
 @get('/login')
 def login():
+    if request.cookies.get('mdp', 'UNDEFINED') == mot_de_passe:
+        redirect('/hello')
     return static_file("page_login.html", root='ArtefactServeur/')
 
 @post('/login')
@@ -30,6 +34,10 @@ def login_post():
     if psw != mot_de_passe :
         print("Mauvais mot de passe.")
         return
+    else:
+        print("Log")
+        response.set_cookie('mdp', mot_de_passe,  secure=True, samesite="None")
+        redirect('/hello')
 
 @get('/data/<path:path>')
 def envoyerFichierDonnee(path):
@@ -63,6 +71,7 @@ def action():
 
 @post('/action')
 def action():
+    
     try:
         playload = json.load(request.body)
         action = playload["action"]
@@ -93,6 +102,6 @@ def action():
 
 @error(404)
 def error404(error):
-    return "Unable to find the page. Try <a href='/hello'>here</a>"
+    return "Unable to find the page. Try <a href='/login'>here</a>"
 
 run(host='localhost', port=8080, debug=True)

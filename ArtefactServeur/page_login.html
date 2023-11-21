@@ -27,24 +27,24 @@
 
     <h1>Formulaire de Mot de Passe</h1>
 
-    <form id="passwordForm">
+    <div id="passwordForm">
         <label for="password">Mot de Passe :</label>
         <input type="password" id="password" required>
 
         <button type="button" onclick="verifierMotDePasse()">Valider</button>
-    </form>
+    </div>
 
     <p id="message"></p>
 
     <script>
         function verifierMotDePasse() {
-            var motDePasse = document.getElementById("password").value;
+            let motDePasse = document.querySelector("#password").value;
 
-            // Envoi de la demande au serveur (localhost:8080 dans votre cas)
+            // Envoi de la demande au serveur (localhost:8080 dans ce cas)
             fetch('http://localhost:8080/login', {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json',
+                    'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({ password: motDePasse }),
             })
@@ -56,9 +56,6 @@
             })
             .then(message => {
                 document.getElementById("message").innerHTML = message;
-                setTimeout(() => {
-                    window.location.href = '/';
-                }, 2000); // Redirection après 2 secondes (ajustez selon vos besoins)
             })
             .catch(error => {
                 document.getElementById("message").innerHTML = error.message;
