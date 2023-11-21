@@ -41,7 +41,7 @@
             let motDePasse = document.querySelector("#password").value;
 
             // Envoi de la demande au serveur (localhost:8080 dans ce cas)
-            fetch('http://robotpi-18.enst.fr:8080/login', {
+            fetch('http://localhost:8080/postlogin', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -56,6 +56,7 @@
             })
             .then(message => {
                 document.getElementById("message").innerHTML = message;
+                if(message == 'Bon mot de passe') {setTimeout(() => {window.location.href = '/hello'}, 2000);}
             })
             .catch(error => {
                 document.getElementById("message").innerHTML = error.message;

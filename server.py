@@ -1,9 +1,10 @@
 from ArtefactServeur.bottle import *
-#from Moteur.bibMoteur import *
+from Moteur.bibMoteur import *
 import json
 
 
-#Moteur = MotorDriver()
+Moteur = MotorDriver()
+
 mot_de_passe = "drivingd"
 
 @get('/hello')
@@ -20,9 +21,10 @@ def icone():
 def login():
     if request.cookies.get('mdp', 'UNDEFINED') == mot_de_passe:
         redirect('/hello')
+        return "Bon mot de passe"
     return static_file("page_login.html", root='ArtefactServeur/')
 
-@post('/login')
+@post('/postlogin')
 def login_post():
     try:
         playload = json.load(request.body)
@@ -33,11 +35,11 @@ def login_post():
     
     if psw != mot_de_passe :
         print("Mauvais mot de passe.")
-        return
+        return "Mauvais mot de passe"
     else:
         print("Log")
         response.set_cookie('mdp', mot_de_passe,  secure=True, samesite="None")
-        redirect('/hello')
+        return "Bon mot de passe"
 
 @get('/data/<path:path>')
 def envoyerFichierDonnee(path):
@@ -55,16 +57,16 @@ def action():
 
     temps = 0
     
-    # # if action == "up" :
-    # #     Moteur.Avancer(100, temps)
-    # # elif action == "down" :
-    # #     Moteur.Reculer(100, temps)
-    # # elif action == "left" :
-    # #     Moteur.Tourner(0, temps)
-    # # elif action == "right" :
-    # #     Moteur.Tourner(1, temps)
-    # # if action == "stop" :
-    # #     Moteur.Stop()
+    if action == "up" :
+        Moteur.Avancer(100, temps)
+    elif action == "down" :
+        Moteur.Reculer(100, temps)
+    elif action == "left" :
+        Moteur.Tourner(0, temps)
+    elif action == "right" :
+        Moteur.Tourner(1, temps)
+    if action == "stop" :
+        Moteur.Stop()
          
     response.add_header("Access-Control-Allow-Origin", "*")
     print("Requête  GET\taction="+action+"")
@@ -86,16 +88,16 @@ def action():
 
     temps = 0
     
-    # if action == "up" :
-    #     Moteur.Avancer(100, temps)
-    # elif action == "down" :
-    #     Moteur.Reculer(100, temps)
-    # elif action == "left" :
-    #     Moteur.Tourner(0, temps)
-    # elif action == "right" :
-    #     Moteur.Tourner(1, temps)
-    # if action == "stop" :
-    #     Moteur.Stop()
+    if action == "up" :
+        Moteur.Avancer(100, temps)
+    elif action == "down" :
+        Moteur.Reculer(100, temps)
+    elif action == "left" :
+        Moteur.Tourner(0, temps)
+    elif action == "right" :
+        Moteur.Tourner(1, temps)
+    if action == "stop" :
+        Moteur.Stop()
          
     response.add_header("Access-Control-Allow-Origin", "*")
     print("Requête POST\taction="+action+"")
@@ -104,4 +106,4 @@ def action():
 def error404(error):
     return "Unable to find the page. Try <a href='/login'>here</a>"
 
-run(host='robotpi-18.enst.fr', port=8080, debug=True)
+run(host='localhost', port=8080, debug=True)
