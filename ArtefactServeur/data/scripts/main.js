@@ -83,7 +83,7 @@ document.addEventListener("keyup", function (event) {
 
 function sendRequest(action) {
     const url = "http://localhost:8080/action";
-    const mdp = input_psw.value;
+    const mdp = document.cookie.split('=')[1];
 
   
     fetch(url, {
