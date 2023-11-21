@@ -18,6 +18,19 @@ def icone():
 def login():
     return static_file("page_login.html", root='ArtefactServeur/')
 
+@post('/login')
+def login_post():
+    try:
+        playload = json.load(request.body)
+        psw = playload["password"]
+    except:
+        print("Serveur : Une requête non conforme a été envoyée au serveur.")
+        return
+    
+    if psw != mot_de_passe :
+        print("Mauvais mot de passe.")
+        return
+
 @get('/data/<path:path>')
 def envoyerFichierDonnee(path):
     return static_file(path, root="ArtefactServeur/data/")
