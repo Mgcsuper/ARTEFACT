@@ -48,8 +48,13 @@ ret, cameraMatrix, distCoeffs, rvecs, tvecs = cv2.calibrateCamera(objpoints, img
 np.savez("calibration_params.npz", cameraMatrix=cameraMatrix, distCoeffs=distCoeffs)
 print(cameraMatrix)
 print(distCoeffs)
+if rvecs is not None and tvecs is not None:
+    distance = np.linalg.norm(tvecs)
+
 '''valeurs obtenues 
+matrice de la camera
 [[2.08521943e+03 0.00000000e+00 6.74996149e+02]
  [0.00000000e+00 2.09231711e+03 5.25762732e+02]
  [0.00000000e+00 0.00000000e+00 1.00000000e+00]]
+ Coefficients de distortion
 [[ 1.59745702e-01 -7.58973669e-01 -1.86614215e-03  4.32801264e-03 -3.73756371e+00]]'''
