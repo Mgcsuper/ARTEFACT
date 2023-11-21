@@ -3,6 +3,9 @@ let button_q = document.querySelector("#button-q");
 let button_s = document.querySelector("#button-s");
 let button_d = document.querySelector("#button-d");
 
+
+let input_psw = document.querySelector("#psw");
+
 let s = document.querySelector("#status");
 let auto = document.querySelector("#auto");
 
@@ -60,26 +63,32 @@ document.addEventListener("keydown", function (event) {
 document.addEventListener("keyup", function (event) {
     if (event.code == 'KeyD') {
         button_d.classList.remove("button-pressed");
+        sendRequest("stop");
     }
     if (event.code == 'KeyW') {
         button_z.classList.remove("button-pressed");
+        sendRequest("stop");
     }
     if (event.code == 'KeyS') {
         button_s.classList.remove("button-pressed");
+        sendRequest("stop");
     }
     if (event.code == 'KeyA') {
         button_q.classList.remove("button-pressed");
+        sendRequest("stop");
     }
-    sendRequest("stop");
 
 });
 
 
 function sendRequest(action) {
-    const url = "http://robotpi-18.enst.fr:8080/action?action="+action;
+    const url = "http://localhost:8080/action";
+    const mdp = input_psw.value;
+
   
     fetch(url, {
-        method: "GET"
+        method: "POST",
+        body: JSON.stringify({"password": mdp,"action": action})
     })
     .then((response) => {
         if (response.ok) {
