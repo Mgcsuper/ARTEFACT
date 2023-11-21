@@ -106,4 +106,4 @@ def action():
 def error404(error):
     return "Unable to find the page. Try <a href='/login'>here</a>"
 
-run(host='localhost', port=8080, debug=True)
+run(host='robotpi-18.enst.fr', port=8080, debug=True)
