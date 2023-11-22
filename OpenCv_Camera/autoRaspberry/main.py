@@ -35,9 +35,9 @@ def strategie2(M):
         succes, img = cap.read()
 
         markerIds, markerCorners, tvecs = ident_image(img)
-        if markerIds is None:
-            M.tourner(1,1)
-        else:    
+        while markerIds is None:
+            M.tourner(1,0.1)
+        if markerIds is not None:
             M.run(forward,turn)
             forward += 1
 
