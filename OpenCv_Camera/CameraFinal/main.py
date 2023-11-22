@@ -26,6 +26,8 @@ class ThreadAutomatique(threading.Thread):
         print("Thread Créé")
         self.already = False
 
+
+
     def strategie1(self):
         cap = cv2.VideoCapture(0)
         partie = 0
@@ -41,7 +43,7 @@ class ThreadAutomatique(threading.Thread):
                 if time.time() - deb > 0.3 :
                     if time.time() - deb > 0.5:
                         deb = time.time()
-                    self.M.Tourner(1)
+                    self.M.Tourner(1,0)
                 else :
                     self.M.Stop()
 
