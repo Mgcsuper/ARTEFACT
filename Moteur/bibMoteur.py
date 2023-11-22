@@ -53,6 +53,7 @@ class MotorDriver():
             pwm.setLevel(self.BIN2, 0)
         time.sleep(temps)
 
+
     def run(self, forw, turn):
         MASpeed = forw + turn
         MBSpeed = forw - turn
@@ -83,11 +84,12 @@ class MotorDriver():
             pwm.setDutycycle(self.PWMB, MBSpeed)
 
 
-
-
     def Stop(self):
         pwm.setDutycycle(self.PWMA, 0)
         pwm.setDutycycle(self.PWMB, 0)
+
+
+
 
 
     def test1(self, num):
@@ -166,14 +168,10 @@ class MotorDriver():
     
 if __name__ == "__main__":
     M = MotorDriver()
-    M.test2(1)
-    time.sleep(0.5)
-    M.test2(2)
-    time.sleep(0.5)
-    M.test2(3)
-    time.sleep(0.5)
-    M.test2(4)
-    time.sleep(0.5)
+    #M.test2(3)
+    #time.sleep(0.5)
+    #M.test2(4)
+    #time.sleep(0.5)
 
 
     
