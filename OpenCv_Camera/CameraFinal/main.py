@@ -7,9 +7,9 @@ if __name__ == "__main__":
     from ManipCam import ident_image
     from ManipCam import afficher_contour
     
-    # import sys 
-    # sys.path.append("../../Moteur")
-    # import bibMoteur as Engine
+    import sys 
+    sys.path.append("../../Moteur")
+    import bibMoteur as Engine
     
 else :
     from OpenCv_Camera.CameraFinal.ManipCam import ident_image
@@ -73,3 +73,8 @@ class Automatique:
             self.cthread.arret()
             self.cthread = None
             self.auto = False
+
+if __name__ == "__main__":
+    M = Engine.MotorDriver()
+    a = Automatique(M)
+    a.modeAuto()
