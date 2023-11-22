@@ -3,7 +3,7 @@ import glob
 from cv2 import aruco
 import numpy as np
 
-dictionary = cv2.aruco.Dictionary_get(cv.aruco.DICT_6X6_50)
+dictionary = cv2.aruco.Dictionary_get(cv2.aruco.DICT_6X6_50)
 #dictionary = cv2.aruco.getPredefinedDictionary(cv.aruco.DICT_6X6_50)
 parameters =  cv2.aruco.DetectorParameters_create()
 #parameters =  cv2.aruco.DetectorParameters()
