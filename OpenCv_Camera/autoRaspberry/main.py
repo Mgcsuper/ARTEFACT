@@ -43,7 +43,9 @@ def strategie2(M):
 
         if cv2.waitKey(5) == ord('q'):
             break
-  
+
+Moteur = Engine.MotorDriver()
+    strategie2(Moteur)
 
 cap = cv2.VideoCapture(0)
 
