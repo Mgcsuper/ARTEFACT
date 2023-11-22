@@ -27,7 +27,7 @@ class ThreadAutomatique(threading.Thread):
         self.already = False
 
     def strategie2(self):
-        cap = cv2.VideoCapture(1)
+        cap = cv2.VideoCapture(0)
 
         while self.mode_auto: 
             succes, img = cap.read()
