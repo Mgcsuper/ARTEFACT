@@ -14,7 +14,7 @@ while True:
         tmp = id 
         print(tmp)
 
-    cv2.imshow('Img',img)
+    # cv2.imshow('Img',img)
 
     if cv2.waitKey(5) == ord('q'):
         break
