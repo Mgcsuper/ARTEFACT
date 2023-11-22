@@ -34,8 +34,9 @@ class ThreadAutomatique(threading.Thread):
         deb = time.time()
         compte = 0
 
-        while self.mode_auto: 
 
+        while self.mode_auto: 
+            print('boucle')
             succes, img = cap.read()
 
             markerIds, markerCorners, tvecs = ident_image(img)
@@ -140,7 +141,6 @@ class ThreadAutomatique(threading.Thread):
     def run(self):
         print('is runing')
         self.mode_auto = True
-        self.already = True
 
         self.strategie1()
 
