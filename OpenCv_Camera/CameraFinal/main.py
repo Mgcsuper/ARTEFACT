@@ -1,4 +1,4 @@
-import cv2 import aruco
+import cv2
 import glob 
 import time
 import threading
@@ -7,14 +7,14 @@ if __name__ == "__main__":
     from ManipCam import ident_image
     from ManipCam import afficher_contour
     
-    import sys 
-    sys.path.append("../../Moteur")
-    import bibMoteur as Engine
+    # import sys 
+    # sys.path.append("../../Moteur")
+    # import bibMoteur as Engine
     
 else :
     from OpenCv_Camera.CameraFinal.ManipCam import ident_image
     from OpenCv_Camera.CameraFinal.ManipCam import afficher_contour
-    import Moteur.bibMoteur as Engine
+    #import Moteur.bibMoteur as Engine
 
 import numpy as np
 
@@ -27,6 +27,8 @@ class ThreadAutomatique(threading.Thread):
         self.already = False
 
     def strategie2(self):
+        cap = cv2.VideoCapture(1)
+
         while self.mode_auto: 
             succes, img = cap.read()
 
@@ -40,16 +42,14 @@ class ThreadAutomatique(threading.Thread):
 
             cv2.imshow("tt",img)
 
+        cap.release()
+        cv2.destroyAllWindows()
+
     def run(self):
         self.mode_auto = True
         self.already = True
 
-        cap = cv2.VideoCapture(1)
-
         self.strategie2()
-
-        cap.release()
-        cv2.destroyAllWindows()
 
     
     def arret(self):
