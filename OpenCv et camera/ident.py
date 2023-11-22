@@ -16,4 +16,4 @@ elif markerIds % 2 == 1:
     print("La balise est impaire")
     
 ''' print(markerCorners, markerIds, rejectedCandidates)
-print(markerIds)'''
+print(markerIds)''' 

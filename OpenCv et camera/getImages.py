@@ -1,9 +1,9 @@
 import cv2
 
 cap = cv2.VideoCapture(0)
-num = 0
+num = 0 
 
-while cap.isOpened():
+while cap.isOpened():  
 
     succes, img = cap.read()
 
