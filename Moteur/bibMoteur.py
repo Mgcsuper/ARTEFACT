@@ -135,11 +135,11 @@ class MotorDriver():
                 self.run(0,i*10)
                 time.sleep(0.2) 
             time.sleep(0.2)
-            
+
             self.run (0,0)
             time.sleep(0.5)
 
-        if num == 2:
+        if num == 3:
             for i in range(10):
                 self.run(i*10,i*10)
                 time.sleep(0.2) 
@@ -148,7 +148,7 @@ class MotorDriver():
             self.run (0,0)
             time.sleep(0.5)
 
-        if num == 3:
+        if num == 4:
             for i in range(5):
                 self.run(i*10,0)
                 time.sleep(0.2) 
@@ -166,9 +166,14 @@ class MotorDriver():
     
 if __name__ == "__main__":
     M = MotorDriver()
+    M.test2(1)
+    time.sleep(0.5)
     M.test2(2)
     time.sleep(0.5)
     M.test2(3)
+    time.sleep(0.5)
+    M.test2(4)
+    time.sleep(0.5)
 
 
     
