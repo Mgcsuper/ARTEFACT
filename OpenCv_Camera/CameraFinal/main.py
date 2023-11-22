@@ -39,7 +39,7 @@ class ThreadAutomatique(threading.Thread):
             if markerIds is None :
                 self.M.Tourner(1,0)
             else:
-                distance = np.linalg.norm(tvecs[i]) * 100
+                distance = np.linalg.norm(tvecs[0]) * 100
                 if partie == 0 and markerIds[0][0] % 2 == 1:
                     self.M.Avancer(30,0)
                     if distance <= 25:
