@@ -19,6 +19,7 @@ largeur_virtuel = 328       # largeur du QR code (de largeur 5cm) en pixel à un
 
 fonts = cv.FONT_HERSHEY_COMPLEX
 
+size_of_marker = 0.05
 
 def afficher_contour(img, corners):
     corn = corners[0]
