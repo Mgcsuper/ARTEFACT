@@ -6,7 +6,6 @@ import numpy as np
 dictionary = cv.aruco.Dictionary_get(cv.aruco.DICT_6X6_50)
 #dictionary = cv.aruco.getPredefinedDictionary(cv.aruco.DICT_6X6_50)
 parameters =  cv.aruco.DetectorParameters_create()
-
 #parameters =  cv.aruco.DetectorParameters()
 
 #detector = cv.aruco.ArucoDetector(dictionary, parameters)
