@@ -17,18 +17,33 @@ auto.addEventListener("change", function () {
 
 
 
-button_z.addEventListener("click", function () {
+button_z.addEventListener("touchstart", function () {
     sendRequest("up");
 });
-button_q.addEventListener("click", function () {
+button_q.addEventListener("touchstart", function () {
     sendRequest("left");
 });
-button_s.addEventListener("click", function () {
+button_s.addEventListener("touchstart", function () {
     sendRequest("down");
 });
-button_d.addEventListener("click", function () {
+button_d.addEventListener("touchstart", function () {
     sendRequest("right");
 });
+
+
+button_z.addEventListener("touchend", function () {
+    sendRequest("stop");
+});
+button_q.addEventListener("touchend", function () {
+    sendRequest("stop");
+});
+button_s.addEventListener("touchend", function () {
+    sendRequest("stop");
+});
+button_d.addEventListener("touchend", function () {
+    sendRequest("stop");
+});
+
 
 
 
