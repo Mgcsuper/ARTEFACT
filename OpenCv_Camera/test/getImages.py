@@ -1,7 +1,7 @@
 import cv2
 from ident import ident_image
 
-cap = cv2.VideoCapture(1)
+cap = cv2.VideoCapture(0)
 num = 0
 
 tmp = None  # 
