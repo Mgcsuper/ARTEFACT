@@ -41,6 +41,7 @@ class ThreadAutomatique(threading.Thread):
             markerIds, markerCorners, tvecs = ident_image(img)
 
             if markerIds is None :
+                print(None)
                 if time.time() - deb > 0.4 :
                     if time.time() - deb > 0.6:
                         deb = time.time()
@@ -111,28 +112,6 @@ class ThreadAutomatique(threading.Thread):
         cap.release()
         #cv2.destroyAllWindows()
     
-    def strategie2(self):
-        cap = cv2.VideoCapture(0)
-
-        while self.mode_auto: 
-
-            succes, img = cap.read()
-            
-            self.M.Stop()
-            time.sleep(0.1)
-            markerIds, markerCorners, tvecs = ident_image(img)
-            self.M.Stop()
-            time.sleep(0.1)
-
-
-            if markerIds is None :
-                self.M.Tourner(1,0.2)
-                time.sleep(0.2)
-            else:
-                self.M.Avancer(50, 0.2)
-
-        cap.release()
-        #cv2.destroyAllWindows()
 
     def run(self):
         self.mode_auto = True
