@@ -1,4 +1,3 @@
-from cv2 import aruco
 import cv2 
 import glob 
 
