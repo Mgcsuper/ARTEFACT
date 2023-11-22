@@ -39,6 +39,7 @@ def strategie2(M):
             M.tourner(1,1)
         else:    
             M.run(forward,turn)
+            forward += 1
 
         if cv2.waitKey(5) == ord('q'):
             break
@@ -50,7 +51,9 @@ if __name__ == "__main__":
     pass
 else:
     Moteur = Engine.MotorDriver()
-    strategie1(Moteur)
+    strategie2(Moteur)
+    
+
 
 # Release and destroy all windows before termination
 cap.release()
