@@ -37,9 +37,9 @@ def strategie2(M):
         markerIds, markerCorners, tvecs = ident_image(img)
 
         if markerIds is None:
-            M.tourner(1,0.1)
+            M.Tourner(1,0.1)
         else:
-            M.avancer(50,0.1)
+            M.Avancer(50,0.1)
 
         if cv2.waitKey(5) == ord('q'):
             break
