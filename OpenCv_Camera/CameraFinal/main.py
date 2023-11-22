@@ -37,21 +37,21 @@ class ThreadAutomatique(threading.Thread):
             markerIds, markerCorners, tvecs = ident_image(img)
 
             if markerIds is None :
-                self.M.Tourner(1,0.1)
+                self.M.Tourner(1,0)
             else:
                 distance = np.linalg.norm(tvecs[i]) * 100
                 if partie == 0 and markerIds[0][0] % 2 == 1:
-                    self.M.Avancer(50,0.1)
+                    self.M.Avancer(30,0)
                     if distance <= 25:
                         partie = 1
                         self.M.Stop()
                         time.sleep(0.5)
                 elif partie == 1 and markerIds[0][0] % 2 == 0:
-                    self.M.Avancer(50,0.1)
+                    self.M.Avancer(30,0)
                     if distance <= 25:
                         self.mode_auto = False
                 else :
-                    self.M.Tourner(1,0.1)
+                    self.M.Tourner(1,0)
 
         cap.release()
         #cv2.destroyAllWindows()

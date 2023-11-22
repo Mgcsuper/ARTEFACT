@@ -17,28 +17,29 @@ class MotorDriver():
         self.BIN1 = 3
         self.BIN2 = 4
 
-    def Avancer(self, vitesse, temps):
-        pwm.setDutycycle(self.PWMA, vitesse)
+    def Avancer(self, speed, temps):
+        pwm.setDutycycle(self.PWMA, speed)
         pwm.setLevel(self.AIN1, 1)
         pwm.setLevel(self.AIN2, 0)
-        pwm.setDutycycle(self.PWMB, vitesse)
+        pwm.setDutycycle(self.PWMB, speed)
         pwm.setLevel(self.BIN1, 1)
         pwm.setLevel(self.BIN2, 0)
         time.sleep(temps)
 
-    def Reculer(self, vitesse, temps):
-        pwm.setDutycycle(self.PWMA, vitesse)
+    def Reculer(self, speed, temps):
+        pwm.setDutycycle(self.PWMA, speed)
         pwm.setLevel(self.AIN1, 0)
         pwm.setLevel(self.AIN2, 1)
-        pwm.setDutycycle(self.PWMB, vitesse)
+        pwm.setDutycycle(self.PWMB, speed)
         pwm.setLevel(self.BIN1, 0)
         pwm.setLevel(self.BIN2, 1)
         time.sleep(temps)
 
     def Tourner(self, direction, temps):
         # direction == 1 sens trigo, sinon sens antitrigo
-        pwm.setDutycycle(self.PWMB, 50)
-        pwm.setDutycycle(self.PWMA, 50)
+        speed = 30
+        pwm.setDutycycle(self.PWMB, speed) 
+        pwm.setDutycycle(self.PWMA, speed)
         if direction == 0:
             pwm.setLevel(self.AIN1, 1)
             pwm.setLevel(self.AIN2, 0)
