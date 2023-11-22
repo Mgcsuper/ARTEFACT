@@ -108,6 +108,9 @@ def action():
         child.start()
 
     elif action == "notauto" :
+        Moteur.Stop()
+        Moteur.Tourner(1, 3)
+        Moteur.Stop()
         cam.sortir_mode_auto()
 
 

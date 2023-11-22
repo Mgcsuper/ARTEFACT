@@ -25,7 +25,7 @@ def lancer_mode_auto ():
 
         # if cv2.waitKey(5) == ord('q'):
         #     break
-        print("Bonjour")
+        print(mode_auto)
     
     # Release and destroy all windows before termination
     # cap.release()
