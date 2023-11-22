@@ -34,7 +34,7 @@ def afficher_contour(img, corners):
     cv2.line(img, (int(corn[3][0]), int(corn[3][1])),(int(corn[0][0]), int(corn[0][1])), GREEN, 2)
 
 def afficher_distance(img, dist,position, ID):
-    po = (int(position[0]), int(position[0]))
+    po = (int(position[0]), int(position[1]))
     cv2.putText(img, f"{int(dist)} CM, {ID} ID", po, fonts, 0.6, RED, 2)
 
 
