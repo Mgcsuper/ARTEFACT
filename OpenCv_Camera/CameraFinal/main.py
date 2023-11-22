@@ -1,6 +1,6 @@
+from cv2 import aruco
 import cv2 
 import glob 
-from cv2 import aruco
 
 if __name__ == "__main__":
     from ManipCam import ident_image
