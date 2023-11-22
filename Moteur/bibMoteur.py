@@ -53,15 +53,28 @@ class MotorDriver():
             pwm.setLevel(self.BIN2, 0)
         time.sleep(temps)
 
-    def run(self, forw, trun, speed):
-        MASpeed = 0
-        MBSpeed = 0
-        pwm.setLevel(self.AIN1, 1)
-        pwm.setLevel(self.AIN2, 0)
-        pwm.setLevel(self.BIN1, 1)
-        pwm.setLevel(self.BIN2, 0)
-        pwm.setDutycycle(self.PWMB, MBSpeed)
-        pwm.setDutycycle(self.PWMA, MASpeed)
+    def run(self, forw, turn):
+        MASpeed = forw + turn
+        MBSpeed = forw - turn
+        if MASpeed < 0 :
+            pwm.setLevel(self.AIN1, 0)
+            pwm.setLevel(self.AIN2, 1)
+            pwm.setDutycycle(self.PWMA, -MASpeed)
+        else :
+            pwm.setLevel(self.AIN1, 1)
+            pwm.setLevel(self.AIN2, 0)
+            pwm.setDutycycle(self.PWMA, MASpeed)
+
+        if MBSpeed < 0 :
+            pwm.setLevel(self.BIN1, 0)
+            pwm.setLevel(self.BIN2, 1)
+            pwm.setDutycycle(self.PWMB, -MBSpeed)
+        else :
+            pwm.setLevel(self.BIN1, 1)
+            pwm.setLevel(self.BIN2, 0)
+            pwm.setDutycycle(self.PWMB, MBSpeed)
+
+
 
 
     def Stop(self):
@@ -98,36 +111,18 @@ class MotorDriver():
                 pwm.setDutycycle(self.PWMA, i*10)
                 time.sleep(0.2)
 
-        if num == -1:
-            pwm.setLevel(self.AIN1, 1)
-            pwm.setLevel(self.AIN2, 0)
-            print('-1')
-            pwm.setDutycycle(self.PWMA, -50)
-            time.sleep(1)
-
-        if num == 4: 
-            pwm.setLevel(self.AIN1, 1)
-            pwm.setLevel(self.AIN2, 0)
-            print('4')
-            pwm.setDutycycle(self.PWMA, 180)
-            time.sleep(1)
 
 
     def test2(self):
-        pass
+        for i in range(10):
+            self.run(i*10,0)
+        time.sleep(0.2)
+        self.run (0,0)
+        time.sleep(0.5)
     
 if __name__ == "__main__":
     M = MotorDriver()
-    M.test1(1)
-    M.Stop()
-    time.sleep(0.5)
+    M.test2()
 
-    M.test1(-1)
-    M.Stop()
-    time.sleep(0.5)
-
-    M.test1(4)
-    M.Stop()
-    time.sleep(0.5)
 
     
