@@ -23,9 +23,13 @@ def strategie1(M):
 
         if cv2.waitKey(5) == ord('q'):
             break
+    
+    
 
 
 def strategie2(M, ca):
+    cap = cv2.VideoCapture(0)
+    
     while True: 
         succes, img = ca.read()
 
@@ -45,17 +49,16 @@ def strategie2(M, ca):
 
             # cv2.imshow("tt",img)
 
-
+    cap.release()
+    
+    # Release and destroy all windows before termination
+    # cv2.destroyAllWindows()
 
 if __name__ == "__main__":
     Moteur = Engine.MotorDriver()
-    cap = cv2.VideoCapture(0)
+    strategie2(Moteur)
 
-    strategie2(Moteur, cap)
     
 
-    # Release and destroy all windows before termination
-    cap.release()
-
-    cv2.destroyAllWindows()
+    
 
