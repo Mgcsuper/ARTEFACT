@@ -7,7 +7,7 @@ dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_6X6_50)
 parameters =  cv2.aruco.DetectorParameters()
 #detector = cv2.aruco.ArucoDetector(dictionary, parameters)
 
-distor = np.array([[ 0.159745702, -0.758973669, -0.00186614215e-03,  0.00432801264, -3.73756371]])    
+distor = np.array([[ 0.159745702, -0.758973669, -0.00186614215,  0.00432801264, -3.73756371]])    
 '''Coefficient de distortion'''
 
 mtx = np.array([[2085.21943, 0.00000000, 674.996149],
