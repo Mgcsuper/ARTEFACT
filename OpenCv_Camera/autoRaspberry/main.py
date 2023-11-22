@@ -38,7 +38,7 @@ def strategie2(M):
         while markerIds is None:
             M.tourner(1,0.1)
         if markerIds is not None:
-            M.run(forward,turn)
+            M.avancer(50,0.1)
             forward += 1
 
         if cv2.waitKey(5) == ord('q'):
