@@ -28,9 +28,6 @@ def strategie1(M):
 
 
 def strategie2(M):
-    forward = 0
-    turn = 0
-    speed = 50
     while True: 
         succes, img = cap.read()
 
@@ -39,21 +36,20 @@ def strategie2(M):
             M.tourner(1,0.1)
         if markerIds is not None:
             M.avancer(50,0.1)
-            forward += 1
 
         if cv2.waitKey(5) == ord('q'):
             break
 
 Moteur = Engine.MotorDriver()
-    strategie2(Moteur)
+strategie2(Moteur)
 
 cap = cv2.VideoCapture(0)
 
-if __name__ == "__main__":
-    pass
-else:
-    Moteur = Engine.MotorDriver()
-    strategie2(Moteur)
+# if __name__ == "__main__":
+#     pass
+# else:
+#     Moteur = Engine.MotorDriver()
+#     strategie2(Moteur)
     
 
 
