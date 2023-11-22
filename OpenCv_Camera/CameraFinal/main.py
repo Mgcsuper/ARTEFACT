@@ -38,7 +38,9 @@ class ThreadAutomatique(threading.Thread):
             markerIds, markerCorners, tvecs = ident_image(img)
 
             if markerIds is None :
-                self.M.Tourner(1,0)
+                self.M.Tourner(1,0.2)
+                self.M.Stop()
+                time.sleep(0.2)
             else :
                 self.M.Stop()
                 distance = np.linalg.norm(tvecs[0]) * 100
