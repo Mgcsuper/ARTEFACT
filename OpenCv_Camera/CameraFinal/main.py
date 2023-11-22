@@ -46,6 +46,7 @@ class ThreadAutomatique(threading.Thread):
         #cv2.destroyAllWindows()
 
     def run(self):
+        print('is runing')
         self.mode_auto = True
         self.already = True
 
