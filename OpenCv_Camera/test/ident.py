@@ -13,13 +13,24 @@ parameters =  cv.aruco.DetectorParameters_create()
 GREEN = (0, 255, 0)
 RED = (0, 0, 255)
 
+"""
 largeur = 5                 # largeur des QR code que l'on va utiliser en centimètre
 distance_calibrage = 20     # distance du QR code lors du calibrage
 largeur_virtuel = 328       # largeur du QR code (de largeur 5cm) en pixel à une distance de 20cm
+"""
 
 fonts = cv.FONT_HERSHEY_COMPLEX
 
-size_of_marker = 0.05
+
+distor = np.array([[ 0.159745702, -0.758973669, -0.00186614215e-03,  0.00432801264, -3.73756371]])    
+'''Coefficient de distortion'''
+
+mtx = np.array([[2085.21943, 0.00000000, 674.996149],
+ [0.00000000, 2092.31711, 525.762732],
+ [0.00000000, 0.00000000, 1.00000000]]) 
+'''Matrice de la caméra'''
+
+size_of_marker =  0.05 # longueur du marqueur en mètre
 
 def afficher_contour(img, corners):
     corn = corners[0]
