@@ -37,6 +37,3 @@ class ThreadAutomatique(threading.Thread):
     
     def arret(self):
         self.mode_auto = False
-
-    def alreadyStarted(self):
-        return self.already
