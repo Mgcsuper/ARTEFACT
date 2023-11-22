@@ -45,8 +45,6 @@ def strategie2(M):
 
 
 if __name__ == "__main__":
-    pass
-else:
     Moteur = Engine.MotorDriver()
     cap = cv2.VideoCapture(0)
 
