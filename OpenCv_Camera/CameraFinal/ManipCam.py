@@ -3,11 +3,13 @@ import glob
 from cv2 import aruco
 import numpy as np
 
-dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_6X6_50)
-parameters =  cv2.aruco.DetectorParameters()
+dictionary = cv2.aruco.Dictionary_get(cv2.aruco.DICT_6X6_50)
+#dictionary = cv2.aruco.getPredefinedDictionary(cv.aruco.DICT_6X6_50)
+parameters =  cv2.aruco.DetectorParameters_create()
+#parameters =  cv2.aruco.DetectorParameters()
 #detector = cv2.aruco.ArucoDetector(dictionary, parameters)
 
-distor = np.array([[ 0.159745702, -0.758973669, -0.00186614215,  0.00432801264, -3.73756371]])    
+distor = np.array([[ 0.159745702, -0.758973669, -0.00186614215e-03,  0.00432801264, -3.73756371]])    
 '''Coefficient de distortion'''
 
 mtx = np.array([[2085.21943, 0.00000000, 674.996149],
@@ -36,11 +38,10 @@ def afficher_distance(img, dist,position, ID):
 
 
 def ident_image(img):
-    print("in ident_image")
     markerCorners, markerIds, rejectedCandidates = cv2.aruco.detectMarkers(img, dictionary, parameters=parameters)
-    # rvecs, tvecs, trash = aruco.estimatePoseSingleMarkers(markerCorners, size_of_marker , mtx, distor)
-    tvecs = ()
-    print("ID = ", markerIds)
+    rvecs, tvecs, trash = cv2.aruco.estimatePoseSingleMarkers(markerCorners, size_of_marker , mtx, distor)
+    
+    print(markerIds)
 
     # pour faire apparitre sur l'image les contour vert et la distance et l'ID en rouge
     if markerIds != None and tvecs is not None:
@@ -49,8 +50,8 @@ def ident_image(img):
             print("La distance est",distance,"cm")
             print(markerIds[i])
 
-            afficher_contour(img, markerCorners[i])
-            afficher_distance(img, distance, markerCorners[i][0][0], markerIds[i][0])
+            # afficher_contour(img, markerCorners[i])
+            # afficher_distance(img, distance, markerCorners[i][0][0], markerIds[i][0])
     
     
     return markerIds, markerCorners, tvecs

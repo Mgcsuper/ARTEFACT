@@ -41,10 +41,6 @@ def strategie2(M):
         else:
             M.Avancer(50,0.1)
 
-        if cv2.waitKey(5) == ord('q'):
-            break
-
-
 
     cap.release()
 
