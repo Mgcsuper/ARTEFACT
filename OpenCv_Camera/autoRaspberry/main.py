@@ -25,22 +25,24 @@ def strategie1(M):
             break
 
 
-def strategie2(M):
+def strategie2(M, ca):
     while True: 
-        succes, img = cap.read()
+        succes, img = ca.read()
 
-        markerIds, markerCorners, tvecs = ident_image(img)
-        if markerIds is None:
-            print('tourner')
-            #M.tourner(1,0.1)
-        else:
-            print('avancer')
-            #M.avancer(50,0.1)
+        if img != None:
+            markerIds, markerCorners, tvecs = ident_image(img)
 
-        if cv2.waitKey(5) == ord('q'):
-            break
+            if markerIds is None:
+                print('tourner')
+                #M.tourner(1,0.1)
+            else:
+                print('avancer')
+                #M.avancer(50,0.1)
 
-        cv2.imshow("tt",img)
+            if cv2.waitKey(5) == ord('q'):
+                break
+
+            # cv2.imshow("tt",img)
 
 
 
@@ -48,7 +50,7 @@ if __name__ == "__main__":
     Moteur = Engine.MotorDriver()
     cap = cv2.VideoCapture(0)
 
-    strategie2(Moteur)
+    strategie2(Moteur, cap)
     
 
     # Release and destroy all windows before termination
