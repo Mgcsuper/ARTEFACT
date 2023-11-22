@@ -2,7 +2,7 @@ from ArtefactServeur.bottle import *
 import Moteur.bibMoteur as Engine
 import json
 import multiprocessing
-from OpenCv_Camera.CameraFinal.main import *
+import OpenCv_Camera.CameraFinal.main as cam
 
 
 Moteur = Engine.MotorDriver()
@@ -104,10 +104,10 @@ def action():
         Moteur.Stop()
         Moteur.Tourner(1, 3)
         Moteur.Stop()
-        lancer_mode_auto()
-        
+        cam.lancer_mode_auto()
+
     elif action == "notauto" :
-        sortir_mode_auto()
+        cam.sortir_mode_auto()
 
 
          
