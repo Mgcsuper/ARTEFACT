@@ -40,6 +40,7 @@ class ThreadAutomatique(threading.Thread):
             markerIds, markerCorners, tvecs = ident_image(img)
 
             if markerIds is None :
+                print(None)
                 if time.time() - deb > 0.4 :
                     if time.time() - deb > 0.6:
                         deb = time.time()
