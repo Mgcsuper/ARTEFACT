@@ -39,7 +39,9 @@ class ThreadAutomatique(threading.Thread):
 
             if markerIds is None :
                 if compte > 5 :
-                    self.M.Tourner(1,0)
+                    self.M.Tourner(1,0.2)
+                    self.M.Stop()
+                    time.sleep(0.2)
                 else :
                     self.M.Stop()
                     time.sleep(0.1)
@@ -50,6 +52,9 @@ class ThreadAutomatique(threading.Thread):
                 print(partie)
                 print(distance)
                 if partie == 0 and markerIds[0][0] % 2 == 1:
+                    print(partie)
+                    print(distance)
+                    print("\n")
                     self.M.Avancer(30,0.2)
                     if distance <= 70:
                         partie = 1
