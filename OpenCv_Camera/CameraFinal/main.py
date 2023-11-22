@@ -40,10 +40,10 @@ class ThreadAutomatique(threading.Thread):
                 print('avancer')
                 #self.M.avancer(50,0.1)
 
-            cv2.imshow("tt",img)
+            #cv2.imshow("tt",img)
 
         cap.release()
-        cv2.destroyAllWindows()
+        #cv2.destroyAllWindows()
 
     def run(self):
         self.mode_auto = True
