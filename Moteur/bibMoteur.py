@@ -1,7 +1,7 @@
 if __name__ == "__main__":
     from PCA9685 import PCA9685
 else :
-    from Moteur.PCA9685 import PCA9685
+    from Moteur.PCA9685 import PCA9685 
     
 import time
 
