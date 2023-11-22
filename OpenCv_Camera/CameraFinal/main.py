@@ -20,6 +20,7 @@ class ThreadAutomatique(threading.Thread):
 
     def run(self):
         self.mode_auto = True
+        cpt = 0
         while self.mode_auto: 
             # succes, img = cap.read()
 

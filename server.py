@@ -110,7 +110,7 @@ def action():
         Moteur.Stop()
         Moteur.Tourner(1, 3)
         Moteur.Stop()
-        m.arreter()
+        m.arret()
 
          
     response.add_header("Access-Control-Allow-Origin", "*")
