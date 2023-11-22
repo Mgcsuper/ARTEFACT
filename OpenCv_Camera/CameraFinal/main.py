@@ -52,14 +52,14 @@ class ThreadAutomatique(threading.Thread):
                 distance = np.linalg.norm(tvecs[0]) * 100
                 if partie == markerIds[0][0] % 2:
                     self.M.Avancer(30,0.1)
-                    if distance <= 70:
+                    if distance <= 55:
                         partie -= 1
                         self.M.Stop()
                         time.sleep(0.5)
                         if partie == -1:
                             self.mode_auto = False
                 else :
-                    self.M.Tourner(1,0)
+                    self.M.Tourner(1,0.3)
 
         self.M.Stop()
 
