@@ -30,7 +30,7 @@ class ThreadAutomatique(threading.Thread):
 
     def strategie1(self):
         cap = cv2.VideoCapture(0)
-        partie = 1
+        partie = 0
         deb = time.time()
 
         while self.mode_auto: 
@@ -61,7 +61,7 @@ class ThreadAutomatique(threading.Thread):
                         self.mode_auto = False
                 else :
                     self.M.Tourner(1,0)
-
+                    
         self.M.Stop()
 
                 
