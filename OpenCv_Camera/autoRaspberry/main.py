@@ -5,9 +5,12 @@ from cv2 import aruco
 if __name__ == "__main__":
     from ManipCam import ident_image
     from ManipCam import afficher_contour
+    """
     import sys 
     sys.path.append("../../Moteur")
     import bibMoteur as Engine
+    """
+    
 else :
     from OpenCv_Camera.CameraFinal.ManipCam import ident_image
     from OpenCv_Camera.CameraFinal.ManipCam import afficher_contour
@@ -24,7 +27,7 @@ def strategie1(M):
 
         markerIds, markerCorners, tvecs = ident_image(img)
 
-        M.run(forward,turn)
+        #M.run(forward,turn)
 
         if cv2.waitKey(5) == ord('q'):
             break
@@ -36,17 +39,21 @@ def strategie2(M):
 
         markerIds, markerCorners, tvecs = ident_image(img)
         if markerIds is None:
-            M.tourner(1,0.1)
+            print('tourner')
+            #M.tourner(1,0.1)
         else:
-            M.avancer(50,0.1)
+            print('avancer')
+            #M.avancer(50,0.1)
 
         if cv2.waitKey(5) == ord('q'):
             break
 
-Moteur = Engine.MotorDriver()
-cap = cv2.VideoCapture(0)
+        cv2.imshow("tt",img)
 
-strategie2(Moteur)
+#Moteur = Engine.MotorDriver()
+cap = cv2.VideoCapture(1)
+
+strategie2(None)
 
 # if __name__ == "__main__":
 #     pass
