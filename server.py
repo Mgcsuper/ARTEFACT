@@ -37,7 +37,7 @@ def login_post():
         return "Mauvais mot de passe"
     else:
         print("Log")
-        response.set_cookie('mdp', mot_de_passe,  secure=True, samesite="None")
+        response.set_cookie('mdp', mot_de_passe,  secure=False, samesite="None")
         return "Bon mot de passe"
 
 @get('/data/<path:path>')
