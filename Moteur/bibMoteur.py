@@ -116,7 +116,7 @@ class MotorDriver():
     def test2(self):
         for i in range(10):
             self.run(i*10,0)
-            time.sleep(0.2)
+            time.sleep(0.2) 
         time.sleep(0.2)
         self.run (0,0)
         time.sleep(0.5)
