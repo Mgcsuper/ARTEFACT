@@ -5,11 +5,10 @@ from cv2 import aruco
 if __name__ == "__main__":
     from ManipCam import ident_image
     from ManipCam import afficher_contour
-    """
+
     import sys 
     sys.path.append("../../Moteur")
     import bibMoteur as Engine
-    """
     
 else :
     from OpenCv_Camera.CameraFinal.ManipCam import ident_image
@@ -50,21 +49,19 @@ def strategie2(M):
 
         cv2.imshow("tt",img)
 
-#Moteur = Engine.MotorDriver()
-cap = cv2.VideoCapture(1)
 
-strategie2(None)
 
-# if __name__ == "__main__":
-#     pass
-# else:
-#     Moteur = Engine.MotorDriver()
-#     strategie2(Moteur)
+if __name__ == "__main__":
+    pass
+else:
+    Moteur = Engine.MotorDriver()
+    cap = cv2.VideoCapture(0)
+
+    strategie2(Moteur)
     
 
+    # Release and destroy all windows before termination
+    cap.release()
 
-# Release and destroy all windows before termination
-cap.release()
-
-cv2.destroyAllWindows()
+    cv2.destroyAllWindows()
 
