@@ -30,7 +30,7 @@ class ThreadAutomatique(threading.Thread):
 
     def strategie1(self):
         cap = cv2.VideoCapture(0)
-        partie = 0
+        partie = 1
         deb = time.time()
 
         while self.mode_auto: 
@@ -48,20 +48,19 @@ class ThreadAutomatique(threading.Thread):
                     self.M.Stop()
 
             else :
+                deb = time.time()
                 distance = np.linalg.norm(tvecs[0]) * 100
-                if partie == 0 and markerIds[0][0] % 2 == 1:
+                if partie == markerIds[0][0] % 2:
                     self.M.Avancer(30,0.1)
                     if distance <= 70:
-                        partie = 1
+                        partie -= 1
                         self.M.Stop()
                         time.sleep(0.5)
-                elif partie == 1 and markerIds[0][0] % 2 == 0:
-                    self.M.Avancer(30,0.1)
-                    if distance <= 70:
-                        self.mode_auto = False
+                        if partie == -1:
+                            self.mode_auto = False
                 else :
                     self.M.Tourner(1,0)
-                    
+
         self.M.Stop()
 
                 

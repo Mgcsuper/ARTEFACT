@@ -100,16 +100,10 @@ def action():
         Moteur.Stop()
 
     if action == "auto" :
-        Moteur.Stop()
-        Moteur.Tourner(1, 3)
-        Moteur.Stop()
         a.modeAuto()
         
 
     elif action == "notauto" :
-        Moteur.Stop()
-        Moteur.Tourner(1, 3)
-        Moteur.Stop()
         a.modeManuel()
 
          
