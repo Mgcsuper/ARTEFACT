@@ -3,10 +3,10 @@ import glob
 from cv2 import aruco
 import numpy as np
 
-dictionary = cv.aruco.Dictionary_get(cv.aruco.DICT_6X6_50)
-#dictionary = cv.aruco.getPredefinedDictionary(cv.aruco.DICT_6X6_50)
-parameters =  cv.aruco.DetectorParameters_create()
-#parameters =  cv.aruco.DetectorParameters()
+dictionary = cv2.aruco.Dictionary_get(cv.aruco.DICT_6X6_50)
+#dictionary = cv2.aruco.getPredefinedDictionary(cv.aruco.DICT_6X6_50)
+parameters =  cv2.aruco.DetectorParameters_create()
+#parameters =  cv2.aruco.DetectorParameters()
 #detector = cv2.aruco.ArucoDetector(dictionary, parameters)
 
 distor = np.array([[ 0.159745702, -0.758973669, -0.00186614215e-03,  0.00432801264, -3.73756371]])    
@@ -38,8 +38,8 @@ def afficher_distance(img, dist,position, ID):
 
 
 def ident_image(img):
-    markerCorners, markerIds, rejectedCandidates = cv.aruco.detectMarkers(img, dictionary, parameters=parameters)
-    rvecs, tvecs, trash = cv.aruco.estimatePoseSingleMarkers(markerCorners, size_of_marker , mtx, distor)
+    markerCorners, markerIds, rejectedCandidates = cv2.aruco.detectMarkers(img, dictionary, parameters=parameters)
+    rvecs, tvecs, trash = cv2.aruco.estimatePoseSingleMarkers(markerCorners, size_of_marker , mtx, distor)
     
     print(markerIds)
 
