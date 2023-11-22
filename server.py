@@ -104,14 +104,13 @@ def action():
         Moteur.Stop()
         Moteur.Tourner(1, 3)
         Moteur.Stop()
+        child = multiprocessing.Process(target=cam.lancer_mode_auto(), args=(), daemon=True)
         child.start()
 
     elif action == "notauto" :
         Moteur.Stop()
         Moteur.Tourner(1, 3)
         Moteur.Stop()
-        child.kill()
-
 
          
     response.add_header("Access-Control-Allow-Origin", "*")
@@ -122,5 +121,4 @@ def error404(error):
     return "Unable to find the page. Try <a href='/login'>here</a>"
 
 
-child = multiprocessing.Process(target=cam.lancer_mode_auto(), args=(), daemon=True)
 run(host='robotpi-18.enst.fr', port=8080, debug=True)

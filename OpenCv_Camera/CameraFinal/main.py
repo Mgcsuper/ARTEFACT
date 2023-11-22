@@ -14,9 +14,13 @@ else :
 import numpy as np
 
 
+mode_auto = False
+
 def lancer_mode_auto ():
     #cap = cv2.VideoCapture(0)
-    while True: 
+    global mode_auto
+    mode_auto = True
+    while mode_auto: 
         # succes, img = cap.read()
 
         # markerIds, markerCorners, tvecs = ident_image(img)
@@ -32,3 +36,6 @@ def lancer_mode_auto ():
 
     # cv2.destroyAllWindows()
 
+def sortir_mode_auto():
+    global mode_auto
+    mode_auto = False
