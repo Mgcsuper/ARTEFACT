@@ -13,17 +13,11 @@ import numpy as np
 
 mode_auto = False
 
-<<<<<<< HEAD
-
-while True: 
-    succes, img = cap.read()
-=======
 def lancer_mode_auto ():
     #cap = cv2.VideoCapture(0)
     mode_auto = True
     while mode_auto: 
         # succes, img = cap.read()
->>>>>>> ceadd0242eff4f67062928f4247e7435d63385ea
 
         # markerIds, markerCorners, tvecs = ident_image(img)
 
