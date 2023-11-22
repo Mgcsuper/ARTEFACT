@@ -33,16 +33,12 @@ class ThreadAutomatique(threading.Thread):
             succes, img = cap.read()
 
             markerIds, markerCorners, tvecs = ident_image(img)
-            
+
             if markerIds is None:
-                print('tourner')
-                #self.M.tourner(1,0.1)
+                self.M.tourner(1,0.1)
             else:
-                print('avancer')
-                #self.M.avancer(50,0.1)
-
-            #cv2.imshow("tt",img)
-
+                self.M.avancer(50,0.1)
+        
         cap.release()
         #cv2.destroyAllWindows()
 
