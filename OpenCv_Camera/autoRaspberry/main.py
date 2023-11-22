@@ -5,8 +5,8 @@ from cv2 import aruco
 if __name__ == "__main__":
     from ManipCam import ident_image
     from ManipCam import afficher_contour
-    import os 
-    os.path.append("../../Moteur")
+    import sys 
+    sys.path.append("../../Moteur")
     import bibMoteur as Engine
 else :
     from OpenCv_Camera.CameraFinal.ManipCam import ident_image
