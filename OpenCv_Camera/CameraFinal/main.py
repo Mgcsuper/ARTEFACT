@@ -38,7 +38,11 @@ class ThreadAutomatique(threading.Thread):
             markerIds, markerCorners, tvecs = ident_image(img)
 
             if markerIds is None :
-                self.M.Tourner(1,0)
+                if compte > 3 :
+                    self.M.Tourner(1,0)
+                else :
+                    self.M.Stop()
+                    compte += 1
             else:
                 distance = np.linalg.norm(tvecs[0]) * 100
                 print(partie)
