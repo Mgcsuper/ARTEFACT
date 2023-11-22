@@ -57,19 +57,27 @@ class MotorDriver():
         MASpeed = forw + turn
         MBSpeed = forw - turn
         if MASpeed < 0 :
+            if MASpeed <= -100 :
+                MASpeed = -100
             pwm.setLevel(self.AIN1, 0)
             pwm.setLevel(self.AIN2, 1)
             pwm.setDutycycle(self.PWMA, -MASpeed)
         else :
+            if MASpeed >= 100 :
+                MASpeed = 100
             pwm.setLevel(self.AIN1, 1)
             pwm.setLevel(self.AIN2, 0)
             pwm.setDutycycle(self.PWMA, MASpeed)
 
         if MBSpeed < 0 :
+            if MBSpeed <= -100 :
+                MBSpeed = -100
             pwm.setLevel(self.BIN1, 0)
             pwm.setLevel(self.BIN2, 1)
             pwm.setDutycycle(self.PWMB, -MBSpeed)
         else :
+            if MBSpeed >= 100 :
+                MBSpeed = 100
             pwm.setLevel(self.BIN1, 1)
             pwm.setLevel(self.BIN2, 0)
             pwm.setDutycycle(self.PWMB, MBSpeed)
@@ -113,17 +121,54 @@ class MotorDriver():
 
 
 
-    def test2(self):
-        for i in range(10):
-            self.run(i*10,0)
-            time.sleep(0.2) 
-        time.sleep(0.2)
-        self.run (0,0)
-        time.sleep(0.5)
+    def test2(self, num):
+        if num == 1:
+            for i in range(10):
+                self.run(i*10,0)
+                time.sleep(0.2) 
+            time.sleep(0.2)
+            self.run (0,0)
+            time.sleep(0.5)
+
+        if num == 2:
+            for i in range(10):
+                self.run(0,i*10)
+                time.sleep(0.2) 
+            time.sleep(0.2)
+            
+            self.run (0,0)
+            time.sleep(0.5)
+
+        if num == 2:
+            for i in range(10):
+                self.run(i*10,i*10)
+                time.sleep(0.2) 
+            time.sleep(0.2)
+
+            self.run (0,0)
+            time.sleep(0.5)
+
+        if num == 3:
+            for i in range(5):
+                self.run(i*10,0)
+                time.sleep(0.2) 
+            time.sleep(0.2)
+
+            for i in range(5):
+                self.run(50,i*10)
+                time.sleep(0.2)
+            time.sleep(0.2)
+
+            self.run (0,0)
+            time.sleep(0.2)
+
+
     
 if __name__ == "__main__":
     M = MotorDriver()
-    M.test2()
+    M.test2(2)
+    time.sleep(0.5)
+    M.test2(3)
 
 
     
