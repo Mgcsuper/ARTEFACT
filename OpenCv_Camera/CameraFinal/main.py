@@ -17,9 +17,11 @@ class ThreadAutomatique(threading.Thread):
     def __init__(self):
         threading.Thread.__init__(self)
         print("Thread Créé")
+        self.already = False
 
     def run(self):
         self.mode_auto = True
+        self.already = True
         cpt = 0
         while self.mode_auto: 
             # succes, img = cap.read()
@@ -35,3 +37,6 @@ class ThreadAutomatique(threading.Thread):
     
     def arret(self):
         self.mode_auto = False
+
+    def alreadyStarted(self):
+        return self.already
