@@ -104,7 +104,8 @@ def action():
         Moteur.Stop()
         Moteur.Tourner(1, 3)
         Moteur.Stop()
-        cam.lancer_mode_auto()
+        child = multiprocessing.Process(target=cam.lancer_mode_auto(), args=(), daemon=True)
+        child.start()
 
     elif action == "notauto" :
         cam.sortir_mode_auto()
