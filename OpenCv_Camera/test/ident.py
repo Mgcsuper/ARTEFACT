@@ -57,7 +57,8 @@ def distancePoint(pt1,pt2):     # distance entre deux point en pixel
     return ((pt1[0]-pt2[0])**2 + (pt1[1]-pt2[1])**2)**(1/2)
 
 
-distance_focal = FocalLength(distance_calibrage, largeur, largeur_virtuel)
+# distance_focal = FocalLength(distance_calibrage, largeur, largeur_virtuel)
+
 def ident_image(img):
     markerCorners, markerIds, rejectedCandidates = cv.aruco.detectMarkers(img, dictionary, parameters=parameters)
     rvecs, tvecs, trash = cv.aruco.estimatePoseSingleMarkers(markerCorners, size_of_marker , mtx, distor)
