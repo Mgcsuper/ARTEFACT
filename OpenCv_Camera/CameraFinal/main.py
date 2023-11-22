@@ -1,51 +1,69 @@
-import cv2 
+import cv2 import aruco
 import glob 
 import time
 import threading
 
-
 if __name__ == "__main__":
     from ManipCam import ident_image
     from ManipCam import afficher_contour
+    
+    import sys 
+    sys.path.append("../../Moteur")
+    import bibMoteur as Engine
+    
 else :
     from OpenCv_Camera.CameraFinal.ManipCam import ident_image
     from OpenCv_Camera.CameraFinal.ManipCam import afficher_contour
-
+    import Moteur.bibMoteur as Engine
 
 import numpy as np
+
+
 class ThreadAutomatique(threading.Thread):
-    def __init__(self):
+    def __init__(self, Moteur):
+        self.M = Moteur
         threading.Thread.__init__(self)
         print("Thread Créé")
         self.already = False
 
+    def strategie2(self):
+        while self.mode_auto: 
+            succes, img = cap.read()
+
+            markerIds, markerCorners, tvecs = ident_image(img)
+            if markerIds is None:
+                print('tourner')
+                #self.M.tourner(1,0.1)
+            else:
+                print('avancer')
+                #self.M.avancer(50,0.1)
+
+            cv2.imshow("tt",img)
+
     def run(self):
         self.mode_auto = True
         self.already = True
-        cpt = 0
-        while self.mode_auto: 
-            # succes, img = cap.read()
 
-            # markerIds, markerCorners, tvecs = ident_image(img)
+        cap = cv2.VideoCapture(1)
 
-            # cv2.imshow('Img',img)
-            time.sleep(1)
-            # if cv2.waitKey(5) == ord('q'):
-            #     break
-            cpt+=1
-            print("bonjour",cpt)
+        self.strategie2()
+
+        cap.release()
+        cv2.destroyAllWindows()
+
     
     def arret(self):
         self.mode_auto = False
 
 class Automatique:
-    def __init__(self):
+    def __init__(self, Moteur):
+        self.M = Moteur
         self.cthread = None
         self.auto = False
 
     def modeAuto(self):
         if not self.auto :
-            self.cthread = ThreadAutomatique()
+            self.cthread = ThreadAutomatique(self.M)
             self.cthread.start()
             self.auto = True
             

@@ -2,11 +2,11 @@ from ArtefactServeur.bottle import *
 import Moteur.bibMoteur as Engine
 import json
 import multiprocessing
-import OpenCv_Camera.CameraFinal.main as cam
+import OpenCv_Camera.CameraFinal.main as auto
 
 
 Moteur = Engine.MotorDriver()
-a = cam.Automatique()
+a = auto.Automatique()
 mot_de_passe = "drivingd"
 
 @get('/hello')
