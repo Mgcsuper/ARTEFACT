@@ -5,7 +5,7 @@ import numpy as np
 
 dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_6X6_50)
 parameters =  cv2.aruco.DetectorParameters()
-detector = cv2.aruco.ArucoDetector(dictionary, parameters)
+#detector = cv2.aruco.ArucoDetector(dictionary, parameters)
 
 distor = np.array([[ 0.159745702, -0.758973669, -0.00186614215e-03,  0.00432801264, -3.73756371]])    
 '''Coefficient de distortion'''
@@ -47,15 +47,15 @@ def ident_image(img):
     print("\n")
 
     # pour faire apparitre sur l'image les contour vert et la distance et l'ID en rouge
-    if markerIds != None and rvecs != None and tvecs != None:
+    if markerIds != None and tvecs != None:
         for i in range(len(markerIds)):
             distance= np.linalg.norm(tvecs[i]) * 100
             print("La distance est",distance,"cm")
-            print(id)
+            print(markerIds[i])
 
             afficher_contour(img, markerCorners[i])
             afficher_distance(img, distance, markerCorners[i][0][0], markerIds[i][0])
     
     
-    return markerIds
+    return markerIds, markerCorners, tvecs
 
