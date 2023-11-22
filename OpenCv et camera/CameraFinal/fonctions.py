@@ -18,11 +18,6 @@ size_of_marker =  0.05 # longueur du marqueur en mètre
 
 GREEN = (0, 255, 0)
 RED = (0, 0, 255)
-'''
-largeur = 5                 # largeur des QR code que l'on va utiliser en centimètre
-distance_calibrage = 20     # distance du QR code lors du calibrage
-largeur_virtuel = 328       # largeur du QR code (de largeur 5cm) en pixel à une distance de 20cm
-'''
 fonts = cv2.FONT_HERSHEY_COMPLEX
 
 
