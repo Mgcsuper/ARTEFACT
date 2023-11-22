@@ -1,9 +1,9 @@
 from ArtefactServeur.bottle import *
-from Moteur.bibMoteur import *
+#import Moteur.bibMoteur as Engine
 import json
 
 
-Moteur = MotorDriver()
+#Moteur = Engine.MotorDriver()
 
 mot_de_passe = "drivingd"
 
@@ -21,7 +21,6 @@ def icone():
 def login():
     if request.cookies.get('mdp', 'UNDEFINED') == mot_de_passe:
         redirect('/hello')
-        return "Bon mot de passe"
     return static_file("page_login.html", root='ArtefactServeur/')
 
 @post('/postlogin')
@@ -57,16 +56,16 @@ def action():
 
     temps = 0
     
-    if action == "up" :
-        Moteur.Avancer(100, temps)
-    elif action == "down" :
-        Moteur.Reculer(100, temps)
-    elif action == "left" :
-        Moteur.Tourner(0, temps)
-    elif action == "right" :
-        Moteur.Tourner(1, temps)
-    if action == "stop" :
-        Moteur.Stop()
+    # if action == "up" :
+    #     Moteur.Avancer(100, temps)
+    # elif action == "down" :
+    #     Moteur.Reculer(100, temps)
+    # elif action == "left" :
+    #     Moteur.Tourner(0, temps)
+    # elif action == "right" :
+    #     Moteur.Tourner(1, temps)
+    # if action == "stop" :
+    #     Moteur.Stop()
          
     response.add_header("Access-Control-Allow-Origin", "*")
     print("Requête  GET\taction="+action+"")
@@ -88,16 +87,16 @@ def action():
 
     temps = 0
     
-    if action == "up" :
-        Moteur.Avancer(100, temps)
-    elif action == "down" :
-        Moteur.Reculer(100, temps)
-    elif action == "left" :
-        Moteur.Tourner(0, temps)
-    elif action == "right" :
-        Moteur.Tourner(1, temps)
-    if action == "stop" :
-        Moteur.Stop()
+    # if action == "up" :
+    #     Moteur.Avancer(100, temps)
+    # elif action == "down" :
+    #     Moteur.Reculer(100, temps)
+    # elif action == "left" :
+    #     Moteur.Tourner(0, temps)
+    # elif action == "right" :
+    #     Moteur.Tourner(1, temps)
+    # if action == "stop" :
+    #     Moteur.Stop()
          
     response.add_header("Access-Control-Allow-Origin", "*")
     print("Requête POST\taction="+action+"")
