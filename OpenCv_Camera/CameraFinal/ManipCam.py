@@ -41,7 +41,6 @@ def ident_image(img):
     markerCorners, markerIds, rejectedCandidates = cv2.aruco.detectMarkers(img, dictionary, parameters=parameters)
     rvecs, tvecs, trash = cv2.aruco.estimatePoseSingleMarkers(markerCorners, size_of_marker , mtx, distor)
     
-    print(markerIds)
 
     # pour faire apparitre sur l'image les contour vert et la distance et l'ID en rouge
     if markerIds != None and tvecs is not None:

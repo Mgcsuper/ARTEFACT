@@ -28,16 +28,30 @@ class ThreadAutomatique(threading.Thread):
 
     def strategie2(self):
         cap = cv2.VideoCapture(0)
+        partie = 0
 
         while self.mode_auto: 
+
             succes, img = cap.read()
 
             markerIds, markerCorners, tvecs = ident_image(img)
 
-            if markerIds is None:
+            if markerIds is None :
                 self.M.Tourner(1,0.1)
             else:
-                self.M.Avancer(50,0.1)
+                distance = np.linalg.norm(tvecs[i]) * 100
+                if partie == 0 and markerIds[0][0] % 2 == 1:
+                    self.M.Avancer(50,0.1)
+                    if distance <= 25:
+                        partie = 1
+                        self.M.Stop()
+                        time.sleep(0.5)
+                elif partie == 1 and markerIds[0][0] % 2 == 0:
+                    self.M.Avancer(50,0.1)
+                    if distance <= 25:
+                        self.mode_auto = False
+                else :
+                    self.M.Tourner(1,0.1)
 
         cap.release()
         #cv2.destroyAllWindows()
@@ -70,6 +84,7 @@ class Automatique:
             self.cthread.arret()
             self.cthread = None
             self.auto = False
+            self.M.Stop()
 
 if __name__ == "__main__":
     M = Engine.MotorDriver()
