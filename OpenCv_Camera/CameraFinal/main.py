@@ -33,7 +33,7 @@ class ThreadAutomatique(threading.Thread):
             succes, img = cap.read()
 
             #markerIds, markerCorners, tvecs = ident_image(img)
-            if markerIds is None:
+            if None is None:
                 print('tourner')
                 #self.M.tourner(1,0.1)
             else:
