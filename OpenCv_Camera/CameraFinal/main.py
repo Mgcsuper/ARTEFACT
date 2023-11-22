@@ -26,6 +26,27 @@ class ThreadAutomatique(threading.Thread):
         print("Thread Créé")
         self.already = False
 
+
+    def strategie1(self):
+        cap = cv2.VideoCapture(0)
+        partie = 0
+
+        while self.mode_auto: 
+
+            succes, img = cap.read()
+
+            markerIds, markerCorners, tvecs = ident_image(img)
+
+            if markerIds is None :
+                self.M.Tourner(1,0.2)
+                self.M.Stop()
+                time.sleep(0.2)
+            else :
+                distance = np.linalg.norm(tvecs[0]) * 100
+                print(markerIds)
+                print(distance)
+                
+
     def strategie2(self):
         cap = cv2.VideoCapture(0)
         partie = 0
@@ -75,7 +96,7 @@ class ThreadAutomatique(threading.Thread):
         self.mode_auto = True
         self.already = True
 
-        self.strategie2()
+        self.strategie1()
 
     
     def arret(self):
