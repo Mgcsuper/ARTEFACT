@@ -53,7 +53,54 @@ class MotorDriver():
             pwm.setLevel(self.BIN2, 0)
         time.sleep(temps)
 
+    def run(self, forw, trun, speed):
+        A1 = 0
+        A2 = 0
+        B1 = 0
+        B2 = 0
+        pwm.setDutycycle(self.PWMB, speed)
+        pwm.setDutycycle(self.PWMA, speed)
+
 
     def Stop(self):
         pwm.setDutycycle(self.PWMA, 0)
         pwm.setDutycycle(self.PWMB, 0)
+
+
+    def test1(self, num):
+        pwm.setDutycycle(self.PWMB, 40)
+        pwm.setDutycycle(self.PWMA, 40)
+
+        match num:
+            case 1:
+                for i in range(10):
+                    pwm.setLevel(self.AIN1, i/10)
+                    pwm.setLevel(self.AIN2, 0)
+                    time.sleep(0.2)
+
+            case 2:
+                for i in range(10):
+                    pwm.setLevel(self.AIN1, i/10)
+                    pwm.setLevel(self.AIN2, i/10)
+                    print('rien?')
+                    time.sleep(0.2)
+
+            case 3:
+                for i in range(10):
+                    pwm.setLevel(self.AIN1, i/10)
+                    pwm.setLevel(self.AIN2, 0.5)
+                    time.sleep(0.2)
+
+            case 4:
+                for i in range(10):
+                    pwm.setLevel(self.AIN1, i/10)
+                    pwm.setLevel(self.AIN2, 1)
+                    time.sleep(0.2)
+
+
+    def test2(self):
+        pass
+    
+if __name__ == "__main__":
+    M = MotorDriver()
+    M.test1(1)

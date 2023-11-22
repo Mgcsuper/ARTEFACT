@@ -47,7 +47,7 @@ def ident_image(img):
     print("\n")
 
     # pour faire apparitre sur l'image les contour vert et la distance et l'ID en rouge
-    if markerIds != None and tvecs != None:
+    if markerIds != None and tvecs is not None:
         for i in range(len(markerIds)):
             distance= np.linalg.norm(tvecs[i]) * 100
             print("La distance est",distance,"cm")
