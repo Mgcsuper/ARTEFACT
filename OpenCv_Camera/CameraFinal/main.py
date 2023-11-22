@@ -69,6 +69,7 @@ class Automatique:
             self.auto = True
             
     def modeManuel(self):
-        self.cthread.arret()
-        self.cthread = None
-        self.auto = False
+        if self.auto :
+            self.cthread.arret()
+            self.cthread = None
+            self.auto = False
