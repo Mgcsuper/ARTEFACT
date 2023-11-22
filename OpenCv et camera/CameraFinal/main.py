@@ -1,8 +1,8 @@
 import cv2 
 import glob 
 from cv2 import aruco
-from fcts import ident_image
-from fcts import afficher_contour
+from ManipCam import ident_image
+from ManipCam import afficher_contour
 import numpy as np
 
 GREEN = (0, 255, 0)
@@ -44,18 +44,6 @@ while True:
             dist= distance * 100
             print("La distance est",dist,"cm")
             print(id)
-
-    '''if markerCorners != ():
-        afficher_contour(img, markerCorners)
-        print(markerCorners)
-        afficher_distance(img,dist,markerIds)''' 
-    '''print(len(markerCorners),len(markerCorners[0]),len(markerCorners[0][0]),markerCorners[0][0][0])
-    '''  
-
-    ''' if markerCorners != ():
-        afficher_contour(img, markerCorners)
-        print(markerCorners)
-        afficher_distance(img,dist,markerIds) '''
 
     if cv2.waitKey(5) == ord('q'):
         break
