@@ -6,7 +6,7 @@ import OpenCv_Camera.CameraFinal.main as cam
 
 
 Moteur = Engine.MotorDriver()
-m = cam.ThreadAutomatique()
+a = cam.Automatique()
 mot_de_passe = "drivingd"
 
 @get('/hello')
@@ -104,14 +104,14 @@ def action():
         Moteur.Stop()
         Moteur.Tourner(1, 3)
         Moteur.Stop()
-        m.start()
+        a.modeAuto()
+        
 
     elif action == "notauto" :
         Moteur.Stop()
         Moteur.Tourner(1, 3)
         Moteur.Stop()
-        m.arret()
-        m.join()
+        a.modeManuel()
 
          
     response.add_header("Access-Control-Allow-Origin", "*")

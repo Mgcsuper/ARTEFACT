@@ -37,3 +37,19 @@ class ThreadAutomatique(threading.Thread):
     
     def arret(self):
         self.mode_auto = False
+
+class Automatique:
+    def __init__(self):
+        self.cthread = None
+        self.auto = False
+
+    def modeAuto(self):
+        if not self.auto :
+            self.cthread = ThreadAutomatique()
+            self.cthread.start()
+            self.auto = True
+            
+    def modeManuel(self):
+        self.cthread.arret()
+        self.cthread = None
+        self.auto = False
