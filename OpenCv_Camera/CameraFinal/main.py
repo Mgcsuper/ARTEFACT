@@ -70,7 +70,7 @@ class ThreadAutomatique(threading.Thread):
     def strategie0(self):
         cap = cv2.VideoCapture(0)
         partie = 0
-        compte = 0
+        deb = time.time()
 
         while self.mode_auto: 
 
@@ -79,37 +79,41 @@ class ThreadAutomatique(threading.Thread):
             markerIds, markerCorners, tvecs = ident_image(img)
 
             if markerIds is None :
-                if compte > 5 :
-                    self.M.Tourner(1,0.2)
-                    self.M.Stop()
-                    time.sleep(0.2)
+                if time.time() - deb > 0.3 :
+                    if time.time() - deb > 0.5:
+                        deb = time.time()
+                    self.M.Tourner(1,0)
                 else :
                     self.M.Stop()
-                    time.sleep(0.1)
-                    compte += 1
-            else:
-                compte = 0
+
+            else :
                 distance = np.linalg.norm(tvecs[0]) * 100
-                print(partie)
-                print(distance)
                 if partie == 0 and markerIds[0][0] % 2 == 1:
-                    print(partie)
-                    print(distance)
-                    print("\n")
-                    self.M.Avancer(30,0.2)
+                    if distance < 150:
+                        self.M.Avancer(30,0.1)
+                    elif distance < 350:
+                        self.M.Avancer(40,0.3)
+                    else:
+                        self.M.Avancer(70,0.3)
+
+
                     if distance <= 70:
                         partie = 1
                         self.M.Stop()
                         time.sleep(0.5)
                 elif partie == 1 and markerIds[0][0] % 2 == 0:
-                    self.M.Avancer(30,0.2)
+                    if distance < 150:
+                        self.M.Avancer(30,0.1)
+                    elif distance < 350:
+                        self.M.Avancer(40,0.3)
+                    else:
+                        self.M.Avancer(70,0.3)
                     if distance <= 70:
                         self.mode_auto = False
                 else :
                     self.M.Tourner(1,0)
-
-        cap.release()
-        #cv2.destroyAllWindows()
+                    
+        self.M.Stop()
     
     def strategie2(self):
         cap = cv2.VideoCapture(0)
