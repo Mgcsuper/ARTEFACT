@@ -40,8 +40,8 @@ class ThreadAutomatique(threading.Thread):
             markerIds, markerCorners, tvecs = ident_image(img)
 
             if markerIds is None :
-                if time.time() - deb > 0.3 :
-                    if time.time() - deb > 0.5:
+                if time.time() - deb > 0.4 :
+                    if time.time() - deb > 0.6:
                         deb = time.time()
                     self.M.Tourner(1,0)
                 else :
@@ -51,7 +51,7 @@ class ThreadAutomatique(threading.Thread):
                 deb = time.time()
                 distance = np.linalg.norm(tvecs[0]) * 100
                 if partie == markerIds[0][0] % 2:
-                    self.M.Avancer(30,0.1)
+                    self.M.Avancer(40,0)
                     if distance <= 55:
                         partie -= 1
                         self.M.Stop()
