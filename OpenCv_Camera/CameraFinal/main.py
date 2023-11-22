@@ -155,12 +155,14 @@ class Automatique:
         self.auto = False
 
     def modeAuto(self):
+        print("mode auto", self.auto)
         if not self.auto :
             self.cthread = ThreadAutomatique(self.M)
             self.cthread.start()
             self.auto = True
             
     def modeManuel(self):
+        print("mode unauto", self.auto)
         if self.auto :
             self.cthread.arret()
             self.cthread = None
