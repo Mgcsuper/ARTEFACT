@@ -44,31 +44,31 @@ def login_post():
 def envoyerFichierDonnee(path):
     return static_file(path, root="ArtefactServeur/data/")
 
-@get('/action')
-def action():
-    try:
-        action = request.query["action"]
-    except:
-        print("Serveur : Une requête non conforme a été envoyée au serveur.")
-        return
+# @get('/action')
+# def action():
+#     try:
+#         action = request.query["action"]
+#     except:
+#         print("Serveur : Une requête non conforme a été envoyée au serveur.")
+#         return
     
-    print("Action réalisée")
+#     print("Action réalisée")
 
-    temps = 0
+#     temps = 0
     
-    if action == "up" :
-        Moteur.Avancer(100, temps)
-    elif action == "down" :
-        Moteur.Reculer(100, temps)
-    elif action == "left" :
-        Moteur.Tourner(0, temps)
-    elif action == "right" :
-        Moteur.Tourner(1, temps)
-    if action == "stop" :
-        Moteur.Stop()
+#     if action == "up" :
+#         Moteur.Avancer(100, temps)
+#     elif action == "down" :
+#         Moteur.Reculer(100, temps)
+#     elif action == "left" :
+#         Moteur.Tourner(0, temps)
+#     elif action == "right" :
+#         Moteur.Tourner(1, temps)
+#     if action == "stop" :
+#         Moteur.Stop()
          
-    response.add_header("Access-Control-Allow-Origin", "*")
-    print("Requête  GET\taction="+action+"")
+#     response.add_header("Access-Control-Allow-Origin", "*")
+#     print("Requête  GET\taction="+action+"")
 
 @post('/action')
 def action():
