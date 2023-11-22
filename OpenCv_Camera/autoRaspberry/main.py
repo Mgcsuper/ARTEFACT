@@ -44,9 +44,9 @@ def strategie2(M):
             break
 
 Moteur = Engine.MotorDriver()
-strategie2(Moteur)
-
 cap = cv2.VideoCapture(0)
+
+strategie2(Moteur)
 
 # if __name__ == "__main__":
 #     pass
