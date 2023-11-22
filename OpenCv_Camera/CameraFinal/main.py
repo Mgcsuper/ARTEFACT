@@ -36,14 +36,13 @@ class ThreadAutomatique(threading.Thread):
 
 
         while self.mode_auto: 
-            print('boucle')
             succes, img = cap.read()
 
             markerIds, markerCorners, tvecs = ident_image(img)
 
             if markerIds is None :
+                compte += 1
                 if compte > 10 :
-                    compte += 1
                     if time.time() - deb > 0.4 :
                         if time.time() - deb > 0.6:
                             deb = time.time()
@@ -139,7 +138,6 @@ class ThreadAutomatique(threading.Thread):
         #cv2.destroyAllWindows()
 
     def run(self):
-        print('is runing')
         self.mode_auto = True
 
         self.strategie1()
