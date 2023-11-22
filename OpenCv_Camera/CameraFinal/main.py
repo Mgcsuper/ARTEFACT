@@ -26,10 +26,10 @@ class ThreadAutomatique(threading.Thread):
         print("Thread Créé")
         self.already = False
 
-
     def strategie1(self):
         cap = cv2.VideoCapture(0)
         partie = 0
+        deb = time.time()
 
         while self.mode_auto: 
 
@@ -38,9 +38,13 @@ class ThreadAutomatique(threading.Thread):
             markerIds, markerCorners, tvecs = ident_image(img)
 
             if markerIds is None :
-                self.M.Tourner(1,0.2)
-                self.M.Stop()
-                time.sleep(0.2)
+                if time.time() - deb > 0.3 :
+                    if time.time() - deb > 0.5:
+                        deb = time.time()
+                    self.M.Tourner(1)
+                else :
+                    self.M.Stop()
+
             else :
                 self.M.Stop()
                 distance = np.linalg.norm(tvecs[0]) * 100
