@@ -68,33 +68,42 @@ class MotorDriver():
 
 
     def test1(self, num):
-        pwm.setDutycycle(self.PWMB, 40)
-        pwm.setDutycycle(self.PWMA, 40)
+        pwm.setDutycycle(self.PWMA, 0)
+        pwm.setDutycycle(self.PWMB, 0)
+        
 
         if num == 1:
+            pwm.setLevel(self.AIN1, 1)
+            pwm.setLevel(self.AIN2, 0)
             for i in range(10):
-                pwm.setLevel(self.AIN1, i/10)
-                pwm.setLevel(self.AIN2, 0)
+                print('1')
+                pwm.setDutycycle(self.PWMA, i*10)
                 time.sleep(0.2)
 
         if num == 2:
             for i in range(10):
-                pwm.setLevel(self.AIN1, i/10)
-                pwm.setLevel(self.AIN2, i/10)
-                print('rien?')
+                pwm.setLevel(self.AIN1, 1)
+                pwm.setLevel(self.AIN2, 0)
+                print('2')
+                pwm.setDutycycle(self.PWMA, i*10)
                 time.sleep(0.2)
 
         if num == 3:
+            pwm.setLevel(self.AIN1, 0.5)
+            pwm.setLevel(self.AIN2, 0)
             for i in range(10):
-                pwm.setLevel(self.AIN1, i/10)
-                pwm.setLevel(self.AIN2, 0.5)
+                print('1')
+                pwm.setDutycycle(self.PWMA, i*10)
                 time.sleep(0.2)
 
         if num == 4:
             for i in range(10):
-                pwm.setLevel(self.AIN1, i/10)
+                pwm.setLevel(self.AIN1, 0)
                 pwm.setLevel(self.AIN2, 1)
+                print('2')
+                pwm.setDutycycle(self.PWMA, i*10)
                 time.sleep(0.2)
+
 
 
     def test2(self):
@@ -103,3 +112,16 @@ class MotorDriver():
 if __name__ == "__main__":
     M = MotorDriver()
     M.test1(1)
+    M.Stop()
+    time.sleep(0.5)
+
+    M.test1(3)
+    M.Stop()
+    time.sleep(0.5)
+
+    M.test1(4)
+    M.Stop()
+    time.sleep(0.5)
+
+    M.test1(2)
+    M.Stop()
