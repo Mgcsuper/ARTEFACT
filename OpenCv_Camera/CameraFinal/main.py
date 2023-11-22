@@ -30,7 +30,7 @@ class ThreadAutomatique(threading.Thread):
 
     def strategie1(self):
         cap = cv2.VideoCapture(0)
-        partie = 1
+        partie = 0
         deb = time.time()
         compte = 0
 
