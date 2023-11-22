@@ -46,7 +46,7 @@ def distancePoint(pt1,pt2):     # distance entre deux point en pixel
 distance_focal = FocalLength(distance_calibrage, largeur, largeur_virtuel)
 def ident_image(img):
     markerCorners, markerIds, rejectedCandidates = cv.aruco.detectMarkers(img, dictionary, parameters=parameters)
-    rvecs, tvecs, trash = aruco.estimatePoseSingleMarkers(markerCorners, size_of_marker , mtx, distor)
+    rvecs, tvecs, trash = cv.aruco.estimatePoseSingleMarkers(markerCorners, size_of_marker , mtx, distor)
 
     """ # pour faire apparaitre sur l'image les contour vert et la distance et l'ID en rouge
     if markerIds != None:
