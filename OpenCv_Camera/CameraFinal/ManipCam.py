@@ -36,9 +36,10 @@ def afficher_distance(img, dist,position, ID):
 
 
 def ident_image(img):
+    print("in ident_image")
     markerCorners, markerIds, rejectedCandidates = cv2.aruco.detectMarkers(img, dictionary, parameters=parameters)
     # rvecs, tvecs, trash = aruco.estimatePoseSingleMarkers(markerCorners, size_of_marker , mtx, distor)
-    tvec = ()
+    tvecs = ()
     print("ID = ", markerIds)
 
     # pour faire apparitre sur l'image les contour vert et la distance et l'ID en rouge
