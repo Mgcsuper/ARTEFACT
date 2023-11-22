@@ -15,6 +15,7 @@ else :
 import numpy as np
 class ThreadAutomatique(threading.Thread):
     def __init__(self):
+        threading.Thread.__init__(self)
         print("Thread Créé")
 
     def run(self):
