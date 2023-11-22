@@ -89,9 +89,9 @@ def action():
     temps = 0
     
     if action == "up" :
-        Moteur.Avancer(100, temps)
+        Moteur.Avancer(50, temps)
     elif action == "down" :
-        Moteur.Reculer(100, temps)
+        Moteur.Reculer(50, temps)
     elif action == "left" :
         Moteur.Tourner(1, temps)
     elif action == "right" :
