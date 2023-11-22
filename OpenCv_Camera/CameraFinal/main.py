@@ -50,6 +50,9 @@ class ThreadAutomatique(threading.Thread):
                 distance = np.linalg.norm(tvecs[0]) * 100
                 print(markerIds)
                 print(distance)
+                time.sleep(0.5)
+
+                
                 
 
     def strategie0(self):
