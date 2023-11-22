@@ -94,9 +94,9 @@ def action():
     elif action == "down" :
         Moteur.Reculer(100, temps)
     elif action == "left" :
-        Moteur.Tourner(0, temps)
-    elif action == "right" :
         Moteur.Tourner(1, temps)
+    elif action == "right" :
+        Moteur.Tourner(0, temps)
     if action == "stop" :
         Moteur.Stop()
 
@@ -111,6 +111,7 @@ def action():
         Moteur.Tourner(1, 3)
         Moteur.Stop()
         m.arret()
+        m.join()
 
          
     response.add_header("Access-Control-Allow-Origin", "*")
