@@ -30,41 +30,37 @@ class ThreadAutomatique(threading.Thread):
 
     def strategie1(self):
         cap = cv2.VideoCapture(0)
-        partie = 0
+        partie = 1
         deb = time.time()
-        compte = 0
-
 
         while self.mode_auto: 
+
             succes, img = cap.read()
 
             markerIds, markerCorners, tvecs = ident_image(img)
 
             if markerIds is None :
-                print(None)
-                if time.time() - deb > 0.4 :
-                    if time.time() - deb > 0.6:
+                if time.time() - deb > 0.3 :
+                    if time.time() - deb > 0.5:
                         deb = time.time()
                     self.M.Tourner(1,0)
                 else :
                     self.M.Stop()
 
             else :
-                deb = time.time()
                 distance = np.linalg.norm(tvecs[0]) * 100
                 if partie == 0 and markerIds[0][0] % 2 == 1:
-                    self.M.Avancer(40,0.1)
-                    if distance <= 55:
+                    self.M.Avancer(30,0.1)
+                    if distance <= 70:
                         partie = 1
                         self.M.Stop()
                         time.sleep(0.5)
-                if partie == 1 and markerIds[0][0] % 2 == 0:
-                    self.M.Avancer(40,0.1)
-                    if distance <= 55:
+                elif partie == 1 and markerIds[0][0] % 2 == 0:
+                    self.M.Avancer(30,0.1)
+                    if distance <= 70:
                         self.mode_auto = False
-
                 else :
-                    self.M.Tourner(1,0.3)
+                    self.M.Tourner(1,0)
 
         self.M.Stop()
 
@@ -115,9 +111,33 @@ class ThreadAutomatique(threading.Thread):
         cap.release()
         #cv2.destroyAllWindows()
     
+    def strategie2(self):
+        cap = cv2.VideoCapture(0)
+
+        while self.mode_auto: 
+
+            succes, img = cap.read()
+            
+            self.M.Stop()
+            time.sleep(0.1)
+            markerIds, markerCorners, tvecs = ident_image(img)
+            self.M.Stop()
+            time.sleep(0.1)
+
+
+            if markerIds is None :
+                self.M.Tourner(1,0.2)
+                time.sleep(0.2)
+            else:
+                self.M.Avancer(50, 0.2)
+
+        cap.release()
+        #cv2.destroyAllWindows()
 
     def run(self):
+        print('is runing')
         self.mode_auto = True
+        self.already = True
 
         self.strategie1()
 
@@ -132,14 +152,12 @@ class Automatique:
         self.auto = False
 
     def modeAuto(self):
-        print("mode auto", self.auto)
         if not self.auto :
             self.cthread = ThreadAutomatique(self.M)
             self.cthread.start()
             self.auto = True
             
     def modeManuel(self):
-        print("mode unauto", self.auto)
         if self.auto :
             self.cthread.arret()
             self.cthread = None
