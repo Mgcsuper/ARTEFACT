@@ -127,7 +127,7 @@ class ThreadAutomatique(threading.Thread):
         self.mode_auto = True
         self.already = True
 
-        self.strategie2()
+        self.strategie1()
 
     
     def arret(self):
