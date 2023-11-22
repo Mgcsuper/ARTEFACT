@@ -12,8 +12,6 @@ else :
 
 import numpy as np
 
-
-
 def strategie1(M):
     forward = 0
     turn = 0
@@ -28,6 +26,22 @@ def strategie1(M):
         if cv2.waitKey(5) == ord('q'):
             break
 
+
+def strategie2(M):
+    forward = 0
+    turn = 0
+    speed = 50
+    while True: 
+        succes, img = cap.read()
+
+        markerIds, markerCorners, tvecs = ident_image(img)
+        if markerIds is None:
+            M.tourner(1,1)
+        else:    
+            M.run(forward,turn)
+
+        if cv2.waitKey(5) == ord('q'):
+            break
   
 
 cap = cv2.VideoCapture(0)
