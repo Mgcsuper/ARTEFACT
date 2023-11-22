@@ -52,14 +52,17 @@ class ThreadAutomatique(threading.Thread):
             else :
                 deb = time.time()
                 distance = np.linalg.norm(tvecs[0]) * 100
-                if partie == markerIds[0][0] % 2:
+                if partie == 0 and markerIds[0][0] % 2 == 1:
                     self.M.Avancer(40,0.1)
                     if distance <= 55:
-                        partie -= 1
+                        partie = 1
                         self.M.Stop()
                         time.sleep(0.5)
-                        if partie == -1:
-                            self.mode_auto = False
+                if partie == 1 and markerIds[0][0] % 2 == 0:
+                    self.M.Avancer(40,0.1)
+                    if distance <= 55:
+                        self.mode_auto = False
+
                 else :
                     self.M.Tourner(1,0.3)
 
