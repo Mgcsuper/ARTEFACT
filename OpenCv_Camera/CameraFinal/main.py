@@ -20,6 +20,7 @@ def lancer_mode_auto ():
     #cap = cv2.VideoCapture(0)
     global mode_auto
     mode_auto = True
+    cpt=0
     while mode_auto: 
         # succes, img = cap.read()
 
@@ -29,7 +30,8 @@ def lancer_mode_auto ():
         time.sleep(1)
         # if cv2.waitKey(5) == ord('q'):
         #     break
-        print("bonjour")
+        cpt+=1
+        print("bonjour",cpt)
     
     # Release and destroy all windows before termination
     # cap.release()
