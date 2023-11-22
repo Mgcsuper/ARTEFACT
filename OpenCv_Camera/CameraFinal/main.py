@@ -22,7 +22,7 @@ def lancer_mode_auto ():
         # markerIds, markerCorners, tvecs = ident_image(img)
 
         # cv2.imshow('Img',img)
-        time.sleep(5)
+        time.sleep(1)
         # if cv2.waitKey(5) == ord('q'):
         #     break
         print("bonjour")
