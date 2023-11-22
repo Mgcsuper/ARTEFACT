@@ -27,11 +27,11 @@ def strategie1(M):
     
 
 
-def strategie2(M, ca):
+def strategie2(M):
     cap = cv2.VideoCapture(0)
     
     while True: 
-        succes, img = ca.read()
+        succes, img = cap.read()
 
         print(img)
         if img != None:
@@ -50,7 +50,7 @@ def strategie2(M, ca):
             # cv2.imshow("tt",img)
 
     cap.release()
-    
+
     # Release and destroy all windows before termination
     # cv2.destroyAllWindows()
 
