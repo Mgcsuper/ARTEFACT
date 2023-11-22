@@ -42,7 +42,7 @@ distance_focal = FocalLength(distance_calibrage, largeur, largeur_virtuel)
 def ident_image(img):
     markerCorners, markerIds, rejectedCandidates = cv.aruco.detectMarkers(img, dictionary, parameters=parameters)
 
-    """ # pour faire apparitre sur l'image les contour vert et la distance et l'ID en rouge
+    """ # pour faire apparaitre sur l'image les contour vert et la distance et l'ID en rouge
     if markerIds != None:
         for i in range(len(markerIds)) :
             afficher_contour(img, markerCorners[i])
