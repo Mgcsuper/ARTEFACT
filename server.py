@@ -1,6 +1,8 @@
 from ArtefactServeur.bottle import *
 import Moteur.bibMoteur as Engine
 import json
+import multiprocessing
+from OpenCv_Camera.CameraFinal.main import *
 
 
 Moteur = Engine.MotorDriver()
@@ -97,6 +99,17 @@ def action():
         Moteur.Tourner(1, temps)
     if action == "stop" :
         Moteur.Stop()
+
+    if action == "auto" :
+        Moteur.Stop()
+        Moteur.Tourner(1, 3)
+        Moteur.Stop()
+        lancer_mode_auto()
+        
+    elif action == "notauto" :
+        sortir_mode_auto()
+
+
          
     response.add_header("Access-Control-Allow-Origin", "*")
     print("Requête POST\taction="+action+"")
@@ -104,5 +117,6 @@ def action():
 @error(404)
 def error404(error):
     return "Unable to find the page. Try <a href='/login'>here</a>"
+
 
 run(host='robotpi-18.enst.fr', port=8080, debug=True)

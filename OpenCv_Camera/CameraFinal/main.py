@@ -9,23 +9,31 @@ else :
     from OpenCv_Camera.CameraFinal.ManipCam import ident_image
     from OpenCv_Camera.CameraFinal.ManipCam import afficher_contour
 
+
 import numpy as np
 
-cap = cv2.VideoCapture(0)
+mode_auto = False
 
-while True: 
-    succes, img = cap.read()
+def lancer_mode_auto ():
+    #cap = cv2.VideoCapture(0)
+    mode_auto = True
+    while mode_auto: 
+        # succes, img = cap.read()
 
-    markerIds, markerCorners, tvecs = ident_image(img)
+        # markerIds, markerCorners, tvecs = ident_image(img)
 
-    cv2.imshow('Img',img)
+        # cv2.imshow('Img',img)
 
-    if cv2.waitKey(5) == ord('q'):
-        break
-  
+        # if cv2.waitKey(5) == ord('q'):
+        #     break
+        print("Bonjour")
+    
+    # Release and destroy all windows before termination
+    # cap.release()
 
-# Release and destroy all windows before termination
-cap.release()
+    # cv2.destroyAllWindows()
 
-cv2.destroyAllWindows()
+def sortir_mode_auto():
+    mode_auto = False
+
 
