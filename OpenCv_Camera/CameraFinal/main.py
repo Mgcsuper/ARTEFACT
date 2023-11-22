@@ -35,10 +35,10 @@ class ThreadAutomatique(threading.Thread):
             markerIds, markerCorners, tvecs = ident_image(img)
 
             if markerIds is None:
-                self.M.tourner(1,0.1)
+                self.M.Tourner(1,0.1)
             else:
-                self.M.avancer(50,0.1)
-        
+                self.M.Avancer(50,0.1)
+
         cap.release()
         #cv2.destroyAllWindows()
 
