@@ -120,6 +120,8 @@ class ThreadAutomatique(threading.Thread):
         partie = 0
         deb = time.time()
 
+        self.M.Avancer(30, 1)
+
         while self.mode_auto: 
 
             succes, img = cap.read()
@@ -169,7 +171,7 @@ class ThreadAutomatique(threading.Thread):
                             self.M.Stop()
         
         self.M.Stop()
-        self.M.Tourner(1, 0.5)
+        self.M.Tourner(1, 1)
         self.M.Stop()
     
     def strategie2(self):
