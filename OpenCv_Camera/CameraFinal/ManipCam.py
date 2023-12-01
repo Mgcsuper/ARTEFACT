@@ -38,8 +38,8 @@ def afficher_distance(img, dist,position, ID):
 
 
 def centrageBalise(markerCorners, shape):
-    mx = 0      # vertical
-    my = 0      # horizontal
+    mx = 0      # vertical [-1,1]
+    my = 0      # horizontal [-1,1]
     for i in range(4):
         my += markerCorners[i][0]
         mx += markerCorners[i][1]

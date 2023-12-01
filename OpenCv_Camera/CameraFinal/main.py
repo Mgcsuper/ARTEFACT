@@ -27,7 +27,6 @@ class ThreadAutomatique(threading.Thread):
         self.already = False
 
 
-
     def strategie1(self):
         cap = cv2.VideoCapture(0)
         partie = 0
@@ -64,7 +63,6 @@ class ThreadAutomatique(threading.Thread):
                     
         self.M.Stop()
 
-                
                 
 
     def strategie0(self):
@@ -219,13 +217,12 @@ class ThreadAutomatique(threading.Thread):
 
             else :
                 distance= np.linalg.norm(tvecs[i]) * 100
-                mx, my = centrageBalise(markerCorners[0][0], np.shape(img_g)) # mx vertical, my horizontal
+                mx, my = centrageBalise(markerCorners[0][0], np.shape(img_g)) # mx vertical, my horizontal (entre -1 et 1)
 
                 if avancer == True : 
                     tmp = time.time() 
                     if distance > 20 :
-                        # self.M.run(speed, a*my*abs(my))
-                        pass
+                        self.M.run(speed, a*my*abs(my))
                     else :
                         pass
                 else :
@@ -238,11 +235,12 @@ class ThreadAutomatique(threading.Thread):
         self.mode_auto = True
         self.already = True
 
-        self.strategie8()
+        self.strategie6_generique()
 
     
     def arret(self):
         self.mode_auto = False
+
 
 class Automatique:
     def __init__(self, Moteur):
