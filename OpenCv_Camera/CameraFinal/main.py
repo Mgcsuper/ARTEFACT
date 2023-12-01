@@ -221,7 +221,7 @@ class ThreadAutomatique(threading.Thread):
 
                 if avancer == True : 
                     tmp = time.time() 
-                    if distance > 20 :
+                    if distance > 30 :
                         self.M.run(speed, a*my*abs(my))
                     else :
                         pass
