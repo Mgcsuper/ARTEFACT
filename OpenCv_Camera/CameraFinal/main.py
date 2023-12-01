@@ -89,7 +89,9 @@ class ThreadAutomatique(threading.Thread):
 
     def strategie6_generique(self):
         speed = 50
-        a = 15   # coeficient correcteur pour le run "auto" entre 0 et 100 
+        a = 12   # coeficient correcteur pour le run "auto" entre 0 et 100 
+        b = 5   # autre facteur correcteur
+        # turn = a*sign(centrage)*centrage**2 + b*centrage  -> lorsque la balise est centré à gauche, centrage est négatif et le robot tourne à gauche
         avancer = True
         cap = cv2.VideoCapture(0)
         tmp = time.time()
@@ -101,9 +103,9 @@ class ThreadAutomatique(threading.Thread):
             markerIds, markerCorners, tvecs = ident_image(img_g)
 
             if markerIds is None :
-                if time.time() - tmp > 0.4 :
+                if time.time() - tmp > 0.5 :
                     self.M.Tourner(1,0)
-                if time.time() - tmp > 0.6:
+                if time.time() - tmp > 0.7 :
                     self.M.Stop()
                     tmp = time.time()
 
@@ -114,7 +116,7 @@ class ThreadAutomatique(threading.Thread):
                 if avancer == True : 
                     tmp = time.time() 
                     if distance > 30 :
-                        self.M.run(speed, a*my*abs(my) + 2) # 2 est un legé facteur de correction (speed et turn entre -100 et 100)
+                        self.M.run(speed, a*my*abs(my) +b*my + 2) # 2 est un legé facteur de correction (speed et turn entre -100 et 100)
                     else :
                         pass
                 else :
