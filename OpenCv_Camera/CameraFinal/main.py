@@ -88,7 +88,7 @@ class ThreadAutomatique(threading.Thread):
     
 
     def strategie6_generique(self):
-        speed = 30
+        speed = 50
         a = 15   # coeficient correcteur pour le run "auto" entre 0 et 100 
         avancer = True
         cap = cv2.VideoCapture(0)
@@ -114,7 +114,7 @@ class ThreadAutomatique(threading.Thread):
                 if avancer == True : 
                     tmp = time.time() 
                     if distance > 30 :
-                        self.M.run(speed, a*my*abs(my) + 5) # 5 est un legé facteur de correction (speed et turn entre -100 et 100)
+                        self.M.run(speed, a*my*abs(my) + 2) # 2 est un legé facteur de correction (speed et turn entre -100 et 100)
                     else :
                         pass
                 else :
