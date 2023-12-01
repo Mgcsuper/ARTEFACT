@@ -196,7 +196,7 @@ class ThreadAutomatique(threading.Thread):
         #cv2.destroyAllWindows()
 
     def strategie6_generique(self):
-        speed = 80
+        speed = 30
         a = 15   # coeficient correcteur pour le run "auto" entre 0 et 100 
         avancer = True
         cap = cv2.VideoCapture(0)
