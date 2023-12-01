@@ -25,93 +25,7 @@ class ThreadAutomatique(threading.Thread):
         threading.Thread.__init__(self)
         print("Thread Créé")
         self.already = False
-
-
-    def strategie1(self):
-        cap = cv2.VideoCapture(0)
-        partie = 0
-        deb = time.time()
-
-        while self.mode_auto: 
-
-            succes, img = cap.read()
-
-            markerIds, markerCorners, tvecs = ident_image(img)
-
-            if markerIds is None :
-                if time.time() - deb > 0.3 :
-                    if time.time() - deb > 0.5:
-                        deb = time.time()
-                    self.M.Tourner(1,0)
-                else :
-                    self.M.Stop()
-
-            else :
-                distance = np.linalg.norm(tvecs[0]) * 100
-                if partie == 0 and markerIds[0][0] % 2 == 1:
-                    self.M.Avancer(30,0.1)
-                    if distance <= 70:
-                        partie = 1
-                        self.M.Stop()
-                        time.sleep(0.5)
-                elif partie == 1 and markerIds[0][0] % 2 == 0:
-                    self.M.Avancer(30,0.1)
-                    if distance <= 70:
-                        self.mode_auto = False
-                else :
-                    self.M.Tourner(1,0)
-                    
-        self.M.Stop()
-
                 
-
-    def strategie0(self):
-        cap = cv2.VideoCapture(0)
-        partie = 0
-        deb = time.time()
-
-        while self.mode_auto: 
-
-            succes, img = cap.read()
-
-            markerIds, markerCorners, tvecs = ident_image(img)
-
-            if markerIds is None :
-                if time.time() - deb > 0.3 :
-                    if time.time() - deb > 0.5:
-                        deb = time.time()
-                    self.M.Tourner(1,0)
-                else :
-                    self.M.Stop()
-
-            else :
-                distance = np.linalg.norm(tvecs[0]) * 100
-                if partie == 0 and markerIds[0][0] % 2 == 1:
-                    if distance < 150:
-                        self.M.Avancer(30,0.1)
-                    elif distance < 350:
-                        self.M.Avancer(40,0.3)
-                    else:
-                        self.M.Avancer(70,0.3)
-
-
-                    if distance <= 70:
-                        partie = 1
-                        self.M.Stop()
-                        time.sleep(0.5)
-                elif partie == 1 and markerIds[0][0] % 2 == 0:
-                    if distance < 150:
-                        self.M.Avancer(30,0.1)
-                    elif distance < 350:
-                        self.M.Avancer(40,0.3)
-                    else:
-                        self.M.Avancer(70,0.3)
-                    if distance <= 70:
-                        self.mode_auto = False
-                else :
-                    self.M.Tourner(1,0)
-                    
-        self.M.Stop()
     
     def strategie8(self):
         cap = cv2.VideoCapture(0)
@@ -172,28 +86,6 @@ class ThreadAutomatique(threading.Thread):
         self.M.Tourner(1, 1)
         self.M.Stop()
     
-    def strategie2(self):
-        cap = cv2.VideoCapture(0)
-
-        while self.mode_auto: 
-
-            succes, img = cap.read()
-            
-            self.M.Stop()
-            time.sleep(0.1)
-            markerIds, markerCorners, tvecs = ident_image(img)
-            self.M.Stop()
-            time.sleep(0.1)
-
-
-            if markerIds is None :
-                self.M.Tourner(1,0.2)
-                time.sleep(0.2)
-            else:
-                self.M.Avancer(50, 0.2)
-
-        cap.release()
-        #cv2.destroyAllWindows()
 
     def strategie6_generique(self):
         speed = 30
