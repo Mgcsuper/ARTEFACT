@@ -1,23 +1,24 @@
 import cv2
-from ident import ident_image
+from ident import ident_image, centrageBalise
 
-cap = cv2.VideoCapture(0)
-num = 0
+import numpy as np
 
+cap = cv2.VideoCapture(1)
 tmp = None  # 
 
 while True: 
     succes, img = cap.read()
+    img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    markerIds, markerCorners, tvecs = ident_image(img_g)
 
-    id = ident_image(img)
-    if tmp != id:
-        tmp = id 
-        print(tmp)
+    if markerIds != None:
+        tmp = markerIds 
+        mx, my = centrageBalise(markerCorners[0][0], np.shape(img_g)) # mx vertical, my horizontal
 
-    # cv2.imshow('Img',img)
+    cv2.imshow('Img',img_g)
 
-    #if cv2.waitKey(5) == ord('q'):
-    #    break
+    if cv2.waitKey(5) == ord('q'):
+        break
   
 
 # Release and destroy all windows before termination

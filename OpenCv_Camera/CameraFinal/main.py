@@ -4,7 +4,7 @@ import time
 import threading
 
 if __name__ == "__main__":
-    from ManipCam import ident_image
+    from ManipCam import ident_image, centrageBalise
     from ManipCam import afficher_contour
     
     import sys 
@@ -12,7 +12,7 @@ if __name__ == "__main__":
     import bibMoteur as Engine
     
 else :
-    from OpenCv_Camera.CameraFinal.ManipCam import ident_image
+    from OpenCv_Camera.CameraFinal.ManipCam import ident_image, CentrageCamera
     from OpenCv_Camera.CameraFinal.ManipCam import afficher_contour
     #import Moteur.bibMoteur as Engine
 
@@ -194,6 +194,42 @@ class ThreadAutomatique(threading.Thread):
 
         cap.release()
         #cv2.destroyAllWindows()
+
+    def strategie6_generique(self):
+        speed = 50
+        a = 50   # coeficient correcteur pour le run "auto" entre 0 et 100 
+        avancer = True
+        cap = cv2.VideoCapture(0)
+        tmp = time.time()
+
+        while self.mode_auto: 
+            succes, img = cap.read()
+            img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+            
+            markerIds, markerCorners, tvecs = ident_image(img_g)
+
+            if markerIds is None :
+                if time.time() - tmp > 0.4 :
+                    self.M.Tourner(1,0)
+                if time.time() - tmp > 0.6:
+                    self.M.Stop()
+                    tmp = time.time()
+
+            else :
+                distance= np.linalg.norm(tvecs[i]) * 100
+                mx, my = centrageBalise(markerCorners[0][0], np.shape(img_g)) # mx vertical, my horizontal
+
+                if avancer == True : 
+                    tmp = time.time() 
+                    if distance > 20 :
+                        # self.M.run(speed, a*my*abs(my))
+                        pass
+                    else :
+                        pass
+                else :
+                    pass
+
+
 
     def run(self):
         print('is runing')

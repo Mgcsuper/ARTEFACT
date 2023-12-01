@@ -36,7 +36,7 @@ class MotorDriver():
         time.sleep(temps)
 
     def Tourner(self, direction, temps):
-        # direction == 1 sens trigo, sinon sens antitrigo
+        # direction == 1 sens trigo (à gauche), sinon sens antitrigo (droite)
         speed = 30
         pwm.setDutycycle(self.PWMB, speed) 
         pwm.setDutycycle(self.PWMA, speed)
@@ -55,7 +55,7 @@ class MotorDriver():
         time.sleep(temps)
 
 
-    def run(self, forw, turn):
+    def run(self, forw, turn): # quand turn > ça tourne à droite (antitrigo)
         MASpeed = forw + turn
         MBSpeed = forw - turn
         if MASpeed < 0 :

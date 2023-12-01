@@ -37,11 +37,20 @@ def afficher_distance(img, dist,position, ID):
     cv2.putText(img, f"{int(dist)} CM, {ID} ID", po, fonts, 0.6, RED, 2)
 
 
+def centrageBalise(markerCorners, shape):
+    mx = 0      # vertical
+    my = 0      # horizontal
+    for i in range(4):
+        my += markerCorners[i][0]
+        mx += markerCorners[i][1]
+
+    return 2*((mx/4) / shape[0] - 0.5), 2*((my/4) / shape[1] - 0.5)
+
+
 def ident_image(img):
     markerCorners, markerIds, rejectedCandidates = cv2.aruco.detectMarkers(img, dictionary, parameters=parameters)
     rvecs, tvecs, trash = cv2.aruco.estimatePoseSingleMarkers(markerCorners, size_of_marker , mtx, distor)
     
-
     # pour faire apparitre sur l'image les contour vert et la distance et l'ID en rouge
     if markerIds != None and tvecs is not None:
         for i in range(len(markerIds)):
