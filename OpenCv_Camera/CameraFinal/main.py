@@ -197,7 +197,7 @@ class ThreadAutomatique(threading.Thread):
 
     def strategie6_generique(self):
         speed = 50
-        a = 50   # coeficient correcteur pour le run "auto" entre 0 et 100 
+        a = 20   # coeficient correcteur pour le run "auto" entre 0 et 100 
         avancer = True
         cap = cv2.VideoCapture(0)
         tmp = time.time()
