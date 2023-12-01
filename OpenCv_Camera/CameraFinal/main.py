@@ -12,7 +12,7 @@ if __name__ == "__main__":
     import bibMoteur as Engine
     
 else :
-    from OpenCv_Camera.CameraFinal.ManipCam import ident_image, CentrageCamera
+    from OpenCv_Camera.CameraFinal.ManipCam import ident_image, centrageBalise
     from OpenCv_Camera.CameraFinal.ManipCam import afficher_contour
     #import Moteur.bibMoteur as Engine
 
