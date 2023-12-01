@@ -216,7 +216,7 @@ class ThreadAutomatique(threading.Thread):
                     tmp = time.time()
 
             else :
-                distance= np.linalg.norm(tvecs[i]) * 100
+                distance= np.linalg.norm(tvecs[0]) * 100
                 mx, my = centrageBalise(markerCorners[0][0], np.shape(img_g)) # mx vertical, my horizontal (entre -1 et 1)
 
                 if avancer == True : 
