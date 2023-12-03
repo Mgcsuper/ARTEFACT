@@ -1,5 +1,5 @@
 import cv2
-from ident import ident_image, centrageBalise
+from teamd.code.src.Traitement_image_manuel import ident_image, centrageBalise
 
 import numpy as np
 

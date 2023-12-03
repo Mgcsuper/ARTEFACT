@@ -2,21 +2,12 @@ import cv2
 import glob 
 import time
 import threading
-
-if __name__ == "__main__":
-    from ManipCam import ident_image, centrageBalise
-    from ManipCam import afficher_contour
-    
-    import sys 
-    sys.path.append("../../Moteur")
-    import bibMoteur as Engine
-    
-else :
-    from OpenCv_Camera.CameraFinal.ManipCam import ident_image, centrageBalise
-    from OpenCv_Camera.CameraFinal.ManipCam import afficher_contour
-    #import Moteur.bibMoteur as Engine
-
 import numpy as np
+
+from src.Traitement_image import ident_image, centrageBalise, afficher_contour
+import src.bibMoteur as Engine
+
+
 
 
 class ThreadAutomatique(threading.Thread):
@@ -91,7 +82,7 @@ class ThreadAutomatique(threading.Thread):
         speed = 50
         a = 12   # coeficient correcteur pour le run "auto" entre 0 et 100 
         b = 5   # autre facteur correcteur
-        # turn = a*sign(centrage)*centrage**2 + b*centrage  -> lorsque la balise est centré à gauche, centrage est négatif et le robot tourne à gauche
+        # turn = a*sign(my)*my**2 + b*my  -> lorsque la balise est centré à gauche, my est négatif et le robot tourne à gauche
         avancer = True
         cap = cv2.VideoCapture(0)
         tmp = time.time()

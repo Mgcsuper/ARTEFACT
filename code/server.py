@@ -1,7 +1,8 @@
-from ArtefactServeur.bottle import *
-import Moteur.bibMoteur as Engine
 import json
-import OpenCv_Camera.CameraFinal.main as auto
+
+from src.ArtefactServeur.bottle import *
+import src.bibMoteur as Engine
+import modeAuto as auto
 
 
 Moteur = Engine.MotorDriver()
