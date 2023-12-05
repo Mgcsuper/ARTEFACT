@@ -4,8 +4,8 @@ import time
 import threading
 import numpy as np
 
-from src.Traitement_image import ident_image, centrageBalise, afficher_contour
-import src.bibMoteur as Engine
+from modules.Traitement_image import ident_image, centrageBalise, afficher_contour
+import modules.bibMoteur as Engine
 
 
 

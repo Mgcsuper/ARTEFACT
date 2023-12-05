@@ -1,19 +1,20 @@
 import json
 
-from src.ArtefactServeur.bottle import *
-import src.bibMoteur as Engine
-import modeAuto as auto
+from web.bottle import *
+import modules.bibMoteur as Engine
+import modules.modeAuto as auto
 
 
 Moteur = Engine.MotorDriver()
 a = auto.Automatique(Moteur)
 mot_de_passe = "drivingd"
+root_ = "../resources/ArtefactServeur"
 
 @get('/hello')
 def hello():
     if request.cookies.get('mdp', 'UNDEFINED') != mot_de_passe:
         redirect('/login')
-    return static_file("index.html", root='ArtefactServeur/')
+    return static_file("index.html", root=root_)
 
 @get('/favicon.ico')
 def icone():
@@ -23,7 +24,7 @@ def icone():
 def login():
     if request.cookies.get('mdp', 'UNDEFINED') == mot_de_passe:
         redirect('/hello')
-    return static_file("page_login.html", root='ArtefactServeur/')
+    return static_file("page_login.html", root=root_)
 
 @post('/postlogin')
 def login_post():
@@ -44,7 +45,7 @@ def login_post():
 
 @get('/data/<path:path>')
 def envoyerFichierDonnee(path):
-    return static_file(path, root="ArtefactServeur/data/")
+    return static_file(path, root = root_ + "/data/")
 
 # @get('/action')
 # def action():

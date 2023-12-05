@@ -1,4 +1,4 @@
-from teamd.code.src.PCA9685 import PCA9685
+from modules.PCA9685 import PCA9685
 import time
 
 Dir = [
