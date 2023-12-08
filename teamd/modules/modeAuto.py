@@ -82,6 +82,7 @@ class ThreadAutomatique(threading.Thread):
         speed = 50
         a = 12   # coeficient correcteur pour le run "auto" entre 0 et 100 
         b = 5   # autre facteur correcteur
+        d = 80   # facteur prend en compte la distance 
         # turn = a*sign(my)*my**2 + b*my  -> lorsque la balise est centré à gauche, my est négatif et le robot tourne à gauche
         avancer = True
         cap = cv2.VideoCapture(0)
@@ -107,7 +108,7 @@ class ThreadAutomatique(threading.Thread):
                 if avancer == True : 
                     tmp = time.time() 
                     if distance > 30 :
-                        self.M.run(speed, a*my*abs(my) +b*my + 2) # 2 est un legé facteur de correction (speed et turn entre -100 et 100)
+                        self.M.run(speed, d*(a*my*abs(my) +b*my)/(distance + 20) + 3) # 3 est un legé facteur de correction (speed et turn entre -100 et 100)
                     else :
                         pass
                 else :
