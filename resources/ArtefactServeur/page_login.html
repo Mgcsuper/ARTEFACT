@@ -41,7 +41,7 @@
             let motDePasse = document.querySelector("#password").value;
 
             // Envoi de la demande au serveur (localhost:8080 dans ce cas)
-            fetch('http://robotpi-18.enst.fr:8080/postlogin', {
+            fetch('http://localhost:8080/postlogin', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

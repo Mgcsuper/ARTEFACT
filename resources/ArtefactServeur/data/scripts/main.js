@@ -97,8 +97,9 @@ document.addEventListener("keyup", function (event) {
 
 
 function sendRequest(action) {
-    const url = "http://robotpi-18.enst.fr:8080/action";
-    const mdp = document.cookie.split('=')[1];
+    const url = "http://localhost:8080/action";
+    let cookies = document.cookie.split(';');
+    const mdp = cookies[0].split("=")[1];
 
   
     fetch(url, {
