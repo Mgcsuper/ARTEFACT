@@ -4,17 +4,17 @@ from cv2 import aruco
 import numpy as np
 
 dictionary = cv2.aruco.Dictionary_get(cv2.aruco.DICT_6X6_50)
-#dictionary = cv2.aruco.getPredefinedDictionary(cv.aruco.DICT_6X6_50)
+# dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_6X6_50)
 parameters =  cv2.aruco.DetectorParameters_create()
-#parameters =  cv2.aruco.DetectorParameters()
+# parameters =  cv2.aruco.DetectorParameters()
 #detector = cv2.aruco.ArucoDetector(dictionary, parameters)
 
-distor = np.array([[ 0.159745702, -0.758973669, -0.00186614215e-03,  0.00432801264, -3.73756371]])    
+distor = np.array([[ 0.0660678760, 0.964953287,  0.00660581003, 0.00816706084, -10.8454136]])    
 '''Coefficient de distortion'''
 
-mtx = np.array([[2085.21943, 0.00000000, 674.996149],
- [0.00000000, 2092.31711, 525.762732],
- [0.00000000, 0.00000000, 1.00000000]]) 
+mtx = np.array([[2135.44014, 0.0, 622.466421],
+ [0.0, 2155.45494, 578.105665],
+ [0.0, 0.0, 1.0]]) 
 '''Matrice de la caméra'''
 
 size_of_marker =  0.05 # longueur du marqueur en mètre

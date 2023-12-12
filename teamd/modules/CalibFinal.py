@@ -5,7 +5,7 @@ import numpy as np
 
 cap = cv2.VideoCapture(0)
 images= []
-patternSize = [9, 6]
+patternSize = [6, 4]
 while len(images) < 20:
     ret, frame = cap.read()
     if not ret:
@@ -21,7 +21,7 @@ while len(images) < 20:
 
 # Définissez les paramètres de la calibration
 criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.001)
-pattern_size = (9, 6)  # Taille du motif (nombre de coins internes)
+pattern_size = (6 , 4) # Taille du motif (nombre de coins internes)
 
 # Préparez les objets pour la calibration
 objp = np.zeros((pattern_size[0] * pattern_size[1], 3), np.float32)
@@ -51,10 +51,14 @@ print(distCoeffs)
 if rvecs is not None and tvecs is not None:
     distance = np.linalg.norm(tvecs)
 
-'''valeurs obtenues 
-matrice de la camera
-[[2.08521943e+03 0.00000000e+00 6.74996149e+02]
- [0.00000000e+00 2.09231711e+03 5.25762732e+02]
- [0.00000000e+00 0.00000000e+00 1.00000000e+00]]
+
+'''
+matrice de calibration
+[[2135.44014, 0,  622.466421]
+ [0, 2155.45494, 578.105665]
+ [0, 0, 1]]
  
-[[ 1.59745702e-01 -7.58973669e-01 -1.86614215e-03  4.32801264e-03 -3.73756371e+00]]'''
+ coeff de distortion
+[[ 0.0660678760, 0.964953287,  0.00660581003, 0.00816706084, -10.8454136]]
+  
+  '''
