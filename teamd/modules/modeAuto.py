@@ -97,8 +97,8 @@ class ThreadAutomatique(threading.Thread):
             if markerIds is None :
                 if time.time() - tmp > 0.4 :
                     self.M.Stop()
-                if time.time() - tmp > 0.7 :
-                    self.M.run(0,-20)
+                if time.time() - tmp > 0.8 :
+                    self.M.run(0,-25)
                     tmp = time.time()
                     
 
