@@ -108,7 +108,7 @@ class ThreadAutomatique(threading.Thread):
 
                 if avancer == True : 
                     tmp = time.time() 
-                    if distance > 30 :
+                    if distance > 25 :
                         self.M.run(speed, d*(a*my*abs(my) +b*my)/(distance + 20) + 3) # 3 est un legé facteur de correction (speed et turn entre -100 et 100)
                     else :
                         pass
