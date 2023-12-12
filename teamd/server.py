@@ -1,12 +1,12 @@
 import json
 
 from web.bottle import *
-#import modules.bibMoteur as Engine
-#import modules.modeAuto as auto
+import modules.bibMoteur as Engine
+import modules.modeAuto as auto
 
 
-Moteur = None#Engine.MotorDriver()
-a = None#auto.Automatique(Moteur)
+Moteur = Engine.MotorDriver()
+a = auto.Automatique(Moteur)
 mot_de_passe_signe = "\"!pPTA+RHipx8Wy7SYs19HZT3rV4SgIvccSYTf4VeG014"
 mot_de_passe = "drivingd"
 root_ = "../resources/ArtefactServeur"
@@ -90,7 +90,7 @@ def action():
         print("Mauvais mot de passe.", psw)
         return
 
-    #controle_moteurs(action)
+    controle_moteurs(action)
 
          
     response.add_header("Access-Control-Allow-Origin", "*")
