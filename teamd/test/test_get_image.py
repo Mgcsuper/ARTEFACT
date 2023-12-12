@@ -93,7 +93,7 @@ tmp = None  #
 while True: 
     succes, img = cap.read()
     img_h = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    ret,img_g=cv2.threshold(img_h,150,255,cv2.THRESH_BINARY)
+    ret,img_g=cv2.threshold(img_h,40,255,cv2.THRESH_BINARY)
     markerIds, markerCorners, tvecs = ident_image(img_g)
 
     if markerIds != None:
