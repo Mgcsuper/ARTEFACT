@@ -14,26 +14,23 @@ class MotorDriver():
         self.BIN1 = 3
         self.BIN2 = 4
 
-    def Avancer(self, speed, temps):
+    def Avancer(self, speed, ):
         pwm.setDutycycle(self.PWMA, speed)
         pwm.setLevel(self.AIN1, 1)
         pwm.setLevel(self.AIN2, 0)
         pwm.setDutycycle(self.PWMB, speed)
         pwm.setLevel(self.BIN1, 1)
         pwm.setLevel(self.BIN2, 0)
-        time.sleep(temps)
 
-    def Reculer(self, speed, temps):
+    def Reculer(self, speed):
         pwm.setDutycycle(self.PWMA, speed)
         pwm.setLevel(self.AIN1, 0)
         pwm.setLevel(self.AIN2, 1)
         pwm.setDutycycle(self.PWMB, speed)
         pwm.setLevel(self.BIN1, 0)
         pwm.setLevel(self.BIN2, 1)
-        time.sleep(temps)
 
-    def Tourner(self, direction, temps):
-        tmp = time.time()
+    def Tourner(self, direction):
         # direction == 1 sens trigo (à gauche), sinon sens antitrigo (droite)
         speed = 30
         pwm.setDutycycle(self.PWMB, speed) 
@@ -50,8 +47,6 @@ class MotorDriver():
 
             pwm.setLevel(self.BIN1, 1) 
             pwm.setLevel(self.BIN2, 0)
-        print(time.time()-tmp)
-        time.sleep(temps - (time.time()-tmp))
 
     def Tourner_angle(self, angle): # angle en degré
         self.Stop()
@@ -59,9 +54,12 @@ class MotorDriver():
             dir = 1
         else :
             dir = 0
-        tmp = (TEMPS_10/10)*(abs(angle) / 360)         # temps de rotation en s
-        self.Tourner(dir, tmp)
+        TEMPS = (TEMPS_10/10)*(abs(angle) / 360)         # temps de rotation en s
+        
+        self.Tourner(dir)
+        time.sleep(TEMPS)
         self.Stop()
+
 
     def run(self, forw, turn): # quand turn > ça tourne à droite (antitrigo)
         MASpeed = forw + turn
@@ -96,7 +94,6 @@ class MotorDriver():
     def Stop(self):
         pwm.setDutycycle(self.PWMA, 0)
         pwm.setDutycycle(self.PWMB, 0)
-
 
 
 

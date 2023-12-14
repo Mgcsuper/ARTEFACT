@@ -13,16 +13,15 @@ root_ = "../resources/ArtefactServeur"
 port = 8080
 
 def controle_moteurs(action):
-    temps = 0
     
     if action == "up" :
-        Moteur.Avancer(50, temps)
+        Moteur.Avancer(50)
     elif action == "down" :
-        Moteur.Reculer(50, temps)
+        Moteur.Reculer(50)
     elif action == "left" :
-        Moteur.Tourner(1, temps)
+        Moteur.Tourner(1)
     elif action == "right" :
-        Moteur.Tourner(0, temps)
+        Moteur.Tourner(0)
     if action == "stop" :
         Moteur.Stop()
     if action == "auto" :
