@@ -1,7 +1,7 @@
 import time
 from modules.PCA9685 import PCA9685
 
-
+TEMPS_10 = 10   # temps pris pour faire 10 tour
 pwm = PCA9685(0x40, debug=False)
 pwm.setPWMFreq(50)
 
@@ -33,6 +33,7 @@ class MotorDriver():
         time.sleep(temps)
 
     def Tourner(self, direction, temps):
+        tmp = time.time()
         # direction == 1 sens trigo (à gauche), sinon sens antitrigo (droite)
         speed = 30
         pwm.setDutycycle(self.PWMB, speed) 
@@ -49,8 +50,18 @@ class MotorDriver():
 
             pwm.setLevel(self.BIN1, 1) 
             pwm.setLevel(self.BIN2, 0)
-        time.sleep(temps)
+        print(time.time()-tmp)
+        time.sleep(temps - (time.time()-tmp))
 
+    def Tourner_angle(self, angle): # angle en degré
+        self.Stop()
+        if angle > 0:
+            dir = 1
+        else :
+            dir = 0
+        tmp = (TEMPS_10/10)*(abs(angle) / 360)         # temps de rotation en s
+        self.Tourner(dir, tmp)
+        self.Stop()
 
     def run(self, forw, turn): # quand turn > ça tourne à droite (antitrigo)
         MASpeed = forw + turn
