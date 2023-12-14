@@ -1,7 +1,7 @@
 import time
 from modules.PCA9685 import PCA9685
 
-TEMPS_10 = 10   # temps pris pour faire 10 tour
+TEMPS_10 = 30.2   # temps pris pour faire 10 tour
 pwm = PCA9685(0x40, debug=False)
 pwm.setPWMFreq(50)
 
