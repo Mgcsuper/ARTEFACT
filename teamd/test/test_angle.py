@@ -11,8 +11,9 @@ def test_angle():
     print(360)
     M.Tourner_angle(360)
     time.sleep(3)
-    print(5)
-    M.Tourner_angle(5)
-    time.sleep(3)
     print(10)
     M.Tourner_angle(10)
+    time.sleep(3)
+    print(5)
+    M.Tourner_angle(5)
+    
