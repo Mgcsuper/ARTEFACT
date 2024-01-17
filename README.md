@@ -1,9 +1,6 @@
-
-ttydtyty
-
-
 # My New Project
 
-This is the default README.md. Please edit me. okay
-push
-
+Répartition des principales tâches au sein de l'équipe:
+    Serveur Web: Marceau Messaussier / Redouane Kacimi
+    Moteur: Mattéo Caroli
+    Caméra: Ikrame Amallah
