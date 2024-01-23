@@ -85,6 +85,7 @@ def action():
         print("Serveur : Une requête non conforme a été envoyée au serveur.")
         return
     
+    print("psw = "+psw)
     if psw != mot_de_passe_signe :
         print("Mauvais mot de passe.", psw)
         return

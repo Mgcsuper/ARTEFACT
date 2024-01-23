@@ -96,10 +96,30 @@ document.addEventListener("keyup", function (event) {
 });
 
 
+function parseCookies(cookieString) {
+    var cookies = {};
+    if (cookieString) {
+        var cookieArray = cookieString.split(';');
+        for (var i = 0; i < cookieArray.length; i++) {
+        var cookie = cookieArray[i].trim();
+        var separatorIndex = cookie.indexOf('=');
+        var cookieName = cookie.substring(0, separatorIndex);
+        var cookieValue = cookie.substring(separatorIndex + 1);
+        cookies[cookieName] = cookieValue;
+        }
+    }
+    return cookies;
+}
+
 function sendRequest(action) {
     const url = "http://robotpi-18.enst.fr:8080/action";
     let cookies = document.cookie.split(';');
-    const mdp = cookies[0].split("=")[1];
+    let cookies_parsed = parseCookies(cookies);
+    let mdp = "";
+    if(isKeyExists(cookies_parsed, "mdp")) {
+        mdp = cookies_parsed["mdp"];
+    }
+    
 
   
     fetch(url, {
@@ -109,14 +129,14 @@ function sendRequest(action) {
     .then((response) => {
         if (response.ok) {
             // La requête a réussi
-            s.innerHTML = "Ok"
+            s.innerHTML = "Ok";
         } else {
             // La requête a échoué
-            s.innerHTML = "Not Ok"
+            s.innerHTML = "Not Ok";
         }
     })
     .catch((error) => {
         // Une erreur s'est produite
-        alert("Erreur "+error)
+        s.innerHTML = "Erreur "+error;
     });
-  }
+}
