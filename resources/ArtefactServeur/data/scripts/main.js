@@ -113,7 +113,7 @@ function parseCookies(cookieString) {
 
 function sendRequest(action) {
     const url = "http://robotpi-18.enst.fr:8080/action";
-    let cookies = document.cookie.split(';');
+    let cookies = document.cookie;
     let cookies_parsed = parseCookies(cookies);
     let mdp = "";
     if(isKeyExists(cookies_parsed, "mdp")) {
