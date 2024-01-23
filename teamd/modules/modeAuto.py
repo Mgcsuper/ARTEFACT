@@ -28,6 +28,10 @@ class ThreadAutomatique(threading.Thread):
         cap = cv2.VideoCapture(0)
         tmp = time.time()
 
+        inertie = 0.4
+        temps_rotation = 0.1
+
+
         while self.mode_auto: 
             succes, img = cap.read()
             img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
@@ -35,11 +39,12 @@ class ThreadAutomatique(threading.Thread):
             markerIds, markerCorners, tvecs = ident_image(img_g)
 
             if markerIds is None :
-                if time.time() - tmp > 0.05 : # 0.4
+                if 0 < time.time() - tmp < 0.4 :
                     self.M.Stop()
-                if time.time() - tmp > 0.5 : # 0.8
+                elif 0 < time.time() - tmp : # < 0.5 : 
                     self.M.run(0, -30)
-                    tmp = time.time()
+                    tmp = time.time() + temps_rotation
+                
                     
 
             else :
@@ -47,7 +52,7 @@ class ThreadAutomatique(threading.Thread):
                 mx, my = centrageBalise(markerCorners[0][0], np.shape(img_g)) # mx vertical, my horizontal (entre -1 et 1)
 
                 if avancer == True : 
-                    tmp = time.time() 
+                    tmp = time.time() + inertie
                     if distance > 25 :
                         self.M.run(speed, d*(a*my*abs(my) +b*my)/(distance + 20) + 3) # 3 est un léger facteur de correction (speed et turn entre -100 et 100)
                     else :
