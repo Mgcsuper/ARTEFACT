@@ -23,7 +23,6 @@ class ThreadAutomatique(threading.Thread):
         a = 12   # coeficient correcteur pour le run "auto" entre 0 et 100 
         b = 5   # autre facteur correcteur
         d = 80   # facteur prend en compte la distance 
-        # turn = a*sign(my)*my**2 + b*my  -> lorsque la balise est centré à gauche, my est négatif et le robot tourne à gauche
         avancer = True
         cap = cv2.VideoCapture(0, cv2.CAP_V4L2)
         tmp = time.time()
