@@ -116,7 +116,8 @@ function sendRequest(action) {
     let cookies = document.cookie;
     let cookies_parsed = parseCookies(cookies);
     let mdp = "";
-    if(isKeyExists(cookies_parsed, "mdp")) {
+
+    if(cookies_parsed["mdp"] != undefined) {
         mdp = cookies_parsed["mdp"];
     }
     
