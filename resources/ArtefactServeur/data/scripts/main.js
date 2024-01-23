@@ -101,11 +101,11 @@ function parseCookies(cookieString) {
     if (cookieString) {
         var cookieArray = cookieString.split(';');
         for (var i = 0; i < cookieArray.length; i++) {
-        var cookie = cookieArray[i].trim();
-        var separatorIndex = cookie.indexOf('=');
-        var cookieName = cookie.substring(0, separatorIndex);
-        var cookieValue = cookie.substring(separatorIndex + 1);
-        cookies[cookieName] = cookieValue;
+            var cookie = cookieArray[i].trim();
+            var separatorIndex = cookie.indexOf('=');
+            var cookieName = cookie.substring(0, separatorIndex);
+            var cookieValue = cookie.substring(separatorIndex + 1);
+            cookies[cookieName] = cookieValue;
         }
     }
     return cookies;
