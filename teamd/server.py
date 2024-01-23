@@ -87,10 +87,7 @@ def action():
         print("Mauvais mot de passe.", mdp_envoye)
         return
 
-    print("Bon mot de passe", mdp_envoye)
-
     controle_moteurs(action)
-
          
     response.add_header("Access-Control-Allow-Origin", "*")
     print("Requête POST\taction="+action+"")
