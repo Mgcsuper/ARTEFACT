@@ -35,10 +35,10 @@ class ThreadAutomatique(threading.Thread):
             markerIds, markerCorners, tvecs = ident_image(img_g)
 
             if markerIds is None :
-                if time.time() - tmp > 0.4 :
+                if time.time() - tmp > 0.1 : # 0.4
                     self.M.Stop()
-                if time.time() - tmp > 0.8 :
-                    self.M.run(0,-25)
+                if time.time() - tmp > 0.5 : # 0.8
+                    self.M.run(0, -50)
                     tmp = time.time()
                     
 
