@@ -38,7 +38,7 @@ class ThreadAutomatique(threading.Thread):
                 if time.time() - tmp > 0.4 :
                     self.M.Stop()
                 if time.time() - tmp > 0.8 :
-                    self.M.run(0,-15)
+                    self.M.run(0,-20)
                     tmp = time.time()
                     
 
