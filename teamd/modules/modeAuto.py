@@ -35,10 +35,6 @@ class ThreadAutomatique(threading.Thread):
         while self.mode_auto: 
             succes, img = cap.read()
 
-            if not succes :
-                print("Erreur de lecture")
-                continue
-
             img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
             
             markerIds, markerCorners, tvecs = ident_image(img_g)
