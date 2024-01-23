@@ -28,7 +28,7 @@ class ThreadAutomatique(threading.Thread):
         tmp = time.time()
 
         inertie = 0.4
-        temps_rotation = 0.1
+        temps_rotation = 0.07
 
 
         while self.mode_auto: 
@@ -53,8 +53,8 @@ class ThreadAutomatique(threading.Thread):
 
                 if avancer == True : 
                     tmp = time.time() + inertie
-                    if distance > 25 :
-                        self.M.run(speed, d*(a*my*abs(my) +b*my)/(distance + 20) + 3) # 3 est un léger facteur de correction (speed et turn entre -100 et 100)
+                    if distance > 50 :
+                        self.M.run(speed*(1 + (distance-50)/500), d*(a*my*abs(my) +b*my)/(distance + 20) + 3) # 3 est un léger facteur de correction (speed et turn entre -100 et 100)
                     else :
                         pass
                 else :
