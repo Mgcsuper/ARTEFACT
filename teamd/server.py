@@ -45,15 +45,9 @@ def icone():
 
 @get('/login')
 def login():
-    try:
-        if request.get_cookie('mdp', default='UNDEFINED', secret='zsefjok.K*k hy kfifitfitfif') == mot_de_passe:
-            redirect('/hello')
-    except CookieError as ce:
-        return f'Erreur de cookie : {ce}'
-    except HTTPError as he:
-        return f'Erreur HTTP : {he}'
-    except:
-        return "erreur"
+    
+    if request.get_cookie('mdp', default='UNDEFINED', secret='zsefjok.K*k hy kfifitfitfif') == mot_de_passe:
+        redirect('/hello')
     return static_file("page_login.html", root=root_)
 
 @post('/postlogin')
