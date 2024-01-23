@@ -37,8 +37,8 @@ class ThreadAutomatique(threading.Thread):
 
             if not succes :
                 print("Erreur de lecture")
-                pass
-            
+                continue
+
             img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
             
             markerIds, markerCorners, tvecs = ident_image(img_g)
