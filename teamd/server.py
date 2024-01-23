@@ -7,7 +7,6 @@ import modules.modeAuto as auto
 
 Moteur = Engine.MotorDriver()
 a = auto.Automatique(Moteur)
-mot_de_passe_signe = "!pPTA+RHipx8Wy7SYs19HZT3rV4SgIvccSYTf4VeG014=?gAWVFgAAAAAAAABdlCiMA21kcJSMCGRyaXZpbmdklGUu"
 mot_de_passe = "drivingd"
 root_ = "../resources/ArtefactServeur"
 port = 8080
@@ -49,8 +48,12 @@ def login():
     try:
         if request.get_cookie('mdp', default='UNDEFINED', secret='zsefjok.K*k hy kfifitfitfif') == mot_de_passe:
             redirect('/hello')
-    except :
-        return "Erreur"
+    except CookieError as ce:
+        return f'Erreur de cookie : {ce}'
+    except HTTPError as he:
+        return f'Erreur HTTP : {he}'
+    except:
+        return "erreur"
     return static_file("page_login.html", root=root_)
 
 @post('/postlogin')
