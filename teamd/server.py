@@ -80,14 +80,14 @@ def action():
     try:
         playload = json.load(request.body)
         action = playload["action"]
-        psw = playload["password"]
     except:
         print("Serveur : Une requête non conforme a été envoyée au serveur.")
         return
     
-    print("psw = "+psw)
-    if psw != mot_de_passe_signe :
-        print("Mauvais mot de passe.", psw)
+    mdp_envoye = request.get_cookie('mdp', default='UNDEFINED', secret='zsefjok.K*k hy kfifitfitfif')
+    
+    if mdp_envoye != mot_de_passe :
+        print("Mauvais mot de passe.", mdp_envoye)
         return
 
     controle_moteurs(action)
