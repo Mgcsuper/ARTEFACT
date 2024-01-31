@@ -55,8 +55,8 @@ def ident_image(img):
     if markerIds != None and tvecs is not None:
         for i in range(len(markerIds)):
             distance= np.linalg.norm(tvecs[i]) * 100
-            print("La distance est",distance,"cm")
-            print(markerIds[i])
+            #print("La distance est",distance,"cm")
+            #print(markerIds[i])
 
             # afficher_contour(img, markerCorners[i])
             # afficher_distance(img, distance, markerCorners[i][0][0], markerIds[i][0])
