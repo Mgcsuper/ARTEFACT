@@ -73,6 +73,7 @@ while 10 not in markerIds :
     if markerIds == None:
         markerIds = []
     
+print(markerIds)
 for i in len(markerIds):
     if markerIds[i] == 10:
         Dist10 = np.linalg.norm(tvecs[i]) * 100
