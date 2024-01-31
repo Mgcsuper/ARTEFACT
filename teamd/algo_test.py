@@ -39,7 +39,7 @@ def run_balise(Balise, D) :
             
 
         else :
-            for i in len(markerIds) :
+            for i in range(len(markerIds)) :
                 if markerIds[i] == Balise :
                     b = i
                     avancer = True
@@ -72,9 +72,9 @@ while 10 not in markerIds :
     markerIds, markerCorners, tvecs = ident_image(img_g)
     if markerIds == None:
         markerIds = []
-    
-print(markerIds)
-for i in len(markerIds):
+
+for i in range(len(markerIds)):
+    print(markerIds[i])
     if markerIds[i] == 10:
         Dist10 = np.linalg.norm(tvecs[i]) * 100
 
