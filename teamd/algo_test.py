@@ -70,6 +70,8 @@ while 10 not in markerIds :
     succes, img = cap.read()
     img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     markerIds, markerCorners, tvecs = ident_image(img_g)
+    if markerIds == None:
+        markerIds = []
     
 for i in len(markerIds):
     if markerIds[i] == 10:
