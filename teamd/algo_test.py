@@ -22,42 +22,47 @@ def run_balise(Balise, D) :
     inertie = 0.4
     temps_rotation = 0.1
 
+    try :
+        while run: 
+            succes, img = cap.read()
 
-    while run: 
-        succes, img = cap.read()
-
-        img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-        
-        markerIds, markerCorners, tvecs = ident_image(img_g)
-
-        if markerIds is None :
-            if 0 < time.time() - tmp < 0.4 :
-                M.Stop()
-            elif 0 < time.time() - tmp : # < 0.5 : 
-                M.run(0, -30)
-                tmp = time.time() + temps_rotation
+            img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
             
+            markerIds, markerCorners, tvecs = ident_image(img_g)
 
-        else :
-            for i in range(len(markerIds)) :
-                if markerIds[i] == Balise :
-                    b = i
-                    avancer = True
-                    break
-                else :
-                    avancer = False
- 
-            distance= np.linalg.norm(tvecs[b]) * 100
-            mx, my = centrageBalise(markerCorners[b][0], np.shape(img_g)) # mx vertical, my horizontal (entre -1 et 1)
+            if markerIds is None :
+                if 0 < time.time() - tmp < 0.4 :
+                    M.Stop()
+                elif 0 < time.time() - tmp : # < 0.5 : 
+                    M.run(0, -30)
+                    tmp = time.time() + temps_rotation
+                
 
-            if avancer == True : 
-                tmp = time.time() + inertie
-                if distance > D :
-                    M.run(speed, d*(a*my*abs(my) +b*my)/(distance + 20) + 3) # 3 est un léger facteur de correction (speed et turn entre -100 et 100)
-                else :
-                    run = False
             else :
-                pass
+                b = 0
+                for i in range(len(markerIds)) :
+                    if markerIds[i] == Balise :
+                        b = i
+                        avancer = True
+                        break
+                    else :
+                        avancer = False
+    
+                distance= np.linalg.norm(tvecs[b]) * 100
+                mx, my = centrageBalise(markerCorners[b][0], np.shape(img_g)) # mx vertical, my horizontal (entre -1 et 1)
+
+                if avancer == True : 
+                    tmp = time.time() + inertie
+                    if distance > D :
+                        M.run(speed, d*(a*my*abs(my) +b*my)/(distance + 20) + 3) # 3 est un léger facteur de correction (speed et turn entre -100 et 100)
+                    else :
+                        run = False
+                else :
+                    pass
+
+    except :
+        M.Stop()
+        print("erreur")
 
 
 succes, img = cap.read()
