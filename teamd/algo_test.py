@@ -62,7 +62,7 @@ def run_balise(Balise, D) :
 
 succes, img = cap.read()
 img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-markerIds, markerCorners, tvecs = ident_image(img_g)
+markerIds = []
 
 # placement au début
 while 10 not in markerIds :
