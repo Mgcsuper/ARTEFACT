@@ -73,7 +73,7 @@ class HTTPRequestHandler(BaseHTTPRequestHandler):
 if __name__ == '__main__':
     import sys
 
-    my_id = 4 #/!\ ici chaque équipe doit mettre son numero de robot !!! (C:0, A:1, B:2, E:3, D:4)
+    my_id = 0 #/!\ ici chaque équipe doit mettre son numero de robot !!! (C:0, A:1, B:2, E:3, D:4)
 
     try:
         #Update the server in another thread
