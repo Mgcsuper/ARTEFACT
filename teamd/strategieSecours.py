@@ -116,9 +116,6 @@ if __name__ == '__main__':
 
     time.sleep(0.1)
 
-
-    run_to_balise(cap, 10, rayon)
-    time.sleep(0.2)
     print("Ok")
 
     for i in range(len(Liste_Balise)):
