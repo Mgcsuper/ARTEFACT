@@ -21,7 +21,8 @@ def run_to_balise(cap, Balise, distance):
 
         succes, img = cap.read()
         if not succes :
-            raise Exception("camera mal connecter")
+            print("erreur de camera")
+            exit()
         img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         markerIds, markerCorners, tvecs = ident_image(img_g)
 
@@ -63,6 +64,9 @@ def getDistance(cap, Balise):
     tmp = time.time()
 
     succes, img = cap.read()
+    if not succes :
+        print("erreur de camera")
+        exit()
     img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     markerIds, markerCorners, tvecs = ident_image(img_g)
 
@@ -71,6 +75,9 @@ def getDistance(cap, Balise):
     while (Balise not in markerIds) and (time.time() - tmp < 0.5) :
         time.sleep(0.05)
         succes, img = cap.read()
+        if not succes :
+            print("erreur de camera")
+            exit()
         img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         markerIds, markerCorners, tvecs = ident_image(img_g)
         if markerIds == None :
