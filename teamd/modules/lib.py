@@ -25,7 +25,7 @@ def run_to_balise(cap, Balise, distance):
             print("erreur de camera")
             exit()
         img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-        markerIds, markerCorners, tvecs = ident_image(img_g)
+        markerIds, markerCorners, tvecs = ident_image(img)
 
         # try :
         while recherche:
@@ -34,7 +34,7 @@ def run_to_balise(cap, Balise, distance):
                 print("erreur de camera")
                 exit()
             img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-            markerIds, markerCorners, tvecs = ident_image(img_g)
+            markerIds, markerCorners, tvecs = ident_image(img)
             
             if markerIds is None:
                 markerIds = []
@@ -43,7 +43,7 @@ def run_to_balise(cap, Balise, distance):
                 if markerIds[i] == Balise :
                     print("balise detecte")
                     dist = np.linalg.norm(tvecs[i]) * 100
-                    mx, my = centrageBalise(markerCorners[i][0], np.shape(img_g)) # mx vertical, my horizontal (entre -1 et 1)
+                    mx, my = centrageBalise(markerCorners[i][0], np.shape(img)) # mx vertical, my horizontal (entre -1 et 1)
                     avancer = True
 
             if not avancer :
