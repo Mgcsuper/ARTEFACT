@@ -60,9 +60,12 @@ def run_to_balise(cap, Balise, distance):
 
 def getDistance(cap, Balise):
     tmp = time.time()
+    
     succes, img = cap.read()
+    print(succes)
     img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     markerIds, markerCorners, tvecs = ident_image(img_g)
+
     if markerIds == None :
         markerIds = []
     while (Balise not in markerIds) and (time.time() - tmp < 0.5) :
