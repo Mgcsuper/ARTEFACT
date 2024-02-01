@@ -11,7 +11,7 @@ Liste_Balise = [1,2,3]
 
 tmp = time.time()
 while time.time() - tmp < 3 :
-    M.run(-50, -5)
+    M.run(-50, 0)
 M.Stop()
 
 """
