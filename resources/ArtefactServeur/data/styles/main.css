@@ -30,5 +30,32 @@ h1  {
 .button-container {
     text-align: center;
     margin-top: 100px;
-    position: fixed;
+}
+
+.directional-container {
+    border-radius: 50%;
+    background-color: white;
+    width: 400px;
+    height: 400px;
+    position: relative;
+    box-shadow: 0px 0px 17px;
+}
+.centered {
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cursor {
+    position: absolute;
+    z-index: 2;
+    border-radius: 50%;
+    background-color: rgb(0, 0, 0);
+    width: 10px;
+    height: 10px;
+}
+
+.directional-container-container {
+    padding: 30px;
 }

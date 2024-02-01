@@ -8,6 +8,20 @@
     </head>
     <body>
         <h1>Controles du Raspberry PI</h1>
+        <div class="info">
+            <span>Switch to auto mode</span>
+            <input type="checkbox" id="auto"/>
+        </div>
+        <div>Etat de la requête : <span id="status">Rien envoyé pour le moment</span></div>
+        <div class="centered">
+            <div class="cursor"></div>
+            <div class="directional-container-container">
+                <div class="directional-container">
+                    
+                </div>
+            </div>
+            
+        </div>
         <div class="button-container">
             <div class="button" id="button-z">Z</div>
             <br/>
@@ -15,11 +29,7 @@
             <div class="button" id="button-s">S</div>
             <div class="button" id="button-d">D</div>
         </div>
-        
 
-        <input type="checkbox" id="auto"/>
-        
-        <span id="status"></span>        
         
         <script src="data/scripts/main.js"></script>
 

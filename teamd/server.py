@@ -11,7 +11,7 @@ mot_de_passe = "drivingd"
 root_ = "../resources/ArtefactServeur"
 port = 8080
 
-def controle_moteurs(action):
+def controle_moteurs(action, forw, turn):
     
     if action == "up" :
         Moteur.Avancer(50)
@@ -21,6 +21,9 @@ def controle_moteurs(action):
         Moteur.Tourner(1)
     elif action == "right" :
         Moteur.Tourner(0)
+
+    elif action == "custom":
+        Moteur.run(forw, turn)
     if action == "stop" :
         Moteur.Stop()
     if action == "auto" :
@@ -77,6 +80,8 @@ def action():
     try:
         playload = json.load(request.body)
         action = playload["action"]
+        forw = playload["forw"]
+        turn = playload["turn"]
     except:
         print("Serveur : Une requête non conforme a été envoyée au serveur.")
         return
@@ -87,7 +92,7 @@ def action():
         print("Mauvais mot de passe.", mdp_envoye)
         return
 
-    controle_moteurs(action)
+    controle_moteurs(action, int(forw), int(turn))
          
     response.add_header("Access-Control-Allow-Origin", "*")
     print("Requête POST\taction="+action+"")
