@@ -35,6 +35,7 @@ class Algo() :
             set_map(self.carte)
             while not send_map():
                 pass
+            print("carte envoyer")
 
     # def next_cycle(self, parité):
     #     """ id_robot est un entier entre 0 et 4, spécifique à chaque robot 

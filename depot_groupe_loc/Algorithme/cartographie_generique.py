@@ -1,5 +1,5 @@
 import time
-# from depot_groupe_loc.http_server.threader import *
+from depot_groupe_loc.http_server.threader import *
 
 EN_DEPLACEMENT = 0 
 SUR_BALISE = 1
@@ -50,9 +50,9 @@ class Carthographie() :
         print("end")
 
     def cartographier(self) :
-        # setter(state = EN_DEPLACEMENT)
+        setter(state = EN_DEPLACEMENT)
         self.avancer_au_milieu()
-        # setter(state = SUR_BALISE)
+        setter(state = SUR_BALISE)
         for _ in range(2) :
             self.rotate(42)
             for _ in range(3) :
