@@ -52,9 +52,9 @@ def ident_image(img):
     rvecs, tvecs, trash = cv2.aruco.estimatePoseSingleMarkers(markerCorners, size_of_marker , mtx, distor)
     
     # pour faire apparaitre sur l'image les contour vert et la distance et l'ID en rouge
-    if markerIds != None and tvecs is not None:
+    if markerIds is not None and tvecs is not None:
         for i in range(len(markerIds)):
-            distance= np.linalg.norm(tvecs[i]) * 100
+            distance = np.linalg.norm(tvecs[i]) * 100
             #print("La distance est",distance,"cm")
             #print(markerIds[i])
 
