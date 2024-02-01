@@ -26,14 +26,15 @@ time.sleep(0.2)
 print("Ok")
 
 for i in range(len(Liste_Balise)):
-    run_to_balise(cap, Liste_Balise[i], 25)
+    run_to_balise(cap, Liste_Balise[i], 30)
     print("end", i)
     time.sleep(0.2)
 
-    tmp = time.time()
-    while time.time() - tmp < 3 :
-        M.run(-50, -1.2)
-    M.Stop()
+    if i < len(Liste_Balise) - 1:
+        tmp = time.time()
+        while time.time() - tmp < 3 :
+            M.run(-50, -1.2)
+        M.Stop()
 
-    time.sleep(0.2)
+        time.sleep(0.2)
 

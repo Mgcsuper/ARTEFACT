@@ -21,6 +21,9 @@ let key_pressed_counter = 0;
 let moving = false;
 let out_of_bounds = true;
 
+let forw_button = 0;
+let turn_button = 0;
+
 auto.addEventListener("change", function () {
     if(auto.checked) sendRequest("auto");
     else sendRequest("notauto");
@@ -30,27 +33,32 @@ document.addEventListener("keydown", function (event) {
     if (!event.repeat){
         if (event.code == 'KeyD') {
             button_d.classList.add("button-pressed");
-            sendRequest("right");
+            sendRequest("custom", forw_button, turn_button);
+            turn_button = 15
         }
 
         if (event.code == 'KeyW') {
             button_z.classList.add("button-pressed");
-            sendRequest("up");
-
+            sendRequest("custom", forw_button, turn_button);
+            turn_button = -15
         }
 
         if (event.code == 'KeyS') {
             button_s.classList.add("button-pressed");
-            sendRequest("down");
+            sendRequest("custom", forw_button, turn_button);
+            forw_button = 80
         }
 
         if (event.code == 'KeyA') {
             button_q.classList.add("button-pressed");
-            sendRequest("left");
+            sendRequest("custom", forw_button, turn_button);
+            forw_button = -80
         }
 
         if (event.code == 'KeyP') {
             sendRequest("stop");
+            forw_button = 0
+            turn_button = 0
         }
     }
 });
@@ -62,25 +70,20 @@ function everyButtonReleased() {
 document.addEventListener("keyup", function (event) {
     if (event.code == 'KeyD') {
         button_d.classList.remove("button-pressed");
-        key_pressed_counter--;
         sendRequest("stop");
     }
     if (event.code == 'KeyW') {
-        key_pressed_counter--;
         button_z.classList.remove("button-pressed");
         sendRequest("stop");
     }
     if (event.code == 'KeyS') {
-        key_pressed_counter--;
         button_s.classList.remove("button-pressed");
         sendRequest("stop");
     }
     if (event.code == 'KeyA') {
-        key_pressed_counter--;
         button_q.classList.remove("button-pressed");
         sendRequest("stop");
     }
-
 });
 
 
