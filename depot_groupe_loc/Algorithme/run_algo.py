@@ -2,6 +2,11 @@ from Algorithme.cartographie_generique import *
 from Algorithme.deplacement import *
 from http_server.threader import *
 
+# TEMPS_MORT = 10 #secondes
+EN_DEPLACEMENT = 0 
+SUR_BALISE = 1
+PROBLEME = 2
+
 class Algo() :
 
     def __init__(self, rotate, run, getDistance, detectMarker, id_robot, Moteur) :
@@ -26,6 +31,7 @@ class Algo() :
             self.carte["cycles_disjoints"] = lien
             set_map(self.carte)
             send_map()
+            print("fin")
 
     # def next_cycle(self, parité):
     #     """ id_robot est un entier entre 0 et 4, spécifique à chaque robot 
