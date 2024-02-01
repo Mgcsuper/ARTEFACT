@@ -26,6 +26,9 @@ for i in range(3):
     run_to_balise(cap, Liste_Balise[i], 40)
     print("end", i)
     time.sleep(0.2)
-    M.run (-rayon)
+    tmp = time.time()
+    while time.time() - tmp < 3.5 :
+        M.run(-50, 1)
+    M.Stop()
     time.sleep(0.2)
 
