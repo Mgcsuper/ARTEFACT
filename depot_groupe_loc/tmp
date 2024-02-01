@@ -1,0 +1,129 @@
+import threading
+from datetime import datetime,timezone
+import time
+from copy import deepcopy
+""" import sys              #           sys permet d'importer des chemins d'accès vers d'autres librairies
+
+                                ### /!\ Parties à compléter ###
+sys.path.append("<Entrer les chemins d'accès des modules à importer>")
+sys.path.append("<Entrer les chemins d'accès des modules à importer>")   """
+#....
+
+#from "<nom du module de détction/contrôle>" import "<nom de la fonction de contrôle et de détection>" as control
+import http_server.receiver as receiver
+import http_server.http_sender as sender
+import http_server.encodings as encodings
+import http_server.http_server as hserver
+
+my_id = -1            #/!\ ici chaque équipe doit définir son id
+my_robot = None
+lock = threading.Lock()
+lock_myrobot = threading.Lock()
+
+class robot:
+    def __init__(self,id):
+        self.id = id
+        self.balise_actuelle = -1
+        self.balise_suivante = -1
+        self.etat = -1
+        self.date = -1
+        self.distance = -1
+    def debug(self):
+        print(f" id: {self.id}; balise actuelle: {self.balise_actuelle} balise_suivante: {self.balise_suivante} etat: {self.etat} date: {self.etat}")
+    def write(self, balise_actuelle, balise_suivante, etat, date, distance):
+        if self.date  <= date:
+            self.balise_actuelle = balise_actuelle
+            self.balise_suivante = balise_suivante
+            self.etat = etat
+            self.date = date
+            self.distance = distance
+    def print(self):
+        print(self.id, self.balise_actuelle, self.balise_suivante, self.etat, self.distance, self.date)
+
+# Updates recorded robot's state if message is new and in correct format
+def update(data):
+    if not data["id"] or not data["current"] or not data["next"] or not data["distance"] or not data["date"]:
+        print("Wrong format")
+        return False
+
+    with lock:
+        id, current, next, state, date, distance = encodings.recevoir_message(data)
+        if date < robot_list[id].date:
+            return False
+        robot_list[id].write(id, current, next,state, date, distance)
+    return True
+
+# Initializes server
+def receive():
+    hserver.start_server(update)
+
+# Envoie en boucle l'état du robot à tout le monde
+def send():
+    global lock
+    while True:
+        with lock_myrobot:
+            message = encodings.encoder_message(my_id, my_robot.balise_actuelle,
+                                            my_robot.balise_suivante,
+                                            my_robot.etat,
+                                            my_robot.date,
+                                            my_robot.distance)
+        sender.sendEveryone(message, my_id)
+        time.sleep(1)  # import time
+
+
+
+#my_id =
+
+
+def init_com(mid):
+    global my_id
+    global my_robot
+    global robot_list
+    my_id = mid
+    robot_1 = robot(1)
+    robot_2 = robot(2)
+    robot_3 = robot(3)
+    robot_4 = robot(4)
+    robot_5 = robot(5)
+
+
+    robot_list = [robot_1, robot_2, robot_3, robot_4, robot_5]
+            #ici on crée deux threads, target permet de viser la fonction qui va s'éxecuter dans le thread en question
+    t_send = threading.Thread(target = send)
+    t_receive = threading.Thread(target = receive)
+    my_robot = deepcopy(robot_list[my_id-1])
+    t_receive.start()
+    t_send.start()
+
+def getter(target_id):
+    if target_id == my_id:
+        with lock_myrobot:
+            return deepcopy(my_robot)
+    with lock:
+        copy = deepcopy(robot_list[target_id-1])
+    return copy
+
+def setter( current_marker = None,
+            next_marker = None, state = None, date = None, distance = None ):
+    if  current_marker is None : current_marker = my_robot.balise_actuelle
+    if next_marker is None :next_marker = my_robot.balise_suivante
+    if state is None : state = my_robot.etat
+    if date is None:
+            date = datetime.now(timezone.utc).timestamp()
+    with lock_myrobot:
+        my_robot.write(current_marker,next_marker,state,date, distance)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
