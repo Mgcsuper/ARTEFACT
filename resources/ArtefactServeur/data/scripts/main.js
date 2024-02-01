@@ -121,7 +121,7 @@ cursor_container.addEventListener("mousemove", function (event) {
 
             forw = 100*2* ((cursor_container.clientWidth/2 - event.offsetY) / cursor_container.clientWidth);
 
-            turn = 100*2* ((cursor_container.clientWidth/2 - event.offsetX) / cursor_container.clientWidth);
+            turn = 20*2* ((cursor_container.clientWidth/2 - event.offsetX) / cursor_container.clientWidth);
         
             console.log(forw + " " + -turn);
 
@@ -150,7 +150,7 @@ document.addEventListener("mousemove", (event) => {
             let rayon = Math.sqrt(rayon_carre);
 
             let forw = 100*Math.sin(angle);
-            let turn = 100*Math.cos(angle);
+            let turn = 20*Math.cos(angle);
 
             sendRequest("custom", forw, -turn);
 
