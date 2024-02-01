@@ -103,7 +103,7 @@ if __name__ == '__main__':
         
     cap = cv2.VideoCapture(0)
     M = MotorDriver()
-    Liste_Balise = [4,6,2, 9]
+    Liste_Balise = [4,6,2]
 
     rayon = 230     # rayon du cercle en cm
 
@@ -126,12 +126,17 @@ if __name__ == '__main__':
         print("end", i)
         time.sleep(0.2)
 
+
         tmp = time.time()
         while time.time() - tmp < 3 :
             M.run(-50, -1.2)
         M.Stop()
 
         time.sleep(0.2)
+    
+    run_to_balise(cap, 9, 25)
+    print("end", i)
+    time.sleep(0.2)
 
 
 
