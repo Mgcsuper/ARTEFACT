@@ -1,4 +1,4 @@
-
+import time
 # from depot_groupe.http_server.threader import *
 
 EN_DEPLACEMENT = 0 
@@ -38,8 +38,13 @@ class Carthographie() :
         while distance == -1 :
             distance = self.getDistance(10)
         print(10, "OK", distance)
-        self.rayon = distance / 2 # récupérer le rayon du cercle de marker
 
+        tmp = time.time()
+        while time.time() - tmp < 3 :
+            M.run(50, 1)
+        M.Stop()
+
+        self.rayon = distance / 2 # récupérer le rayon du cercle de marker
         self.run(10, self.rayon)
 
     def cartographier(self) :
