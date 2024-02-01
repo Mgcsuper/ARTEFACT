@@ -31,6 +31,7 @@ def run_to_balise(cap, Balise, distance):
         while recherche:
             if markerIds == None:
                 markerIds = []
+                avancer = False
             for i in range(len(markerIds)):
                 if markerIds[i] == Balise :
                     dist = np.linalg.norm(tvecs[i]) * 100
