@@ -31,6 +31,7 @@ def run_to_balise(cap, Balise, distance):
 
     # try :
     while recherche:
+        print("run", Balise)
         succes, img = cap.read()
         if not succes :
             print("erreur de camera")
