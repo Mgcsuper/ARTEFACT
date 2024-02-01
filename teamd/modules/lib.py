@@ -56,8 +56,9 @@ def run_to_balise(cap, Balise, distance):
 
             else :
                 print("avance")
-                if dist > loin and abs(mx) < 0.2:
-                    inertie = 0.8
+                print(dist)
+                if dist > loin and abs(mx) < 0.25:
+                    inertie = 1
                 else :
                     inertie = 0.5
                 tmp = time.time() + inertie 
