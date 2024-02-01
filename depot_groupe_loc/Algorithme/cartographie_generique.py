@@ -36,8 +36,9 @@ class Carthographie() :
         distance = self.getDistance(10)
         while distance == -1 :
             distance = self.getDistance(10)
+        print(10, "OK")
         self.rayon = distance / 2 # récupérer le rayon du cercle de marker
-        self.run(abs(distance - self.rayon), 10)
+        self.run(self.rayon, 10)
 
     def cartographier(self) :
         # setter(state = EN_DEPLACEMENT)
