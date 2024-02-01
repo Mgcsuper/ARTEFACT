@@ -135,7 +135,7 @@ if __name__ == '__main__':
         time.sleep(0.2)
     
     run_to_balise(cap, 9, 25)
-    print("end", i)
+    print("end", 9)
     time.sleep(0.2)
 
 
