@@ -56,10 +56,10 @@ class Carthographie() :
         # setter(state = SUR_BALISE)
         for _ in range(2) :
             print(1)
-            self.rotate(38)
+            self.rotate(42)
             for _ in range(3) :
                 self.detection_1_balise()
-                self.rotate(38)
+                self.rotate(42)
 
     def verifier_cycles(self, dic) :
         """

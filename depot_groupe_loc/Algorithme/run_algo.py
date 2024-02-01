@@ -22,6 +22,7 @@ class Algo() :
             cartographie = Carthographie(self.detectMarker, self.getDistance, self.run, self.rotate, self.M)
             cartographie.cartographier()
             self.carte = cartographie.carte.copy()
+            print(self.carte)
 
     # def next_cycle(self, parité):
     #     """ id_robot est un entier entre 0 et 4, spécifique à chaque robot 
