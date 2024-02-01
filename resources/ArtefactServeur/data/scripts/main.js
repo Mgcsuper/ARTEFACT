@@ -146,8 +146,8 @@ document.addEventListener("mousemove", (event) => {
             let angle = Math.atan(y_rel/x_rel);
             let rayon = Math.sqrt(rayon_carre);
 
-            let forw = rayon*sin(angle);
-            let turn = rayon*cos(angle);
+            let forw = rayon*Math.sin(angle);
+            let turn = rayon*Math.cos(angle);
 
             sendRequest("custom", forw, -turn);
 
