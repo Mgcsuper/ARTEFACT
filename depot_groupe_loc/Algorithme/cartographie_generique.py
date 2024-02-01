@@ -33,9 +33,9 @@ class Carthographie() :
         self.detection_1_balise()
 
     def avancer_au_milieu(self) :
-        distance = self.getDistance(self.cap, 10)
+        distance = self.getDistance(10)
         while distance == -1 :
-            distance = self.getDistance(self.cap, 10)
+            distance = self.getDistance(10)
         self.rayon = distance / 2 # récupérer le rayon du cercle de marker
         self.run(abs(distance - self.rayon), 10)
 
