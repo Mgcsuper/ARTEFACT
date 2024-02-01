@@ -13,7 +13,7 @@ let auto = document.querySelector("#auto");
 let cursor = document.querySelector(".cursor");
 let cursor_container = document.querySelector(".directional-container");
 let cursor_container_container = document.querySelector(".directional-container-container");
-let time_between_two_requests = 200;
+let time_between_two_requests = 300;
 let last_request_start_time = (new Date()).getTime();
 
 let key_pressed_counter = 0;
@@ -219,7 +219,7 @@ function sendRequest(action, forw = 0, turn = 0) {
     fetch(url, {
         method: "POST",
         body: JSON.stringify({"password": mdp,"action": action, "forw": forw, "turn": turn}),
-        signal: AbortSignal.timeout(500)
+        signal: AbortSignal.timeout(700)
     })
     .then((response) => {
         if (response.ok) {
