@@ -1,51 +1,31 @@
 import cv2
 import time
 
+from modules.bibMoteur import MotorDriver
 from modules.Traitement_image import *
 from modules.lib import getDistance, avancer_au_milieu, run_to_balise
 
 cap = cv2.VideoCapture(0)
-Balise = 5
+M = MotorDriver()
+Liste_Balise = [1,2,3]
 
-distance = getDistance(cap, Balise)
-while distance == -1 :
-    distance = getDistance(cap, Balise)
-print(distance)
+tmp = time.time()
+while time.time() - tmp < 0.5 :
+    M.run(50, 1)
+M.Stop()
+time.sleep(0.1)
 
+rayon = 400
+
+
+run_to_balise(cap, 10, rayon)
 time.sleep(0.2)
+print("Ok")
 
-print("debut")
-avancer_au_milieu(cap, Balise)
-print("arriver")
-
-time.sleep(0.2)
-
-
-"""
-
-succes, img = cap.read()
-img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-markerIds = []
-
-# placement au début
-while 10 not in markerIds :
-    time.sleep(0.2)
-    succes, img = cap.read()
-    img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    markerIds, markerCorners, tvecs = ident_image(img_g)
-    if markerIds == None:
-        markerIds = []
-
-for i in range(len(markerIds)):
-    print(markerIds[i])
-    if markerIds[i] == 10:
-        diametre = np.linalg.norm(tvecs[i]) * 100
-
-run_to_balise(10, diametre/2)
-
-# fait les 3 balises 
 for i in range(3):
-    run_to_balise(liste_B[i], 25)
-    M.run (-diametre/2)
+    run_to_balise(cap, Liste_Balise[i], 40)
+    print("end", i)
+    time.sleep(0.2)
+    M.run (-rayon)
+    time.sleep(0.2)
 
-"""
