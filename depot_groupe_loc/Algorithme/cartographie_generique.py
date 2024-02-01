@@ -28,7 +28,7 @@ class Carthographie() :
                 if id <= 6 :
                     if not self.balise[id-1] :
                         self.balise[id-1] = True
-                        self.carte[id-1] = self.angle[self.cpt]
+                        self.carte[id] = self.angle[self.cpt]
                         self.cpt = self.cpt + 1
                         return # on ne s'intéresse qu'à une seule balise
         self.rotate(3)
@@ -59,7 +59,8 @@ class Carthographie() :
             self.rotate(42)
             for _ in range(3) :
                 self.detection_1_balise()
-                self.rotate(42)
+                print(self.carte)
+                self.rotate(45)
 
     def verifier_cycles(self, dic) :
         """
