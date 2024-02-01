@@ -14,11 +14,11 @@ def run_to_balise(cap, Balise, distance):
         speed = 50
         a = 12   # coeficient correcteur pour le run "auto" entre 0 et 100 
         b = 5   # autre facteur correcteur
-        d = 60   # facteur prend en compte la distance 
+        d = 55   # facteur prend en compte la distance 
         tmp = time.time()
 
         loin = 200      # 4m pour notre camera pourit
-        inertie = 0.5
+        inertie = 0.6
         temps_rotation = 0.1
 
         succes, img = cap.read()
@@ -58,10 +58,10 @@ def run_to_balise(cap, Balise, distance):
                 print("avance")
                 print(dist)
                 print(mx, my)
-                if dist > loin and abs(my) < 0.3:
-                    inertie = 0.8
+                if dist > loin and abs(my) < 0.35:
+                    inertie = 1
                 else :
-                    inertie = 0.5
+                    inertie = 0.6
                 tmp = time.time() + inertie 
                 if dist > distance :
                     M.run(speed, d*(a*my*abs(my) + b*my)/(dist/4 + 30) + 1.5) # 2 est un léger facteur de correction (speed et turn entre -100 et 100)
