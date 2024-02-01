@@ -102,4 +102,4 @@ def avancer_au_milieu(cap, Balise) :
     while distance == -1 :
         distance = getDistance(cap, Balise)
     rayon = distance / 2 # récupérer le rayon du cercle de marker
-    run_to_balise(10, rayon)
+    run_to_balise(cap, Balise, rayon)
