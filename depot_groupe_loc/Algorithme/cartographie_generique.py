@@ -28,8 +28,8 @@ class Carthographie() :
                 print(id)
                 if id <= 6 :
                     if not self.balise[id] :
-                        self.balise[id] = True
-                        self.carte[id] = self.angle[self.cpt]
+                        self.balise[id-1] = True
+                        self.carte[id-1] = self.angle[self.cpt]
                         self.cpt = self.cpt + 1
                         return # on ne s'intéresse qu'à une seule balise
         self.rotate(3)
