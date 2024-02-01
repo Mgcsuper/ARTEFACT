@@ -46,6 +46,7 @@ class Carthographie() :
 
         self.rayon = distance / 2 # récupérer le rayon du cercle de marker
         self.run(10, self.rayon)
+        print("end")
 
     def cartographier(self) :
         # setter(state = EN_DEPLACEMENT)
