@@ -25,7 +25,6 @@ class Carthographie() :
         print(ids)
         if ids is not None :
             for id in ids[0] : 
-                print(id)
                 if id <= 6 :
                     if not self.balise[id-1] :
                         self.balise[id-1] = True
@@ -56,10 +55,11 @@ class Carthographie() :
         self.avancer_au_milieu()
         # setter(state = SUR_BALISE)
         for _ in range(2) :
-            self.rotate(35)
+            print(1)
+            self.rotate(38)
             for _ in range(3) :
                 self.detection_1_balise()
-                self.rotate(35)
+                self.rotate(38)
 
     def verifier_cycles(self, dic) :
         """
