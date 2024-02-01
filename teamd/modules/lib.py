@@ -1,15 +1,78 @@
 import cv2
 import numpy as np
+import time
 
 from Traitement_image import centrageBalise, ident_image
+import bibMoteur as Engine
+
+M = Engine.MotorDriver()
+
+def run_to_balise(cap, Balise, distance):
+        recherche = True
+
+        speed = 50
+        a = 12   # coeficient correcteur pour le run "auto" entre 0 et 100 
+        b = 5   # autre facteur correcteur
+        d = 80   # facteur prend en compte la distance 
+        tmp = time.time()
+
+        inertie = 0.4
+        temps_rotation = 0.07
+
+        succes, img = cap.read()
+        img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+        markerIds, markerCorners, tvecs = ident_image(img_g)
+
+        try :
+            while recherche:
+                if markerIds == None:
+                    markerIds = []
+                for i in range(len(markerIds)):
+                    if markerIds[i] == Balise :
+                        dist = np.linalg.norm(tvecs[i]) * 100
+                        mx, my = centrageBalise(markerCorners[i][0], np.shape(img_g)) # mx vertical, my horizontal (entre -1 et 1)
+                        avancer = True
+                        break
+                    else :
+                        avancer = False
+
+                if not avancer :
+                    if 0 < time.time() - tmp < 0.4 : 
+                        M.Stop()
+                    elif 0 < time.time() - tmp : # < 0.5 : 
+                        M.run(0, -30)
+                        tmp = time.time() + temps_rotation
+
+                else :
+                    tmp = time.time() + inertie 
+                    if dist > distance :
+                        M.run(speed, d*(a*my*abs(my) + b*my)/(dist + 20) + 3) # 3 est un léger facteur de correction (speed et turn entre -100 et 100)
+                    else :
+                        recherche = False
+        
+        except :
+            M.Stop()
+            print("erreur")
 
 
-def GetDistance(cap, balise):
+def getDistance(cap, Balise):
+    tmp = time.time
     succes, img = cap.read()
     img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     markerIds, markerCorners, tvecs = ident_image(img_g)
+    if markerIds == None :
+        markerIds = []
+    while Balise not in markerIds and time.time - tmp < 0.5 :
+        time.sleep(0.05)
+        succes, img = cap.read()
+        img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+        markerIds, markerCorners, tvecs = ident_image(img_g)
+        if markerIds == None :
+            markerIds = []
+    return np.linalg.norm(tvecs[i]) * 100
 
-    if markerIds != None:
-        for i in range(len(markerIds)):
-            if markerIds[i] == balise :
-                return np.linalg.norm(tvecs[i]) * 100
+
+def avancer_au_milieu(cap, Balise) :
+    distance = getDistance(cap, Balise)
+    rayon = distance / 2 # récupérer le rayon du cercle de marker
+    run_to_balise(10, rayon)
