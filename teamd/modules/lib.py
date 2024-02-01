@@ -37,7 +37,7 @@ def run_to_balise(cap, Balise, distance):
             img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
             markerIds, markerCorners, tvecs = ident_image(img_g)
             
-            if markerIds == None:
+            if markerIds is None:
                 markerIds = []
                 avancer = False
             for i in range(len(markerIds)):
