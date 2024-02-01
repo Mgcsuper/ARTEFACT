@@ -110,7 +110,7 @@ if __name__ == '__main__':
 
     tmp = time.time()
     while time.time() - tmp < 3 :
-        M.run(50, 1)
+        M.run(50, 1.5)
     M.Stop()
 
 
