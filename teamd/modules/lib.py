@@ -37,9 +37,6 @@ def run_to_balise(cap, Balise, distance):
                     dist = np.linalg.norm(tvecs[i]) * 100
                     mx, my = centrageBalise(markerCorners[i][0], np.shape(img_g)) # mx vertical, my horizontal (entre -1 et 1)
                     avancer = True
-                    break
-                else :
-                    avancer = False
 
             if not avancer :
                 print("recherche")
