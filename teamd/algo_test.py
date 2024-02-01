@@ -9,11 +9,14 @@ cap = cv2.VideoCapture(0)
 M = MotorDriver()
 Liste_Balise = [1,2,3]
 
+"""
 
 tmp = time.time()
 while time.time() - tmp < 3 :
     M.run(50, 1)
 M.Stop()
+"""
+
 time.sleep(0.1)
 
 rayon = 400
@@ -27,7 +30,7 @@ for i in range(3):
     run_to_balise(cap, Liste_Balise[i], 40)
     print("end", i)
     time.sleep(0.2)
-    
+
     tmp = time.time()
     while time.time() - tmp < 3 :
         M.run(-50, -1.2)
