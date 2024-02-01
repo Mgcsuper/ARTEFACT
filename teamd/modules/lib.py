@@ -14,7 +14,7 @@ def run_to_balise(cap, Balise, distance):
         speed = 50
         a = 12   # coeficient correcteur pour le run "auto" entre 0 et 100 
         b = 5   # autre facteur correcteur
-        d = 100   # facteur prend en compte la distance 
+        d = 80   # facteur prend en compte la distance 
         tmp = time.time()
 
         inertie = 0.5
