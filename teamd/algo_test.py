@@ -1,4 +1,5 @@
 import cv2
+import time
 
 from modules.Traitement_image import *
 from modules.lib import getDistance, avancer_au_milieu, run_to_balise
@@ -11,6 +12,12 @@ while distance == -1 :
     distance = getDistance(cap, Balise)
 print(distance)
 
+time.sleep(0.2)
+
+run_to_balise(cap, Balise, distance - 40)
+print("arriver")
+
+time.sleep(0.2)
 
 
 """
