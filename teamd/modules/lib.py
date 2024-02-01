@@ -17,7 +17,7 @@ def run_to_balise(cap, Balise, distance):
         d = 60   # facteur prend en compte la distance 
         tmp = time.time()
 
-        loin = 200      # 4m pour notre camera pourit
+        loin = 350      # 4m pour notre camera pourit
         inertie = 0.5
         temps_rotation = 0.1
 
@@ -57,6 +57,7 @@ def run_to_balise(cap, Balise, distance):
             else :
                 print("avance")
                 print(dist)
+                print(mx, my)
                 if dist > loin and abs(my) < 0.3:
                     inertie = 0.8
                 else :
