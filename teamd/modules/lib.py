@@ -29,6 +29,7 @@ def run_to_balise(cap, Balise, distance):
 
         # try :
         while recherche:
+            print(markerIds)
             if markerIds == None:
                 markerIds = []
                 avancer = False
