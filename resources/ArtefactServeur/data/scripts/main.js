@@ -33,26 +33,30 @@ document.addEventListener("keydown", function (event) {
     if (!event.repeat){
         if (event.code == 'KeyD') {
             button_d.classList.add("button-pressed");
-            sendRequest("custom", forw_button, turn_button);
             turn_button = 15
+            sendRequest("custom", forw_button, turn_button);
+            
         }
 
         if (event.code == 'KeyW') {
             button_z.classList.add("button-pressed");
-            sendRequest("custom", forw_button, turn_button);
             turn_button = -15
+            sendRequest("custom", forw_button, turn_button);
+            
         }
 
         if (event.code == 'KeyS') {
             button_s.classList.add("button-pressed");
-            sendRequest("custom", forw_button, turn_button);
             forw_button = 80
+            sendRequest("custom", forw_button, turn_button);
+            
         }
 
         if (event.code == 'KeyA') {
             button_q.classList.add("button-pressed");
-            sendRequest("custom", forw_button, turn_button);
             forw_button = -80
+            sendRequest("custom", forw_button, turn_button);
+            
         }
 
         if (event.code == 'KeyP') {
