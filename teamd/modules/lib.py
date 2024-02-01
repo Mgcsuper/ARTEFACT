@@ -29,7 +29,13 @@ def run_to_balise(cap, Balise, distance):
 
         # try :
         while recherche:
-            print(markerIds)
+            succes, img = cap.read()
+            if not succes :
+                print("erreur de camera")
+                exit()
+            img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+            markerIds, markerCorners, tvecs = ident_image(img_g)
+            
             if markerIds == None:
                 markerIds = []
                 avancer = False
