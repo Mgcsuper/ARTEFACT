@@ -36,7 +36,7 @@ class Carthographie() :
         distance = self.getDistance(10)
         while distance == -1 :
             distance = self.getDistance(10)
-        print(10, "OK")
+        print(10, "OK", distance)
         self.rayon = distance / 2 # récupérer le rayon du cercle de marker
         self.run(10, self.rayon)
 
