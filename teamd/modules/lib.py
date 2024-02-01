@@ -99,5 +99,7 @@ def getDistance(cap, Balise):
 
 def avancer_au_milieu(cap, Balise) :
     distance = getDistance(cap, Balise)
+    while distance == -1 :
+        distance = getDistance(cap, Balise)
     rayon = distance / 2 # récupérer le rayon du cercle de marker
     run_to_balise(10, rayon)
