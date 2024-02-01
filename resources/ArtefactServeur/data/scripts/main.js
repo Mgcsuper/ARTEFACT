@@ -13,7 +13,7 @@ let auto = document.querySelector("#auto");
 let cursor = document.querySelector(".cursor");
 let cursor_container = document.querySelector(".directional-container");
 let cursor_container_container = document.querySelector(".directional-container-container");
-let time_between_two_requests = 200;
+let time_between_two_requests = 300;
 let last_request_start_time = (new Date()).getTime();
 
 let key_pressed_counter = 0;
@@ -30,35 +30,27 @@ document.addEventListener("keydown", function (event) {
     if (!event.repeat){
         if (event.code == 'KeyD') {
             button_d.classList.add("button-pressed");
-            key_pressed_counter++;
             sendRequest("right");
         }
 
         if (event.code == 'KeyW') {
             button_z.classList.add("button-pressed");
             sendRequest("up");
-            key_pressed_counter++;
 
         }
 
         if (event.code == 'KeyS') {
             button_s.classList.add("button-pressed");
             sendRequest("down");
-            key_pressed_counter++;
-
         }
 
         if (event.code == 'KeyA') {
             button_q.classList.add("button-pressed");
             sendRequest("left");
-            key_pressed_counter++;
-
         }
 
         if (event.code == 'KeyP') {
             sendRequest("stop");
-            key_pressed_counter++;
-
         }
     }
 });
@@ -71,22 +63,22 @@ document.addEventListener("keyup", function (event) {
     if (event.code == 'KeyD') {
         button_d.classList.remove("button-pressed");
         key_pressed_counter--;
-        if(everyButtonReleased()) sendRequest("stop");
+        sendRequest("stop");
     }
     if (event.code == 'KeyW') {
         key_pressed_counter--;
         button_z.classList.remove("button-pressed");
-        if(everyButtonReleased()) sendRequest("stop");
+        sendRequest("stop");
     }
     if (event.code == 'KeyS') {
         key_pressed_counter--;
         button_s.classList.remove("button-pressed");
-        if(everyButtonReleased()) sendRequest("stop");
+        sendRequest("stop");
     }
     if (event.code == 'KeyA') {
         key_pressed_counter--;
         button_q.classList.remove("button-pressed");
-        if(everyButtonReleased()) sendRequest("stop");
+        sendRequest("stop");
     }
 
 });
@@ -102,6 +94,9 @@ document.addEventListener("mouseup", function (event) {
     // Centrage
     cursor.style.top =  String(cursor_container.offsetTop + cursor_container.clientWidth/2 - cursor.clientWidth/2) + "px";
     cursor.style.left = String(cursor_container.offsetLeft + cursor_container.clientHeight/2 - cursor.clientWidth/2) + "px";
+
+    sendRequest("stop");
+
 });
 
 cursor_container.addEventListener("mousemove", function (event) {
@@ -116,13 +111,13 @@ cursor_container.addEventListener("mousemove", function (event) {
             cursor.style.top =  String(cursor_container.offsetTop + event.offsetY - cursor.clientWidth/2) + "px";
             cursor.style.left = String(cursor_container.offsetLeft + event.offsetX - cursor.clientWidth/2) + "px";
 
-            forw = 2* ((cursor_container.clientWidth/2 - event.offsetY) / cursor_container.clientWidth);
+            forw = 100*2* ((cursor_container.clientWidth/2 - event.offsetY) / cursor_container.clientWidth);
 
-            turn = 2* ((cursor_container.clientWidth/2 - event.offsetX) / cursor_container.clientWidth);
+            turn = 15*2* ((cursor_container.clientWidth/2 - event.offsetX) / cursor_container.clientWidth);
         
             console.log(forw + " " + -turn);
 
-            sendRequest("custom", forw, -turn);
+            sendRequest("custom", forw, -turn, 0);
         }
         
     }
@@ -140,9 +135,22 @@ document.addEventListener("mousemove", (event) => {
 
         if(rayon_carre > rayon_max_carre) {
             out_of_bounds = true;
+
+            if(x_rel === 0) x_rel = 0.001;
+
+            let angle = Math.atan(y_rel/x_rel);
+
+            let forw = 100*Math.sin(angle);
+            let turn = 15*Math.cos(angle) ;
+            let signe = -Math.sign(x_rel)  ;
+
+            sendRequest("custom", forw, signe*(-turn), 0);
+
         } else {
             out_of_bounds = false;
         }
+        
+        
     }
 
     if(out_of_bounds && moving) {
@@ -178,11 +186,11 @@ function parseCookies(cookieString) {
     return cookies;
 }
 
-function sendRequest(action, forw = 0, turn = 0) {
+function sendRequest(action, forw = 0, turn = 0, priority=1) {
 
     let time = (new Date()).getTime();
 
-    if(time - last_request_start_time < time_between_two_requests) {
+    if(time - last_request_start_time < time_between_two_requests && priority === 0) {
         return;
     }
 
@@ -203,7 +211,7 @@ function sendRequest(action, forw = 0, turn = 0) {
     fetch(url, {
         method: "POST",
         body: JSON.stringify({"password": mdp,"action": action, "forw": forw, "turn": turn}),
-        signal: AbortSignal.timeout(500)
+        signal: AbortSignal.timeout(700)
     })
     .then((response) => {
         if (response.ok) {
