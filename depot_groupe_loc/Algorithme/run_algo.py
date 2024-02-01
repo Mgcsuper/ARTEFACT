@@ -1,6 +1,8 @@
-from Algorithme.cartographie_generique import *
-from Algorithme.deplacement import *
-from http_server.threader import *
+
+from depot_groupe_loc.Algorithme.cartographie_generique import *
+from depot_groupe_loc.Algorithme.deplacement import *
+
+from depot_groupe_loc.http_server.threader import *
 
 # TEMPS_MORT = 10 #secondes
 EN_DEPLACEMENT = 0 
@@ -30,8 +32,8 @@ class Algo() :
             lien = cartographie.verifier_cycles(self.carte)
             self.carte["cycles_disjoints"] = lien
             set_map(self.carte)
-            send_map()
-            print("fin")
+            while not send_map():
+                pass
 
     # def next_cycle(self, parité):
     #     """ id_robot est un entier entre 0 et 4, spécifique à chaque robot 
