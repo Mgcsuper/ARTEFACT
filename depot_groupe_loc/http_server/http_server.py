@@ -15,7 +15,7 @@ def create_server(update, update_map):
     @app.route('/endpoint', methods=['POST'])
     def receive_message():
         client_ip = request.remote_addr
-        print("received from", client_ip)
+        #print("received from", client_ip)
         if client_ip in robotList_addr:
             if not update(request.get_json()):
                 return 'Bad request', 400
@@ -26,7 +26,7 @@ def create_server(update, update_map):
     @app.route("/mapendpoint")
     def receive_map():
         client_ip = request.remote_addr
-        print("received from", client_ip)
+        #print("received from", client_ip)
         if client_ip in robotList_addr:
             if not update_map(request.get_json()):
                 return 'Bad request', 400

@@ -1,5 +1,5 @@
-
-# from depot_groupe.http_server.threader import *
+import time
+from depot_groupe_loc.http_server.threader import *
 
 EN_DEPLACEMENT = 0 
 SUR_BALISE = 1
@@ -7,7 +7,7 @@ PROBLEME = 2
 
 class Carthographie() :
 
-    def __init__(self, detectMarker, getDistance, run, rotate) :
+    def __init__(self, detectMarker, getDistance, run, rotate, Moteur) :
         self.margeFrame = 40 # marge pour considérer que la balise est bien centrée dans l'image
         self.balise = [False] * 6 # liste qui détermine si les balises ont été vues ou non
         self.cpt = 0 # compteur de balise
@@ -18,37 +18,47 @@ class Carthographie() :
         self.getDistance = getDistance # nécessite une fonction qui prend en argument une caméra et un id, et renvoie la distance au marker id
         self.run = run  # nécessite une fonction qui prend en argument une distance, une caméra et un id de balise, et avance le robot de cette distance (en se dirigeant de préférence vers le marker)
         self.rayon = -1     # rayon du cercle
+        self.M = Moteur
 
     def detection_1_balise(self) :
         ids = self.detectMarker() # détection de balise
         if ids is not None :
-            for id in ids : 
+            for id in ids[0] : 
                 if id <= 6 :
-                    if not self.balise[id] :
-                        self.balise[id] = True
+                    if not self.balise[id-1] :
+                        self.balise[id-1] = True
                         self.carte[id] = self.angle[self.cpt]
                         self.cpt = self.cpt + 1
                         return # on ne s'intéresse qu'à une seule balise
         self.rotate(3)
+        time.sleep(0.1)
         self.detection_1_balise()
 
     def avancer_au_milieu(self) :
         distance = self.getDistance(10)
         while distance == -1 :
             distance = self.getDistance(10)
-        print(10, "OK")
+        print(10, "OK", distance)
+
+        tmp = time.time()
+        while time.time() - tmp < 3 :
+            self.M.run(50, 1)
+        self.M.Stop()
+
         self.rayon = distance / 2 # récupérer le rayon du cercle de marker
         self.run(10, self.rayon)
+        print("end")
 
     def cartographier(self) :
-        # setter(state = EN_DEPLACEMENT)
+        setter(state = EN_DEPLACEMENT)
         self.avancer_au_milieu()
-        # setter(state = SUR_BALISE)
+        setter(state = SUR_BALISE)
         for _ in range(2) :
-            self.rotate(40)
+            self.rotate(42)
             for _ in range(3) :
                 self.detection_1_balise()
-                self.rotate(40)
+                print(self.carte)
+                self.rotate(42)
 
     def verifier_cycles(self, dic) :
         """

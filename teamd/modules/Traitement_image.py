@@ -9,12 +9,12 @@ parameters =  cv2.aruco.DetectorParameters_create()
 # parameters =  cv2.aruco.DetectorParameters()
 #detector = cv2.aruco.ArucoDetector(dictionary, parameters)
 
-distor = np.array([[ 0.0660678760, 0.964953287,  0.00660581003, 0.00816706084, -10.8454136]])    
+distor = np.array([[ 3.31603240e-02,  3.41938783e-01,  1.36904163e-03, -5.88488961e-03, -5.16432784e+00]])    
 '''Coefficient de distortion'''
 
-mtx = np.array([[2135.44014, 0.0, 622.466421],
- [0.0, 2155.45494, 578.105665],
- [0.0, 0.0, 1.0]]) 
+mtx = np.array([[1.19746019e+03, 0.00000000e+00, 3.18029602e+02],
+[0.00000000e+00, 1.20020134e+03, 3.40555401e+02],
+[0.00000000e+00, 0.00000000e+00, 1.00000000e+00]]) 
 '''Matrice de la caméra'''
 
 size_of_marker =  0.05 # longueur du marqueur en mètre
@@ -54,7 +54,7 @@ def ident_image(img):
     # pour faire apparaitre sur l'image les contour vert et la distance et l'ID en rouge
     if markerIds is not None and tvecs is not None:
         for i in range(len(markerIds)):
-            distance = np.linalg.norm(tvecs[i]) * 100
+            distance = np.linalg.norm(tvecs[i]) * 50
             #print("La distance est",distance,"cm")
             #print(markerIds[i])
 

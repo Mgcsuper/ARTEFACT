@@ -1,8 +1,7 @@
 import cv2
 import sys
 
-sys.path.append('depot_groupe_loc/') 
-from Algorithme.run_algo import *
+from depot_groupe_loc.run_algo import *
 
 sys.path.append('teamd/') 
 from modules.lib import run_to_balise, getDistance
@@ -18,7 +17,7 @@ def rotate(angle) :
     # à écrire par chaque groupe
     return M.Tourner_angle(angle)
 
-def run(distance, id) :
+def run(id, distance) :
     return run_to_balise(cap, id, distance)
 
 def getDistance_(id) :
@@ -36,5 +35,6 @@ def detectMarker() :
 
     return markerIds
 
-algo = Algo(rotate, run, getDistance_, detectMarker, my_id)
+
+algo = Algo(rotate, run, getDistance_, detectMarker, my_id, M)
 algo.algosolo()

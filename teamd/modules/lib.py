@@ -2,8 +2,8 @@ import cv2
 import numpy as np
 import time
 
-from teamd.modules.Traitement_image import centrageBalise, ident_image
-import teamd.modules.bibMoteur as Engine
+from modules.Traitement_image import centrageBalise, ident_image
+import modules.bibMoteur as Engine
 
 M = Engine.MotorDriver()
 
@@ -31,7 +31,6 @@ def run_to_balise(cap, Balise, distance):
 
     # try :
     while recherche:
-        print("run", Balise)
         succes, img = cap.read()
         if not succes :
             print("erreur de camera")
@@ -88,7 +87,7 @@ def getDistance(cap, Balise):
     img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     markerIds, markerCorners, tvecs = ident_image(img_g)
 
-    if markerIds == None :
+    if markerIds is None :
         markerIds = []
     while (Balise not in markerIds) and (time.time() - tmp < 0.5) :
         time.sleep(0.05)
@@ -98,7 +97,7 @@ def getDistance(cap, Balise):
             exit()
         img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         markerIds, markerCorners, tvecs = ident_image(img_g)
-        if markerIds == None :
+        if markerIds is None :
             markerIds = []
 
     if markerIds == []:
@@ -106,7 +105,8 @@ def getDistance(cap, Balise):
     else :
         for i in range(len(markerIds)):
             if markerIds[i] == Balise:
-                return np.linalg.norm(tvecs[i]) * 100
+                return np.linalg.norm(tvecs[i]) * 50
+    return -1
 
 
 def avancer_au_milieu(cap, Balise) :
