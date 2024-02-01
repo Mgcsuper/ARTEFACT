@@ -15,7 +15,7 @@ print(distance)
 time.sleep(0.2)
 
 print("debut")
-run_to_balise(cap, Balise, 40)
+avancer_au_milieu(cap, Balise)
 print("arriver")
 
 time.sleep(0.2)
