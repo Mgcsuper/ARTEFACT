@@ -33,28 +33,28 @@ document.addEventListener("keydown", function (event) {
     if (!event.repeat){
         if (event.code == 'KeyD') {
             button_d.classList.add("button-pressed");
-            turn_button = 15
+            turn_button = 30
             sendRequest("custom", forw_button, turn_button);
             
         }
 
         if (event.code == 'KeyW') {
             button_z.classList.add("button-pressed");
-            turn_button = -15
+            forw_button = 80
             sendRequest("custom", forw_button, turn_button);
             
         }
 
         if (event.code == 'KeyS') {
             button_s.classList.add("button-pressed");
-            forw_button = 80
+            forw_button = -80
             sendRequest("custom", forw_button, turn_button);
             
         }
 
         if (event.code == 'KeyA') {
             button_q.classList.add("button-pressed");
-            forw_button = -80
+            turn_button = -30
             sendRequest("custom", forw_button, turn_button);
             
         }
@@ -78,21 +78,24 @@ document.addEventListener("keyup", function (event) {
         sendRequest("custom", forw_button, turn_button);
 
     }
+
     if (event.code == 'KeyW') {
         button_z.classList.remove("button-pressed");
-        turn_button = 0
+        forw_button = 0
         sendRequest("custom", forw_button, turn_button);
 
     }
+
     if (event.code == 'KeyS') {
         button_s.classList.remove("button-pressed");
         forw_button = 0
         sendRequest("custom", forw_button, turn_button);
 
     }
+
     if (event.code == 'KeyA') {
         button_q.classList.remove("button-pressed");
-        forw_button = 0
+        turn_button = 0
         sendRequest("custom", forw_button, turn_button);
     }
 });
