@@ -36,6 +36,26 @@ class Algo() :
             while not send_map():
                 pass
             print("carte envoyer")
+        else :
+            while True:
+                self.carte = get_map().copy()
+                if self.carte != None:
+                    print("Carte recue")
+                    break
+
+
+        setter(state = EN_DEPLACEMENT)
+        self.deplacement.avancer_au_milieu() # on avance au milieu du cercle avant de chercher la premiere balise
+        setter(state = SUR_BALISE)
+        self.rotate(angle(self.carte[self.deplacement.next_balise(0, self.id_robot)], 0))
+        setter(state = EN_DEPLACEMENT)
+        self.deplacement.run_next_balise(0, self.id_robot)
+        setter(state = SUR_BALISE, current_marker = self.deplacement.next_balise(0, self.id_robot))
+        derniere_balise = None
+        for j in range(4) :
+            derniere_balise = self.next_cycle(self.deplacement, self.id_robot, self.carte, self.carte["cycles_disjoints"], j % 2)
+            self.deplacement.sortie(self.carte, derniere_balise, self.id_robot, not self.carte["cycles_disjoints"])
+
 
     # def next_cycle(self, parité):
     #     """ id_robot est un entier entre 0 et 4, spécifique à chaque robot 
