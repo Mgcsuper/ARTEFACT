@@ -1,5 +1,5 @@
 import time
-from depot_groupe_loc.http_server.threader import *
+# from depot_groupe_loc.http_server.threader import *
 
 EN_DEPLACEMENT = 0 
 SUR_BALISE = 1
