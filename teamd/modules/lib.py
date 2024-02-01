@@ -73,8 +73,6 @@ def getDistance(cap, Balise):
     while (Balise not in markerIds) and (time.time() - tmp < 0.5) :
         time.sleep(0.05)
         succes, img = cap.read()
-        if not succes :
-            raise Exception("camera mal connecter")
         img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         markerIds, markerCorners, tvecs = ident_image(img_g)
         if markerIds == None :
