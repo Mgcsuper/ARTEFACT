@@ -139,13 +139,12 @@ document.addEventListener("mousemove", (event) => {
             if(x_rel === 0) x_rel = 0.001;
 
             let angle = Math.atan(y_rel/x_rel);
-            let rayon = Math.sqrt(rayon_carre);
 
             let forw = 100*Math.sin(angle);
-            let turn = 15*Math.cos(angle);
-            let signe = Math.sign(x_rel);
+            let turn = 15*Math.cos(angle) ;
+            let signe = -Math.sign(x_rel)  ;
 
-            sendRequest("custom", signe*forw, signe*(-turn), 0);
+            sendRequest("custom", forw, signe*(-turn), 0);
 
         } else {
             out_of_bounds = false;
