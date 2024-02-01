@@ -27,12 +27,13 @@ class Carthographie() :
             for id in ids[0] : 
                 print(id)
                 if id <= 6 :
-                    if not self.balise[id] :
+                    if not self.balise[id-1] :
                         self.balise[id-1] = True
                         self.carte[id-1] = self.angle[self.cpt]
                         self.cpt = self.cpt + 1
                         return # on ne s'intéresse qu'à une seule balise
         self.rotate(3)
+        time.sleep(0.1)
         self.detection_1_balise()
 
     def avancer_au_milieu(self) :
@@ -55,10 +56,10 @@ class Carthographie() :
         self.avancer_au_milieu()
         # setter(state = SUR_BALISE)
         for _ in range(2) :
-            self.rotate(40)
+            self.rotate(35)
             for _ in range(3) :
                 self.detection_1_balise()
-                self.rotate(40)
+                self.rotate(35)
 
     def verifier_cycles(self, dic) :
         """
