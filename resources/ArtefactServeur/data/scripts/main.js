@@ -71,22 +71,22 @@ document.addEventListener("keyup", function (event) {
     if (event.code == 'KeyD') {
         button_d.classList.remove("button-pressed");
         key_pressed_counter--;
-        if(everyButtonReleased()) sendRequest("stop");
+        sendRequest("stop");
     }
     if (event.code == 'KeyW') {
         key_pressed_counter--;
         button_z.classList.remove("button-pressed");
-        if(everyButtonReleased()) sendRequest("stop");
+        sendRequest("stop");
     }
     if (event.code == 'KeyS') {
         key_pressed_counter--;
         button_s.classList.remove("button-pressed");
-        if(everyButtonReleased()) sendRequest("stop");
+        sendRequest("stop");
     }
     if (event.code == 'KeyA') {
         key_pressed_counter--;
         button_q.classList.remove("button-pressed");
-        if(everyButtonReleased()) sendRequest("stop");
+        sendRequest("stop");
     }
 
 });
@@ -143,6 +143,8 @@ document.addEventListener("mousemove", (event) => {
         } else {
             out_of_bounds = false;
         }
+
+        sendRequest("custom", forw, -turn);
     }
 
     if(out_of_bounds && moving) {
