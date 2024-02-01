@@ -23,6 +23,7 @@ def controle_moteurs(action, forw, turn):
         Moteur.Tourner(0)
 
     elif action == "custom":
+        print(forw)
         Moteur.run(forw, turn)
     if action == "stop" :
         Moteur.Stop()
