@@ -16,7 +16,8 @@ def _sendEveryone(data : dict, senderNum):
     for robot in robotList:
         try:
             response.append(requests.post(f'http://{robot}:8080/endpoint', json=data).status_code)
-        # except:
+        except:
+            pass
         #   print(f'Failed to reach robot {robot[-2:]}')
 
     # Check the response status code
