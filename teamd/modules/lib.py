@@ -37,6 +37,7 @@ def run_to_balise(cap, Balise, distance):
                     avancer = False
 
             if not avancer :
+                print("recherche")
                 if 0 < time.time() - tmp < 0.4 : 
                     M.Stop()
                 elif 0 < time.time() - tmp : # < 0.5 : 
@@ -44,6 +45,7 @@ def run_to_balise(cap, Balise, distance):
                     tmp = time.time() + temps_rotation
 
             else :
+                print("avance")
                 tmp = time.time() + inertie 
                 if dist > distance :
                     M.run(speed, d*(a*my*abs(my) + b*my)/(dist + 20) + 3) # 3 est un léger facteur de correction (speed et turn entre -100 et 100)
