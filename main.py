@@ -12,7 +12,7 @@ from modules.Traitement_image import ident_image
 
 my_id = 0 # à changer pour chaque groupe
 cap = cv2.VideoCapture(0)
-M = Engine()
+M = Engine.MotorDriver()
 
 def rotate(angle) :
     # à écrire par chaque groupe
