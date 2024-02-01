@@ -19,7 +19,7 @@ M.Stop()
 
 time.sleep(0.1)
 
-rayon = 400
+rayon = 230     # rayon du cercle en cm
 
 
 run_to_balise(cap, 10, rayon)
@@ -27,7 +27,7 @@ time.sleep(0.2)
 print("Ok")
 
 for i in range(3):
-    run_to_balise(cap, Liste_Balise[i], 40)
+    run_to_balise(cap, Liste_Balise[i], 25)
     print("end", i)
     time.sleep(0.2)
 
