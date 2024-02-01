@@ -69,7 +69,10 @@ def getDistance(cap, Balise):
         markerIds, markerCorners, tvecs = ident_image(img_g)
         if markerIds == None :
             markerIds = []
-    return np.linalg.norm(tvecs[i]) * 100
+    for i in range(len(markerIds)):
+        if markerIds[i] == Balise:
+            b = i
+    return np.linalg.norm(tvecs[b]) * 100
 
 
 def avancer_au_milieu(cap, Balise) :
