@@ -30,16 +30,16 @@ class robot:
         self.date = -1
         self.distance = -1
     def debug(self):
-        print(f" id: {self.id}; balise actuelle: {self.balise_actuelle} balise_suivante: {self.balise_suivante} etat: {self.etat} date: {self.etat}")
+        print(f" id: {self.id}; balise actuelle: {self.balise_actuelle} balise_suivante: {self.balise_suivante} etat: {self.etat} date: {self.date}")
     def write(self, balise_actuelle, balise_suivante, etat, date, distance):
-        if self.date  <= date:
+        if self.date <= date:
             self.balise_actuelle = balise_actuelle
             self.balise_suivante = balise_suivante
             self.etat = etat
             self.date = date
             self.distance = distance
     def print(self):
-        print(f" id: {self.id}; balise actuelle: {self.balise_actuelle} balise_suivante: {self.balise_suivante} etat: {self.etat} date: {self.etat}")
+        print(f" id: {self.id}; balise actuelle: {self.balise_actuelle} balise_suivante: {self.balise_suivante} etat: {self.etat} date: {self.date}")
 
 def _update(data):
     """Update l'état enregistré du robot lors de la réception d'un message"""
@@ -51,9 +51,9 @@ def _update(data):
     global robot_list
     with lock:
         id, current, next, state, date, distance = encodings.recevoir_message(data)
-        if date < robot_list[id].date:
+        if date < robot_list[id - 1].date:
             return False
-        robot_list[id].write(current, next, state, date, distance)
+        robot_list[id - 1].write(current, next, state, date, distance)
     return True
 
 
@@ -82,7 +82,7 @@ def _send():
 def send_map():
     """Encode et envoie la carte"""
     enc_map = encodings.encoder_dico(map)
-    sender._sendEveryone(enc_map, my_id)
+    sender._sendEveryoneMap(enc_map, my_id)
 
 #my_id =
 

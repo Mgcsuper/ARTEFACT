@@ -1,7 +1,6 @@
-
 from Algorithme.cartographie_generique import *
 from Algorithme.deplacement import *
-# from depot_groupe.http_server.threader import *
+from http_server.threader import *
 
 class Algo() :
 
@@ -23,6 +22,10 @@ class Algo() :
             cartographie.cartographier()
             self.carte = cartographie.carte.copy()
             print(self.carte)
+            lien = cartographie.verifier_cycles(self.carte)
+            self.carte["cycles_disjoints"] = lien
+            set_map(self.carte)
+            send_map()
 
     # def next_cycle(self, parité):
     #     """ id_robot est un entier entre 0 et 4, spécifique à chaque robot 
