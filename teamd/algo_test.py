@@ -21,7 +21,7 @@ M.Stop()
 time.sleep(0.1)
 
 for i in range(len(Liste_Balise)):
-    run_to_balise(cap, Liste_Balise[i], 25)
+    run_to_balise(cap, Liste_Balise[i], 20)
     print("end", i)
     time.sleep(0.2)
 
