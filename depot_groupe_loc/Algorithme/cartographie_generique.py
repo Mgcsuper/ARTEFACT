@@ -7,7 +7,7 @@ PROBLEME = 2
 
 class Carthographie() :
 
-    def __init__(self, detectMarker, getDistance, run, rotate) :
+    def __init__(self, detectMarker, getDistance, run, rotate, Moteur) :
         self.margeFrame = 40 # marge pour considérer que la balise est bien centrée dans l'image
         self.balise = [False] * 6 # liste qui détermine si les balises ont été vues ou non
         self.cpt = 0 # compteur de balise
@@ -18,6 +18,7 @@ class Carthographie() :
         self.getDistance = getDistance # nécessite une fonction qui prend en argument une caméra et un id, et renvoie la distance au marker id
         self.run = run  # nécessite une fonction qui prend en argument une distance, une caméra et un id de balise, et avance le robot de cette distance (en se dirigeant de préférence vers le marker)
         self.rayon = -1     # rayon du cercle
+        self.M = Moteur
 
     def detection_1_balise(self) :
         ids = self.detectMarker() # détection de balise
@@ -38,6 +39,7 @@ class Carthographie() :
             distance = self.getDistance(10)
         print(10, "OK", distance)
         self.rayon = distance / 2 # récupérer le rayon du cercle de marker
+
         self.run(10, self.rayon)
 
     def cartographier(self) :

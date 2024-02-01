@@ -5,7 +5,7 @@ from Algorithme.deplacement import *
 
 class Algo() :
 
-    def __init__(self, rotate, run, getDistance, detectMarker, id_robot) :
+    def __init__(self, rotate, run, getDistance, detectMarker, id_robot, Moteur) :
         self.deplacement = Deplacement(rotate, run, getDistance)
         self.rotate = rotate
         self.run = run
@@ -14,11 +14,12 @@ class Algo() :
         self.carte = None
         self.cycles_disjoints = None
         self.detectMarker = detectMarker
+        self.M = Moteur
 
 
     def algosolo(self) :
         if self.id_robot == 0 :
-            cartographie = Carthographie(self.detectMarker, self.getDistance, self.run, self.rotate)
+            cartographie = Carthographie(self.detectMarker, self.getDistance, self.run, self.rotate, self.M)
             cartographie.cartographier()
             self.carte = cartographie.carte.copy()
 

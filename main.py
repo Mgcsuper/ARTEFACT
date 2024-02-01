@@ -36,5 +36,5 @@ def detectMarker() :
 
     return markerIds
 
-algo = Algo(rotate, run, getDistance_, detectMarker, my_id)
+algo = Algo(rotate, run, getDistance_, detectMarker, my_id, M)
 algo.algosolo()
