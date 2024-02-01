@@ -21,13 +21,14 @@ class Carthographie() :
 
     def detection_1_balise(self) :
         ids = self.detectMarker() # détection de balise
-        for id in ids : 
-            if id <= 6 :
-                if not self.balise[id] :
-                    self.balise[id] = True
-                    self.carte[id] = self.angle[self.cpt]
-                    self.cpt = self.cpt + 1
-                    return # on ne s'intéresse qu'à une seule balise
+        if ids is not None :
+            for id in ids : 
+                if id <= 6 :
+                    if not self.balise[id] :
+                        self.balise[id] = True
+                        self.carte[id] = self.angle[self.cpt]
+                        self.cpt = self.cpt + 1
+                        return # on ne s'intéresse qu'à une seule balise
         self.rotate(3)
         self.detection_1_balise()
 

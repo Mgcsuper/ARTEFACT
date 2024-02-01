@@ -6,27 +6,35 @@ from Algorithme.run_algo import *
 
 sys.path.append('teamd/') 
 from modules.lib import run_to_balise, getDistance
-
+import modules.bibMoteur as Engine
+from modules.Traitement_image import ident_image
 
 
 my_id = 0 # à changer pour chaque groupe
 cap = cv2.VideoCapture(0)
+M = Engine()
 
 def rotate(angle) :
     # à écrire par chaque groupe
-    return
+    return M.Tourner_angle(angle)
 
 def run(distance, id) :
     return run_to_balise(cap, id, distance)
 
 def getDistance(id) :
     # à écrire par chaque groupe
-    return 10
+    return getDistance(cap, id)
 
 def detectMarker() :
     # à écrire par chaque groupe
-    return []
+    succes, img = cap.read()
+    if not succes :
+        print("erreur de camera")
+        exit()
+    img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    markerIds, markerCorners, tvecs = ident_image(img)
+
+    return markerIds
 
 algo = Algo(rotate, run, getDistance, detectMarker, my_id)
-
 algo.algosolo()
