@@ -22,7 +22,6 @@ class Carthographie() :
 
     def detection_1_balise(self) :
         ids = self.detectMarker() # détection de balise
-        print(ids)
         if ids is not None :
             for id in ids[0] : 
                 if id <= 6 :
@@ -55,12 +54,11 @@ class Carthographie() :
         self.avancer_au_milieu()
         # setter(state = SUR_BALISE)
         for _ in range(2) :
-            print(1)
             self.rotate(42)
             for _ in range(3) :
                 self.detection_1_balise()
                 print(self.carte)
-                self.rotate(45)
+                self.rotate(42)
 
     def verifier_cycles(self, dic) :
         """
