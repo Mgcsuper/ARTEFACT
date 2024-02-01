@@ -39,7 +39,6 @@ def run_to_balise(cap, Balise, distance):
                     avancer = True
 
             if not avancer :
-                print("recherche")
                 if 0 < time.time() - tmp < 0.4 : 
                     M.Stop()
                 elif 0 < time.time() - tmp : # < 0.5 : 
