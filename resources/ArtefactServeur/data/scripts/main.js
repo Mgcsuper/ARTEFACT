@@ -102,6 +102,9 @@ document.addEventListener("mouseup", function (event) {
     // Centrage
     cursor.style.top =  String(cursor_container.offsetTop + cursor_container.clientWidth/2 - cursor.clientWidth/2) + "px";
     cursor.style.left = String(cursor_container.offsetLeft + cursor_container.clientHeight/2 - cursor.clientWidth/2) + "px";
+
+    sendRequest("stop");
+
 });
 
 cursor_container.addEventListener("mousemove", function (event) {
