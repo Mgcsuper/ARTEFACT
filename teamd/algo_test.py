@@ -55,10 +55,23 @@ def run_to_balise(Balise, distance):
             print("erreur")
 
 
-def avancer_au_milieu(self) :
-    distance = self.getDistance(self.cap, 10)
-    self.rayon = distance / 2 # récupérer le rayon du cercle de marker
-    self.run_to_balise(10, self.rayon)
+def getDistance(cap, Balise):
+    succes, img = cap.read()
+    img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    markerIds = []
+    while Balise not in markerIds :
+        time.sleep(0.2)
+        succes, img = cap.read()
+        img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+        markerIds, markerCorners, tvecs = ident_image(img_g)
+    return np.linalg.norm(tvecs[i]) * 100
+
+
+def avancer_au_milieu() :
+    distance = getDistance(cap, 10)
+    rayon = distance / 2 # récupérer le rayon du cercle de marker
+    run_to_balise(10, rayon)
+
 
 succes, img = cap.read()
 img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
@@ -76,12 +89,12 @@ while 10 not in markerIds :
 for i in range(len(markerIds)):
     print(markerIds[i])
     if markerIds[i] == 10:
-        Dist10 = np.linalg.norm(tvecs[i]) * 100
+        diametre = np.linalg.norm(tvecs[i]) * 100
 
-run_to_balise(10, Dist10/2)
+run_to_balise(10, diametre/2)
 
 # fait les 3 balises 
 for i in range(3):
     run_to_balise(liste_B[i], 25)
-    M.run (-Dist10/2)
+    M.run (-diametre/2)
 
