@@ -9,6 +9,7 @@ M = Engine.MotorDriver()
 
 def run_to_balise(cap, Balise, distance):
         recherche = True
+        avancer = False
 
         speed = 50
         a = 12   # coeficient correcteur pour le run "auto" entre 0 et 100 
