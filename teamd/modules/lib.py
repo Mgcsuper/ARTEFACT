@@ -17,7 +17,7 @@ def run_to_balise(cap, Balise, distance):
         d = 60   # facteur prend en compte la distance 
         tmp = time.time()
 
-        loin = 350      # 4m pour notre camera pourit
+        loin = 200      # 4m pour notre camera pourit
         inertie = 0.5
         temps_rotation = 0.1
 
@@ -43,7 +43,7 @@ def run_to_balise(cap, Balise, distance):
             for i in range(len(markerIds)):
                 if markerIds[i] == Balise :
                     print("balise detecte")
-                    dist = np.linalg.norm(tvecs[i]) * 100
+                    dist = np.linalg.norm(tvecs[i]) * 50
                     mx, my = centrageBalise(markerCorners[i][0], np.shape(img)) # mx vertical, my horizontal (entre -1 et 1)
                     avancer = True
 
