@@ -14,11 +14,11 @@ def run_to_balise(cap, Balise, distance):
         speed = 50
         a = 12   # coeficient correcteur pour le run "auto" entre 0 et 100 
         b = 5   # autre facteur correcteur
-        d = 80   # facteur prend en compte la distance 
+        d = 100   # facteur prend en compte la distance 
         tmp = time.time()
 
         inertie = 0.4
-        temps_rotation = 0.07
+        temps_rotation = 0.1
 
         succes, img = cap.read()
         if not succes :
@@ -55,7 +55,7 @@ def run_to_balise(cap, Balise, distance):
             else :
                 tmp = time.time() + inertie 
                 if dist > distance :
-                    M.run(speed, d*(a*my*abs(my) + b*my)/(dist + 20) + 3) # 3 est un léger facteur de correction (speed et turn entre -100 et 100)
+                    M.run(speed, d*(a*my*abs(my) + b*my)/(dist + 30) + 2) # 2 est un léger facteur de correction (speed et turn entre -100 et 100)
                 else :
                     recherche = False
                     M.Stop()
