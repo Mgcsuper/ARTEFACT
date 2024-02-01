@@ -140,11 +140,22 @@ document.addEventListener("mousemove", (event) => {
 
         if(rayon_carre > rayon_max_carre) {
             out_of_bounds = true;
+
+            if(x_rel === 0) x_rel = 0.001;
+
+            let angle = Math.atan(y_rel/x_rel);
+            let rayon = Math.sqrt(rayon_carre);
+
+            let forw = rayon*sin(angle);
+            let turn = rayon*cos(angle);
+
+            sendRequest("custom", forw, -turn);
+
         } else {
             out_of_bounds = false;
         }
-
-        sendRequest("custom", forw, -turn);
+        
+        
     }
 
     if(out_of_bounds && moving) {
