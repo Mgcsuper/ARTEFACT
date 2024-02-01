@@ -30,35 +30,27 @@ document.addEventListener("keydown", function (event) {
     if (!event.repeat){
         if (event.code == 'KeyD') {
             button_d.classList.add("button-pressed");
-            key_pressed_counter++;
             sendRequest("right");
         }
 
         if (event.code == 'KeyW') {
             button_z.classList.add("button-pressed");
             sendRequest("up");
-            key_pressed_counter++;
 
         }
 
         if (event.code == 'KeyS') {
             button_s.classList.add("button-pressed");
             sendRequest("down");
-            key_pressed_counter++;
-
         }
 
         if (event.code == 'KeyA') {
             button_q.classList.add("button-pressed");
             sendRequest("left");
-            key_pressed_counter++;
-
         }
 
         if (event.code == 'KeyP') {
             sendRequest("stop");
-            key_pressed_counter++;
-
         }
     }
 });
@@ -125,7 +117,7 @@ cursor_container.addEventListener("mousemove", function (event) {
         
             console.log(forw + " " + -turn);
 
-            sendRequest("custom", forw, -turn);
+            sendRequest("custom", forw, -turn, 0);
         }
         
     }
@@ -152,7 +144,7 @@ document.addEventListener("mousemove", (event) => {
             let forw = 100*Math.sin(angle);
             let turn = 20*Math.cos(angle);
 
-            sendRequest("custom", forw, -turn);
+            sendRequest("custom", forw, -turn, 0);
 
         } else {
             out_of_bounds = false;
@@ -194,11 +186,11 @@ function parseCookies(cookieString) {
     return cookies;
 }
 
-function sendRequest(action, forw = 0, turn = 0) {
+function sendRequest(action, forw = 0, turn = 0, priority=1) {
 
     let time = (new Date()).getTime();
 
-    if(time - last_request_start_time < time_between_two_requests) {
+    if(time - last_request_start_time < time_between_two_requests && priority === 0) {
         return;
     }
 
