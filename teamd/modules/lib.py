@@ -27,7 +27,6 @@ def run_to_balise(cap, Balise, distance):
         img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         markerIds, markerCorners, tvecs = ident_image(img_g)
 
-        print("boucle")
         # try :
         while recherche:
             succes, img = cap.read()
