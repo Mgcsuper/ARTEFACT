@@ -18,7 +18,7 @@ def rotate(angle) :
     # à écrire par chaque groupe
     return M.Tourner_angle(angle)
 
-def run(distance, id) :
+def run(id, distance) :
     return run_to_balise(cap, id, distance)
 
 def getDistance_(id) :
