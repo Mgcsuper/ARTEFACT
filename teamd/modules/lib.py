@@ -2,8 +2,8 @@ import cv2
 import numpy as np
 import time
 
-from Traitement_image import centrageBalise, ident_image
-import bibMoteur as Engine
+from modules.Traitement_image import centrageBalise, ident_image
+import modules.bibMoteur as Engine
 
 M = Engine.MotorDriver()
 
