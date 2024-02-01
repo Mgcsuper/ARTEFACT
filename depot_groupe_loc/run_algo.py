@@ -1,3 +1,4 @@
+import sys
 
 from depot_groupe_loc.Algorithme.cartographie_generique import *
 from depot_groupe_loc.Algorithme.deplacement import *

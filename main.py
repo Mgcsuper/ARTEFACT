@@ -1,8 +1,7 @@
 import cv2
 import sys
 
-sys.path.append('depot_groupe_loc/') 
-from Algorithme.run_algo import *
+from depot_groupe_loc.run_algo import *
 
 sys.path.append('teamd/') 
 from modules.lib import run_to_balise, getDistance
@@ -35,6 +34,7 @@ def detectMarker() :
     markerIds, markerCorners, tvecs = ident_image(img)
 
     return markerIds
+
 
 algo = Algo(rotate, run, getDistance_, detectMarker, my_id, M)
 algo.algosolo()

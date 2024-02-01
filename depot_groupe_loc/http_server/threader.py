@@ -10,9 +10,9 @@ sys.path.append("<Entrer les chemins d'accès des modules à importer>")   """
 #....
 
 #from "<nom du module de détection/contrôle>" import "<nom de la fonction de contrôle et de détection>" as control
-import http_server.http_sender as sender
-import http_server.http_server as hserver
-import http_server.encodings as encodings
+import depot_groupe.http_server.http_sender as sender
+import depot_groupe.http_server.http_server as hserver
+import depot_groupe.http_server.encodings as encodings
 
 my_id = -1
 my_robot = None
