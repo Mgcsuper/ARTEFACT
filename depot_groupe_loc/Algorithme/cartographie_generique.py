@@ -22,9 +22,9 @@ class Carthographie() :
 
     def detection_1_balise(self) :
         ids = self.detectMarker() # détection de balise
+        print(ids)
         if ids is not None :
-            print(ids)
-            for id in ids : 
+            for id in ids[0] : 
                 print(id)
                 if id <= 6 :
                     if not self.balise[id] :
