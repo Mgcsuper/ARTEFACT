@@ -70,19 +70,26 @@ function everyButtonReleased() {
 document.addEventListener("keyup", function (event) {
     if (event.code == 'KeyD') {
         button_d.classList.remove("button-pressed");
-        sendRequest("stop");
+        turn_button = 0
+        sendRequest("custom", forw_button, turn_button);
+
     }
     if (event.code == 'KeyW') {
         button_z.classList.remove("button-pressed");
-        sendRequest("stop");
+        turn_button = 0
+        sendRequest("custom", forw_button, turn_button);
+
     }
     if (event.code == 'KeyS') {
         button_s.classList.remove("button-pressed");
-        sendRequest("stop");
+        forw_button = 0
+        sendRequest("custom", forw_button, turn_button);
+
     }
     if (event.code == 'KeyA') {
         button_q.classList.remove("button-pressed");
-        sendRequest("stop");
+        forw_button = 0
+        sendRequest("custom", forw_button, turn_button);
     }
 });
 
