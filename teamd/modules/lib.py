@@ -23,36 +23,36 @@ def run_to_balise(cap, Balise, distance):
         img_g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         markerIds, markerCorners, tvecs = ident_image(img_g)
 
-        try :
-            while recherche:
-                if markerIds == None:
-                    markerIds = []
-                for i in range(len(markerIds)):
-                    if markerIds[i] == Balise :
-                        dist = np.linalg.norm(tvecs[i]) * 100
-                        mx, my = centrageBalise(markerCorners[i][0], np.shape(img_g)) # mx vertical, my horizontal (entre -1 et 1)
-                        avancer = True
-                        break
-                    else :
-                        avancer = False
-
-                if not avancer :
-                    if 0 < time.time() - tmp < 0.4 : 
-                        M.Stop()
-                    elif 0 < time.time() - tmp : # < 0.5 : 
-                        M.run(0, -30)
-                        tmp = time.time() + temps_rotation
-
+        # try :
+        while recherche:
+            if markerIds == None:
+                markerIds = []
+            for i in range(len(markerIds)):
+                if markerIds[i] == Balise :
+                    dist = np.linalg.norm(tvecs[i]) * 100
+                    mx, my = centrageBalise(markerCorners[i][0], np.shape(img_g)) # mx vertical, my horizontal (entre -1 et 1)
+                    avancer = True
+                    break
                 else :
-                    tmp = time.time() + inertie 
-                    if dist > distance :
-                        M.run(speed, d*(a*my*abs(my) + b*my)/(dist + 20) + 3) # 3 est un léger facteur de correction (speed et turn entre -100 et 100)
-                    else :
-                        recherche = False
+                    avancer = False
+
+            if not avancer :
+                if 0 < time.time() - tmp < 0.4 : 
+                    M.Stop()
+                elif 0 < time.time() - tmp : # < 0.5 : 
+                    M.run(0, -30)
+                    tmp = time.time() + temps_rotation
+
+            else :
+                tmp = time.time() + inertie 
+                if dist > distance :
+                    M.run(speed, d*(a*my*abs(my) + b*my)/(dist + 20) + 3) # 3 est un léger facteur de correction (speed et turn entre -100 et 100)
+                else :
+                    recherche = False
         
-        except :
-            M.Stop()
-            print("erreur")
+        #except :
+        #    M.Stop()
+        #    print("erreur")
 
 
 def getDistance(cap, Balise):
