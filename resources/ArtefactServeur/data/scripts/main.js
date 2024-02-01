@@ -116,9 +116,9 @@ cursor_container.addEventListener("mousemove", function (event) {
             cursor.style.top =  String(cursor_container.offsetTop + event.offsetY - cursor.clientWidth/2) + "px";
             cursor.style.left = String(cursor_container.offsetLeft + event.offsetX - cursor.clientWidth/2) + "px";
 
-            forw = 2* ((cursor_container.clientWidth/2 - event.offsetY) / cursor_container.clientWidth);
+            forw = 100*2* ((cursor_container.clientWidth/2 - event.offsetY) / cursor_container.clientWidth);
 
-            turn = 2* ((cursor_container.clientWidth/2 - event.offsetX) / cursor_container.clientWidth);
+            turn = 100*2* ((cursor_container.clientWidth/2 - event.offsetX) / cursor_container.clientWidth);
         
             console.log(forw + " " + -turn);
 
@@ -146,8 +146,8 @@ document.addEventListener("mousemove", (event) => {
             let angle = Math.atan(y_rel/x_rel);
             let rayon = Math.sqrt(rayon_carre);
 
-            let forw = rayon*Math.sin(angle);
-            let turn = rayon*Math.cos(angle);
+            let forw = 100*Math.sin(angle);
+            let turn = 100*Math.cos(angle);
 
             sendRequest("custom", forw, -turn);
 
