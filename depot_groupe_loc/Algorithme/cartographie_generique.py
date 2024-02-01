@@ -40,10 +40,10 @@ class Carthographie() :
             distance = self.getDistance(10)
         print(10, "OK", distance)
 
-        # tmp = time.time()
-        # while time.time() - tmp < 3 :
-        #     self.M.run(50, 1)
-        # self.M.Stop()
+        tmp = time.time()
+        while time.time() - tmp < 3 :
+            self.M.run(50, 1)
+        self.M.Stop()
 
         self.rayon = distance / 2 # récupérer le rayon du cercle de marker
         self.run(10, self.rayon)
