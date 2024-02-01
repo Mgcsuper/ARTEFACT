@@ -105,7 +105,7 @@ def getDistance(cap, Balise):
     else :
         for i in range(len(markerIds)):
             if markerIds[i] == Balise:
-                return np.linalg.norm(tvecs[i]) * 100
+                return np.linalg.norm(tvecs[i]) * 50
     return -1
 
 
