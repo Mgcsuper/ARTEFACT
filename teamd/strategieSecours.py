@@ -103,7 +103,7 @@ if __name__ == '__main__':
         
     cap = cv2.VideoCapture(0)
     M = MotorDriver()
-    Liste_Balise = [1,3,5]
+    Liste_Balise = [6,2,4]
 
     rayon = 230     # rayon du cercle en cm
 
