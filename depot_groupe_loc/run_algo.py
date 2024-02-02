@@ -113,6 +113,7 @@ class Algo() :
 
 
         setter(state = EN_DEPLACEMENT, current_marker = 0)
+        print(getter(self.id_robot).current_marker)
         self.wait_for_turn() #attendre que le robot avant soit place avant de partir
         self.move_to_next_marker()
         self.go_back(getter(self.id_robot).current_marker, self.rayon)
