@@ -46,7 +46,7 @@ class Carthographie() :
         self.M.Stop()
 
         self.rayon = distance / 2 # récupérer le rayon du cercle de marker
-        self.run(10, self.rayon - 5, True)
+        self.run(10, self.rayon - 5)
         print("end")
 
     def cartographier(self) :

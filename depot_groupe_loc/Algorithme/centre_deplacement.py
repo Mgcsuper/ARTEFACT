@@ -32,7 +32,7 @@ class Deplacement() :
     def avancer_au_milieu(self) :
         distance = self.getDistance(10)
         rayon = distance / 2 # récupérer le rayon du cercle de marker
-        self.run(10, abs(distance - rayon), True)
+        self.run(10, abs(distance - rayon))
 
     def sortie(self, dico_balises, depart, myID, cycles_simultanés) :
         """
@@ -94,4 +94,4 @@ class Deplacement() :
                 date = message.date
                 if time.time() - date >= TEMPS_MORT : #copaing a cessé de répondre depuis plus de TEMPS_MORT secondes...
                     aSurveiller.remove(copaing)
-        self.run(9, 25, True)
+        self.run(9, 25)
