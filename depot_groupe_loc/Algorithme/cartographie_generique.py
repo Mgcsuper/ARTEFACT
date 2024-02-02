@@ -50,8 +50,11 @@ class Carthographie() :
         print("end")
 
     def cartographier(self) :
+        print(0)
         setter(state = EN_DEPLACEMENT)
+        print(1)
         self.avancer_au_milieu()
+        print(2)
         setter(state = SUR_BALISE)
         for _ in range(2) :
             self.rotate(42)
