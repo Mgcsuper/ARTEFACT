@@ -71,7 +71,8 @@ class Algo() :
         self.deplacement.rotate_next_balise(depart, arrivee, self.carte)
         return arrivee
 
-    def move_to_next_marker(self, init_marker):
+    def move_to_next_marker(self):
+        init_marker = getter(self.id_robot).current_marker
         next_maker = self.deplacement.next_balise(init_marker, self.id_robot)
         setter(state = EN_DEPLACEMENT)
         if self.id_robot != 0 : #suppose deja au centre pour la cartographie
@@ -111,11 +112,16 @@ class Algo() :
                     break
 
 
-        setter(state = EN_DEPLACEMENT)
+        setter(state = EN_DEPLACEMENT, current_marker = 0)
         self.wait_for_turn() #attendre que le robot avant soit place avant de partir
-        self.move_to_next_marker(0)
+        self.move_to_next_marker()
         self.go_back(getter(self.id_robot).current_marker, self.rayon)
 
+        for _ in range(3):
+            self.move_to_next_marker()
+
+
+        """
         attendre_pair() # attendre que tous les robots soient place avant de lancer les cycles
         attendre_impair()
 
@@ -123,3 +129,4 @@ class Algo() :
         for j in range(2) :
             derniere_balise = self.next_cycle(j % 2)
         self.deplacement.sortie(self.carte, derniere_balise, self.id_robot, not self.carte["cycles_disjoints"])
+        """
