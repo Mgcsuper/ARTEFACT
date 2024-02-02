@@ -42,7 +42,7 @@ class Carthographie() :
 
         tmp = time.time()
         while time.time() - tmp < 3 :
-            self.M.run(60, 1.5)
+            self.M.run(60, 3)
         self.M.Stop()
 
         self.rayon = distance / 2 # récupérer le rayon du cercle de marker
