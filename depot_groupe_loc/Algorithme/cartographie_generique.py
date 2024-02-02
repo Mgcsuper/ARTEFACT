@@ -12,7 +12,7 @@ class Carthographie() :
         self.balise = [False] * 6 # liste qui détermine si les balises ont été vues ou non
         self.cpt = 0 # compteur de balise
         self.angle = [45, 90, 135, 225, 270, 315] # liste des angles auxquels se trouvent les balises
-        self.carte = {} # dictionnaire qui associe chaque balise à son angle
+        self.carte = {0 : 0, 9 : 140} # dictionnaire qui associe chaque balise à son angle
         self.detectMarker = detectMarker # nécessite une fonction qui prend en argument une caméra et renvoit les ids des marqueurs (cv2.aruco.detectMarkers)
         self.rotate = rotate # nécessite une fonction qui prend en argument un angle et fais tourner le robot de cet angle (algébrique)
         self.getDistance = getDistance # nécessite une fonction qui prend en argument une caméra et un id, et renvoie la distance au marker id

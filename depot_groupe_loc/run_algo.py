@@ -34,7 +34,7 @@ class Algo() :
         self.run = run
         self.getDistance = getDistance
         self.id_robot = id_robot
-        self.carte = {0 : 0, 9 : 140}
+        self.carte = None
         self.cycles_disjoints = None
         self.detectMarker = detectMarker
         self.M = Moteur
