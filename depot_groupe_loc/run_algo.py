@@ -87,6 +87,7 @@ class Algo() :
 
     def algosolo(self) :
         if self.id_robot == 0 :
+            print("init")
             cartographie = Carthographie(self.detectMarker, self.getDistance, self.run, self.rotate, self.M)
             cartographie.cartographier()
             self.carte = cartographie.carte.copy()
