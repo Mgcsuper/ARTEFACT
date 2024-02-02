@@ -66,7 +66,7 @@ class Algo() :
         setter(state = EN_DEPLACEMENT, current_marker = depart, next_marker = arrivee)
         self.deplacement.run_next_balise(depart, self.id_robot)
         setter(current_marker=arrivee, state=SUR_BALISE)
-        self.deplacement.rotate_next_balise(depart, arrivee, self.carte, self.id_robot)
+        self.deplacement.rotate_next_balise(depart, arrivee, self.carte)
         return arrivee
 
     def move_to_init_pos(self):
@@ -74,7 +74,8 @@ class Algo() :
         setter(state = EN_DEPLACEMENT)
         if self.id_robot != 0 : #suppose deja au centre pour la cartographie
             self.deplacement.avancer_au_milieu() # on avance au milieu du cercle avant de chercher la premiere balise
-        self.rotate(angle(self.carte[next_maker], 0))
+        self.deplacement.rotate_next_balise()
+        self.rotate(self.carte[next_maker])
         self.deplacement.run_next_balise(0, self.id_robot)
         setter(state = SUR_BALISE, current_marker = next_maker)
 
