@@ -72,7 +72,7 @@ class Algo() :
         return arrivee
 
     def move_to_next_marker(self):
-        init_marker = getter(self.id_robot).current_marker
+        init_marker = getter(self.id_robot).balise_actuelle
         next_maker = self.deplacement.next_balise(init_marker, self.id_robot)
         setter(state = EN_DEPLACEMENT)
         if self.id_robot != 0 : #suppose deja au centre pour la cartographie
@@ -113,10 +113,9 @@ class Algo() :
 
 
         setter(state = EN_DEPLACEMENT, current_marker = 0)
-        print(getter(self.id_robot).__getattribute__())
         self.wait_for_turn() #attendre que le robot avant soit place avant de partir
         self.move_to_next_marker()
-        self.go_back(getter(self.id_robot).current_marker, self.rayon)
+        self.go_back(getter(self.id_robot).balise_actuelle, self.rayon)
 
         for _ in range(3):
             self.move_to_next_marker()
