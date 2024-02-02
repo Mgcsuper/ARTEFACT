@@ -7,22 +7,24 @@ from depot_groupe_loc.http_server.threader import *
 from depot_groupe_loc.Algorithme.etat import *
 
 def attendre_pair() : 
-    etat_0 = getter(0).etat
-    etat_2 = getter(2).etat
-    etat_4 = getter(4).etat
-    while etat_0 == EN_DEPLACEMENT or etat_2 == EN_DEPLACEMENT or etat_4 == EN_DEPLACEMENT :
-        # attendre que les robots 0, 2 et 4 soient à une balise
-        etat_0 = getter(0).etat
-        etat_2 = getter(2).etat
-        etat_4 = getter(4).etat
+    pass
+    # etat_0 = getter(0).etat
+    # etat_2 = getter(2).etat
+    # etat_4 = getter(4).etat
+    # while etat_0 == EN_DEPLACEMENT or etat_2 == EN_DEPLACEMENT or etat_4 == EN_DEPLACEMENT :
+    #     # attendre que les robots 0, 2 et 4 soient à une balise
+    #     etat_0 = getter(0).etat
+    #     etat_2 = getter(2).etat
+    #     etat_4 = getter(4).etat
 
 def attendre_impair() :
-    etat_1 = getter(1).etat
-    etat_3 = getter(3).etat
-    while etat_1 == EN_DEPLACEMENT or etat_3 == EN_DEPLACEMENT :
-        # attendre que les robots 1 et 3 soient à une balise
-        etat_1 = getter(1).etat
-        etat_3 = getter(3).etat
+    pass
+    # etat_1 = getter(1).etat
+    # etat_3 = getter(3).etat
+    # while etat_1 == EN_DEPLACEMENT or etat_3 == EN_DEPLACEMENT :
+    #     # attendre que les robots 1 et 3 soient à une balise
+    #     etat_1 = getter(1).etat
+    #     etat_3 = getter(3).etat
  
 class Algo() :
 
@@ -87,7 +89,6 @@ class Algo() :
 
     def algosolo(self) :
         if self.id_robot == 0 :
-            print("init")
             cartographie = Carthographie(self.detectMarker, self.getDistance, self.run, self.rotate, self.M)
             cartographie.cartographier()
             self.carte = cartographie.carte.copy()
@@ -95,8 +96,8 @@ class Algo() :
             lien = cartographie.verifier_cycles(self.carte)
             self.carte["cycles_disjoints"] = lien
             set_map(self.carte)
-            while not send_map():
-                pass
+            #while not send_map():
+            #    pass
             print("carte envoyer")
         else :
             while True:
