@@ -121,6 +121,7 @@ class Algo() :
 
         for _ in range(3):
             self.move_to_next_marker()
+            self.move_to_next_marker()
 
 
         """
