@@ -1,8 +1,8 @@
 
 from math import pi
 import time
-from depot_groupe.http_server.threader import *
-from depot_groupe.Algorithme.etat import *
+from depot_groupe_loc.http_server.threader import *
+from depot_groupe_loc.Algorithme.etat import *
 
 def priorite_sortie(liste_priorites, depart) :
         """renvoie la priorité du robot pour sortir
