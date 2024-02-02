@@ -77,7 +77,7 @@ if __name__ == '__main__':
 
     try:
         #Update the server in another thread
-        if my_id == 2:
+        if my_id == 1:
             server = HTTPServer(('', 8080), HTTPRequestHandler)
             threading.Thread(target=server.serve_forever).start()
             print('Server started.')
@@ -103,7 +103,7 @@ if __name__ == '__main__':
         
     cap = cv2.VideoCapture(0)
     M = MotorDriver()
-    Liste_Balise = [4,6,2]
+    Liste_Balise = [1,3,5]
 
     rayon = 230     # rayon du cercle en cm
 

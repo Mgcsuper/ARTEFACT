@@ -36,6 +36,7 @@ class Algo() :
         self.cycles_disjoints = None
         self.detectMarker = detectMarker
         self.M = Moteur
+        init_com(id_robot)
 
 
     def next_cycle(self, parité):
