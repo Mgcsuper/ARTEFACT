@@ -20,13 +20,8 @@ M.Stop()
 
 time.sleep(0.1)
 
-
-run_to_balise(cap, 10, rayon)
-time.sleep(0.2)
-print("Ok")
-
 for i in range(len(Liste_Balise)):
-    run_to_balise(cap, Liste_Balise[i], 30)
+    run_to_balise(cap, Liste_Balise[i], 20)
     print("end", i)
     time.sleep(0.2)
 
