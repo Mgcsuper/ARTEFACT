@@ -79,11 +79,11 @@ def toupie(B_origine, B_depart, B_arrivee, carte) :
 class Deplacement() :
     
     def __init__(self, rotate, run, getDistance) :
-        self.dicoDeplacement = {1:{0:1, 1:3, 3:5, 5:9}, 
-                                2:{0:2, 2:4, 4:6, 6:9}, 
-                                3:{0:3, 3:5, 5:1, 1:9}, 
-                                4:{0:4, 4:6, 6:2, 2:9}, 
-                                5:{0:5, 5:1, 1:3, 3:9}} # dico = {numRobot : {balise 1 : balise à rejoindre après Balise 1, balise 2: ...}}
+        self.dicoDeplacement = {0:{0:1, 1:3, 3:5, 5:9}, 
+                                1:{0:2, 2:4, 4:6, 6:9}, 
+                                2:{0:3, 3:5, 5:1, 1:9}, 
+                                3:{0:4, 4:6, 6:2, 2:9}, 
+                                4:{0:5, 5:1, 1:3, 3:9}} # dico = {numRobot : {balise 1 : balise à rejoindre après Balise 1, balise 2: ...}}
         self.rotate = rotate # nécessite une fonction qui prend en argument un angle et fais tourner le robot de cet angle (algébrique)
         self.run = run # nécessite une fonction qui prend en argument une distance, une caméra et un id de balise, et avance le robot de cette distance (en se dirigeant de préférence vers le marker)
         self.getDistance = getDistance # nécessite une fonction qui prend en argument une caméra et un id, et renvoie la distance au marker id
