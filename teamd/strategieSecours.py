@@ -119,7 +119,7 @@ if __name__ == '__main__':
     print("Ok")
 
     for i in range(len(Liste_Balise)):
-        run_to_balise(cap, Liste_Balise[i], 20)
+        run_to_balise(cap, Liste_Balise[i], 20, True)
         print("end", i)
         time.sleep(0.2)
 
@@ -131,7 +131,7 @@ if __name__ == '__main__':
 
         time.sleep(0.2)
     
-    run_to_balise(cap, 9, 20)
+    run_to_balise(cap, 9, 20, True)
     print("end", 9)
     time.sleep(0.2)
 
