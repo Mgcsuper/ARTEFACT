@@ -24,6 +24,18 @@ let out_of_bounds = true;
 let forw_button = 0;
 let turn_button = 0;
 
+let speed = 80
+let turn_speed = 30
+
+
+let speed_indicator = document.querySelector("#speed-indicator");
+let speed_setter = document.querySelector("#volume");
+
+function changeSpeed(new_speed) {
+    speed_indicator.innerHTML = new_speed;
+    speed = new_speed;
+}
+
 auto.addEventListener("change", function () {
     if(auto.checked) sendRequest("auto");
     else sendRequest("notauto");
@@ -33,28 +45,28 @@ document.addEventListener("keydown", function (event) {
     if (!event.repeat){
         if (event.code == 'KeyD') {
             button_d.classList.add("button-pressed");
-            turn_button = 30
+            turn_button = turn_speed
             sendRequest("custom", forw_button, turn_button);
             
         }
 
         if (event.code == 'KeyW') {
             button_z.classList.add("button-pressed");
-            forw_button = 80
+            forw_button = speed
             sendRequest("custom", forw_button, turn_button);
             
         }
 
         if (event.code == 'KeyS') {
             button_s.classList.add("button-pressed");
-            forw_button = -80
+            forw_button = -speed
             sendRequest("custom", forw_button, turn_button);
             
         }
 
         if (event.code == 'KeyA') {
             button_q.classList.add("button-pressed");
-            turn_button = -30
+            turn_button = -turn_speed
             sendRequest("custom", forw_button, turn_button);
             
         }
@@ -65,6 +77,10 @@ document.addEventListener("keydown", function (event) {
             turn_button = 0
         }
     }
+});
+
+speed_setter.addEventListener("change", (event) => {
+    changeSpeed(speed_setter.value);
 });
 
 function everyButtonReleased() {
@@ -97,94 +113,6 @@ document.addEventListener("keyup", function (event) {
         button_q.classList.remove("button-pressed");
         turn_button = 0
         sendRequest("custom", forw_button, turn_button);
-    }
-});
-
-
-cursor_container.addEventListener("mousedown", function (event) {
-    moving = true;
-});
-
-document.addEventListener("mouseup", function (event) {
-    moving = false;
-
-    // Centrage
-    cursor.style.top =  String(cursor_container.offsetTop + cursor_container.clientWidth/2 - cursor.clientWidth/2) + "px";
-    cursor.style.left = String(cursor_container.offsetLeft + cursor_container.clientHeight/2 - cursor.clientWidth/2) + "px";
-
-    sendRequest("stop");
-
-});
-
-cursor_container.addEventListener("mousemove", function (event) {
-
-    if (moving) {
-
-
-        if(!out_of_bounds) {
-            let turn = 0;
-            let forw = 0;
-
-            cursor.style.top =  String(cursor_container.offsetTop + event.offsetY - cursor.clientWidth/2) + "px";
-            cursor.style.left = String(cursor_container.offsetLeft + event.offsetX - cursor.clientWidth/2) + "px";
-
-            forw = 100*2* ((cursor_container.clientWidth/2 - event.offsetY) / cursor_container.clientWidth);
-
-            turn = 15*2* ((cursor_container.clientWidth/2 - event.offsetX) / cursor_container.clientWidth);
-        
-            console.log(forw + " " + -turn);
-
-            sendRequest("custom", forw, -turn, 0);
-        }
-        
-    }
-});
-
-document.addEventListener("mousemove", (event) => {
-    
-    
-
-    if(moving) {
-        let rayon_max_carre = (cursor_container.clientWidth*cursor_container.clientWidth)/4;
-        let x_rel = event.clientX - (cursor_container.offsetLeft + cursor_container.clientWidth/2);
-        let y_rel = event.clientY - (cursor_container.offsetTop + cursor_container.clientHeight/2);
-        let rayon_carre = x_rel*x_rel + y_rel*y_rel;
-
-        if(rayon_carre > rayon_max_carre) {
-            out_of_bounds = true;
-
-            if(x_rel === 0) x_rel = 0.001;
-
-            let angle = Math.atan(y_rel/x_rel);
-
-            let forw = 100*Math.sin(angle);
-            let turn = 15*Math.cos(angle) ;
-            let signe = -Math.sign(x_rel)  ;
-
-            sendRequest("custom", forw, signe*(-turn), 0);
-
-        } else {
-            out_of_bounds = false;
-        }
-        
-        
-    }
-
-    if(out_of_bounds && moving) {
-
-        let x_rel = event.clientX - (cursor_container.offsetLeft + cursor_container.clientWidth/2);
-        let y_rel = event.clientY - (cursor_container.offsetTop + cursor_container.clientHeight/2);
-
-        if(x_rel === 0) x_rel = 0.001;
-
-        let angle = Math.atan(y_rel/x_rel);
-        let signe = Math.sign(x_rel);
-
-        let rayon_max_carre = (cursor_container.clientWidth*cursor_container.clientWidth)/4;
-
-
-        cursor.style.top =  String(cursor_container.offsetTop + cursor_container.clientWidth/2 + signe*(Math.sqrt(rayon_max_carre) - cursor.clientWidth/2)*Math.sin(angle)) + "px";
-        cursor.style.left = String(cursor_container.offsetLeft + cursor_container.clientWidth/2 + signe*(Math.sqrt(rayon_max_carre) - cursor.clientWidth/2)*Math.cos(angle)) + "px";
     }
 });
 
