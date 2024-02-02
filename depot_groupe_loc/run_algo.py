@@ -34,7 +34,7 @@ class Algo() :
         self.run = run
         self.getDistance = getDistance
         self.id_robot = id_robot
-        self.carte = None
+        self.carte = {10 : 0, 9 : 140}
         self.cycles_disjoints = None
         self.detectMarker = detectMarker
         self.M = Moteur
@@ -77,6 +77,8 @@ class Algo() :
         setter(state = EN_DEPLACEMENT)
         if self.id_robot != 0 : #suppose deja au centre pour la cartographie
             self.deplacement.avancer_au_milieu() # on avance au milieu du cercle avant de chercher la premiere balise
+        print(next_maker)
+        print(self.carte[1])
         angle = self.carte[next_maker] - self.carte[init_marker]
         self.rotate(angle)
         self.deplacement.run(next_maker, 20)

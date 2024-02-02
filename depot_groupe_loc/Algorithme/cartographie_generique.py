@@ -41,23 +41,23 @@ class Carthographie() :
 
         tmp = time.time()
         while time.time() - tmp < 3 :
-            self.M.run(60, 2)
+            self.M.run(60, 2.5)
         self.M.Stop()
 
         self.rayon = distance / 2 # récupérer le rayon du cercle de marker
         self.run(10, self.rayon - 5)
-        print("end")
 
     def cartographier(self) :
         setter(state = EN_DEPLACEMENT)
         self.avancer_au_milieu()
         setter(state = SUR_BALISE)
         for _ in range(2) :
-            self.rotate(45)
+            self.rotate(44)
             for _ in range(3) :
                 self.detection_1_balise()
                 print(self.carte)
                 self.rotate(45)
+            self.rotate(5)
 
     def verifier_cycles(self, dic) :
         """
