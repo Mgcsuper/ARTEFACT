@@ -38,7 +38,6 @@ class Carthographie() :
         distance = self.getDistance(10)
         while distance == -1 :
             distance = self.getDistance(10)
-        print(10, "OK", distance)
 
         tmp = time.time()
         while time.time() - tmp < 3 :
@@ -51,9 +50,7 @@ class Carthographie() :
 
     def cartographier(self) :
         setter(state = EN_DEPLACEMENT)
-        print(1)
         self.avancer_au_milieu()
-        print(2)
         setter(state = SUR_BALISE)
         for _ in range(2) :
             self.rotate(45)

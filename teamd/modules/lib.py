@@ -43,7 +43,6 @@ def run_to_balise(cap, Balise, distance, dir):
             avancer = False
         for i in range(len(markerIds)):
             if markerIds[i] == Balise :
-                print("balise detecte")
                 dist = np.linalg.norm(tvecs[i]) * 50
                 mx, my = centrageBalise(markerCorners[i][0], np.shape(img)) # mx vertical, my horizontal (entre -1 et 1)
                 avancer = True
@@ -56,9 +55,6 @@ def run_to_balise(cap, Balise, distance, dir):
                 tmp = time.time() + temps_rotation
 
         else :
-            print("avance")
-            print(dist)
-            print(mx, my)
             if dist > loin2 and abs(my) < 0.35:
                 inertie = 1.2
             elif dist > loin1 and abs(my) < 0.4:
