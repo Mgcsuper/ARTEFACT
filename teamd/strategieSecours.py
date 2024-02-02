@@ -90,12 +90,14 @@ if __name__ == '__main__':
 
     print('Waiting for my turn to start')
 
+    """
     # Wait for my turn to start
     while not myself.start(): #Only for the 2nd robot (Equipe B)
         print('Not my turn yet')
         # Not my turn yet, ask half a second before asking again
         time.sleep(0.5)
-        
+    """
+    
     print('This is my turn. Starting in 4 seconds.')
     time.sleep(4)
 
