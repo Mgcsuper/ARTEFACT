@@ -1,7 +1,7 @@
 import time
 from depot_groupe_loc.http_server.threader import *
 
-EN_DEPLACEMENT = 0 
+EN_DEPLACEMENT = 0  
 SUR_BALISE = 1
 PROBLEME = 2
 
@@ -12,7 +12,7 @@ class Carthographie() :
         self.balise = [False] * 6 # liste qui détermine si les balises ont été vues ou non
         self.cpt = 0 # compteur de balise
         self.angle = [45, 90, 135, 225, 270, 315] # liste des angles auxquels se trouvent les balises
-        self.carte = {} # dictionnaire qui associe chaque balise à son angle
+        self.carte = {0 : 0, 9 : 140} # dictionnaire qui associe chaque balise à son angle
         self.detectMarker = detectMarker # nécessite une fonction qui prend en argument une caméra et renvoit les ids des marqueurs (cv2.aruco.detectMarkers)
         self.rotate = rotate # nécessite une fonction qui prend en argument un angle et fais tourner le robot de cet angle (algébrique)
         self.getDistance = getDistance # nécessite une fonction qui prend en argument une caméra et un id, et renvoie la distance au marker id
@@ -38,27 +38,26 @@ class Carthographie() :
         distance = self.getDistance(10)
         while distance == -1 :
             distance = self.getDistance(10)
-        print(10, "OK", distance)
 
         tmp = time.time()
         while time.time() - tmp < 3 :
-            self.M.run(50, 1)
+            self.M.run(60, 2.5)
         self.M.Stop()
 
         self.rayon = distance / 2 # récupérer le rayon du cercle de marker
-        self.run(10, self.rayon)
-        print("end")
+        self.run(10, self.rayon - 5)
 
     def cartographier(self) :
         setter(state = EN_DEPLACEMENT)
         self.avancer_au_milieu()
         setter(state = SUR_BALISE)
         for _ in range(2) :
-            self.rotate(42)
+            self.rotate(43)
             for _ in range(3) :
                 self.detection_1_balise()
                 print(self.carte)
-                self.rotate(42)
+                self.rotate(44)
+            self.rotate(10)
 
     def verifier_cycles(self, dic) :
         """

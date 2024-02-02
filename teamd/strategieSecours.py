@@ -77,7 +77,7 @@ if __name__ == '__main__':
 
     try:
         #Update the server in another thread
-        if my_id == 2:
+        if my_id == 1:
             server = HTTPServer(('', 8080), HTTPRequestHandler)
             threading.Thread(target=server.serve_forever).start()
             print('Server started.')
@@ -90,12 +90,14 @@ if __name__ == '__main__':
 
     print('Waiting for my turn to start')
 
+    """
     # Wait for my turn to start
     while not myself.start(): #Only for the 2nd robot (Equipe B)
         print('Not my turn yet')
         # Not my turn yet, ask half a second before asking again
         time.sleep(0.5)
-        
+    """
+    
     print('This is my turn. Starting in 4 seconds.')
     time.sleep(4)
 
@@ -103,14 +105,14 @@ if __name__ == '__main__':
         
     cap = cv2.VideoCapture(0)
     M = MotorDriver()
-    Liste_Balise = [4,6,2]
+    Liste_Balise = [6,2,4]
 
     rayon = 230     # rayon du cercle en cm
 
 
     tmp = time.time()
     while time.time() - tmp < 3 :
-        M.run(50, 1.5)
+        M.run(75, 1.5)
     M.Stop()
 
 
@@ -119,19 +121,19 @@ if __name__ == '__main__':
     print("Ok")
 
     for i in range(len(Liste_Balise)):
-        run_to_balise(cap, Liste_Balise[i], 20)
+        run_to_balise(cap, Liste_Balise[i], 20, True)
         print("end", i)
         time.sleep(0.2)
 
 
         tmp = time.time()
         while time.time() - tmp < 3 :
-            M.run(-50, -1.2)
+            M.run(-60, -1.2)
         M.Stop()
 
         time.sleep(0.2)
     
-    run_to_balise(cap, 9, 20)
+    run_to_balise(cap, 9, 20, True)
     print("end", 9)
     time.sleep(0.2)
 

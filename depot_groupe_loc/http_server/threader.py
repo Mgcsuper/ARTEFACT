@@ -43,9 +43,9 @@ class robot:
 
 def _update(data):
     """Update l'état enregistré du robot lors de la réception d'un message"""
-    if not data["id"] or not data["current"] or not data["next"] or not data["distance"] or not data["date"]:
-        print("Wrong format")
-        return False
+    # if not data["id"] or not data["current"] or not data["next"] or not data["distance"] or not data["date"]:
+    #     print("Wrong format")
+    #     return False
 
     global lock
     global robot_list

@@ -7,7 +7,7 @@ import modules.bibMoteur as Engine
 
 M = Engine.MotorDriver()
 
-def run_to_balise(cap, Balise, distance):
+def run_to_balise(cap, Balise, distance, dir):
     recherche = True
     avancer = False
 
@@ -43,7 +43,6 @@ def run_to_balise(cap, Balise, distance):
             avancer = False
         for i in range(len(markerIds)):
             if markerIds[i] == Balise :
-                print("balise detecte")
                 dist = np.linalg.norm(tvecs[i]) * 50
                 mx, my = centrageBalise(markerCorners[i][0], np.shape(img)) # mx vertical, my horizontal (entre -1 et 1)
                 avancer = True
@@ -56,9 +55,6 @@ def run_to_balise(cap, Balise, distance):
                 tmp = time.time() + temps_rotation
 
         else :
-            print("avance")
-            print(dist)
-            print(mx, my)
             if dist > loin2 and abs(my) < 0.35:
                 inertie = 1.2
             elif dist > loin1 and abs(my) < 0.4:
@@ -66,11 +62,18 @@ def run_to_balise(cap, Balise, distance):
             else :
                 inertie = 0.5
             tmp = time.time() + inertie 
-            if dist > distance :
-                M.run(speed, d*(a*my*abs(my) + b*my)/(dist/2 + 50) + 2) # 2 est un léger facteur de correction (speed et turn entre -100 et 100)
+            if dir :
+                if dist > distance :
+                    M.run(speed, d*(a*my*abs(my) + b*my)/(dist/2 + 50) + 2) # 2 est un léger facteur de correction (speed et turn entre -100 et 100)
+                else :
+                    recherche = False
+                    M.Stop()
             else :
-                recherche = False
-                M.Stop()
+                if dist < distance :
+                    M.run(- speed, d*(a*my*abs(my) + b*my)/(dist/2 + 50) + 2) # 2 est un léger facteur de correction (speed et turn entre -100 et 100)
+                else :
+                    recherche = False
+                    M.Stop()
     
     #except :
     #    M.Stop()

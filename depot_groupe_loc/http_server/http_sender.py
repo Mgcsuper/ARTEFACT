@@ -23,7 +23,7 @@ def _sendEveryone(data : dict, senderNum):
     # Check the response status code
     for i in range(len(response)):
         if response[i] != 200:
-            #print(f'Failed to reach robot {robotList[i][-2:]}')
+            print(f'Failed to reach robot {robotList[i][-2:]}')
 
 def _sendEveryoneMap(data : dict, senderNum):
     """Envoie la carte à tous les autres robots et retourne un bool qui dit si tout le monde l'a reçu."""

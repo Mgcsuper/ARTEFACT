@@ -1,12 +1,8 @@
 
 from math import pi
 import time
-# from depot_groupe.http_server.threader import *
-
-TEMPS_MORT = 10 #secondes
-EN_DEPLACEMENT = 0 
-SUR_BALISE = 1
-PROBLEME = 2
+from depot_groupe_loc.http_server.threader import *
+from depot_groupe_loc.Algorithme.etat import *
 
 def priorite_sortie(liste_priorites, depart) :
         """renvoie la priorité du robot pour sortir
@@ -20,9 +16,10 @@ def priorite_sortie(liste_priorites, depart) :
             int: ordre de priorité, dans l'intervalle [0,4]
         """
         i = 0
-        while depart != liste_priorites[i] :
-            i += 1
-        return i 
+        for i in range(0,5):
+            depart != liste_priorites[i]
+
+        return i
 
 # contenu de attendre_orienter.py
 def angle(A, B) :
@@ -82,11 +79,11 @@ def toupie(B_origine, B_depart, B_arrivee, carte) :
 class Deplacement() :
     
     def __init__(self, rotate, run, getDistance) :
-        self.dicoDeplacement = {1:{0:1, 1:3, 3:5, 5:9}, 
-                                2:{0:2, 2:4, 4:6, 6:9}, 
-                                3:{0:3, 3:5, 5:1, 1:9}, 
-                                4:{0:4, 4:6, 6:2, 2:9}, 
-                                5:{0:5, 5:1, 1:3, 3:9}} # dico = {numRobot : {balise 1 : balise à rejoindre après Balise 1, balise 2: ...}}
+        self.dicoDeplacement = {0:{0:1, 1:3, 3:5, 5:9}, 
+                                1:{0:2, 2:4, 4:6, 6:9}, 
+                                2:{0:3, 3:5, 5:1, 1:9}, 
+                                3:{0:4, 4:6, 6:2, 2:9}, 
+                                4:{0:5, 5:1, 1:3, 3:9}} # dico = {numRobot : {balise 1 : balise à rejoindre après Balise 1, balise 2: ...}}
         self.rotate = rotate # nécessite une fonction qui prend en argument un angle et fais tourner le robot de cet angle (algébrique)
         self.run = run # nécessite une fonction qui prend en argument une distance, une caméra et un id de balise, et avance le robot de cette distance (en se dirigeant de préférence vers le marker)
         self.getDistance = getDistance # nécessite une fonction qui prend en argument une caméra et un id, et renvoie la distance au marker id
@@ -99,6 +96,7 @@ class Deplacement() :
             depart (int): code aruco de la balise où est le robot, 0 pour départ
             num (int): numéro du robot dans l'ordre de départ (le premier a le numéro 1)
         """
+        print("next balise",self.dicoDeplacement[num][depart])
         return self.dicoDeplacement[num][depart]
 
     # reste
@@ -108,12 +106,12 @@ class Deplacement() :
         
     def run_next_balise(self, B_depart, num) :
         id = self.next_balise(B_depart, num)
-        self.run(self.getDistance(id), id)
+        self.run(id, 25)
 
     def avancer_au_milieu(self) :
         distance = self.getDistance(10)
         rayon = distance / 2 # récupérer le rayon du cercle de marker
-        self.run(abs(distance - rayon), 10)
+        self.run(10, abs(distance - rayon))
 
     def sortie(self, dico_balises, depart, myID, cycles_simultanés) :
         """
@@ -175,4 +173,4 @@ class Deplacement() :
                 date = message.date
                 if time.time() - date >= TEMPS_MORT : #copaing a cessé de répondre depuis plus de TEMPS_MORT secondes...
                     aSurveiller.remove(copaing)
-        self.run(self.getDistance(9), 9)
+        self.run(9, 25)
