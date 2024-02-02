@@ -1,7 +1,7 @@
 import time
 from depot_groupe_loc.http_server.threader import *
 
-EN_DEPLACEMENT = 0 
+EN_DEPLACEMENT = 0  
 SUR_BALISE = 1
 PROBLEME = 2
 

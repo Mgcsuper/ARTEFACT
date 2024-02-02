@@ -1,12 +1,8 @@
 
 from math import pi
 import time
-# from depot_groupe.http_server.threader import *
-
-TEMPS_MORT = 10 #secondes
-EN_DEPLACEMENT = 0 
-SUR_BALISE = 1
-PROBLEME = 2
+from depot_groupe.http_server.threader import *
+from depot_groupe.Algorithme.etat import *
 
 def priorite_sortie(liste_priorites, depart) :
         """renvoie la priorité du robot pour sortir
@@ -20,9 +16,10 @@ def priorite_sortie(liste_priorites, depart) :
             int: ordre de priorité, dans l'intervalle [0,4]
         """
         i = 0
-        while depart != liste_priorites[i] :
-            i += 1
-        return i 
+        for i in range(0,5):
+            depart != liste_priorites[i]
+
+        return i
 
 # contenu de attendre_orienter.py
 def angle(A, B) :
@@ -99,6 +96,7 @@ class Deplacement() :
             depart (int): code aruco de la balise où est le robot, 0 pour départ
             num (int): numéro du robot dans l'ordre de départ (le premier a le numéro 1)
         """
+        print("next balise",self.dicoDeplacement[num][depart])
         return self.dicoDeplacement[num][depart]
 
     # reste
@@ -108,12 +106,12 @@ class Deplacement() :
         
     def run_next_balise(self, B_depart, num) :
         id = self.next_balise(B_depart, num)
-        self.run(self.getDistance(id), id)
+        self.run(id, 25)
 
     def avancer_au_milieu(self) :
         distance = self.getDistance(10)
         rayon = distance / 2 # récupérer le rayon du cercle de marker
-        self.run(abs(distance - rayon), 10)
+        self.run(10, abs(distance - rayon))
 
     def sortie(self, dico_balises, depart, myID, cycles_simultanés) :
         """
@@ -175,4 +173,4 @@ class Deplacement() :
                 date = message.date
                 if time.time() - date >= TEMPS_MORT : #copaing a cessé de répondre depuis plus de TEMPS_MORT secondes...
                     aSurveiller.remove(copaing)
-        self.run(self.getDistance(9), 9)
+        self.run(9, 25)

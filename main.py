@@ -7,7 +7,7 @@ sys.path.append('teamd/')
 from modules.lib import run_to_balise, getDistance
 import modules.bibMoteur as Engine
 from modules.Traitement_image import ident_image
-
+ 
 
 my_id = 0 # à changer pour chaque groupe
 cap = cv2.VideoCapture(0)
