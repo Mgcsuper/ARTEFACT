@@ -28,13 +28,6 @@ class Deplacement() :
         return self.dicoDeplacement[num][depart]
 
     # reste
-    def rotate_next_balise(self, B_depart, B_arrivee, carte) :
-        angle = carte[B_arrivee] - carte[B_depart]
-        self.rotate(angle)
-        
-    def run_next_balise(self, B_depart, num) :
-        id = self.next_balise(B_depart, num)
-        self.run(id, 25)
 
     def avancer_au_milieu(self) :
         distance = self.getDistance(10)

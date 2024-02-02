@@ -18,7 +18,10 @@ def rotate(angle) :
     return M.Tourner_angle(angle)
 
 def run(id, distance) :
-    return run_to_balise(cap, id, distance)
+    return run_to_balise(cap, id, distance, True)
+
+def go_back(id, distance):
+    return run_to_balise(cap, id, distance, False)
 
 def getDistance_(id) :
     # à écrire par chaque groupe
@@ -36,5 +39,5 @@ def detectMarker() :
     return markerIds
 
 
-algo = Algo(rotate, run, getDistance_, detectMarker, my_id, M)
+algo = Algo(rotate, run, getDistance_, detectMarker, my_id, M, go_back)
 algo.algosolo()

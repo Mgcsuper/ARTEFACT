@@ -1,7 +1,7 @@
 import sys
 
 from depot_groupe_loc.Algorithme.cartographie_generique import *
-from depot_groupe_loc.Algorithme.deplacement import *
+from depot_groupe_loc.Algorithme.centre_deplacement import *
 
 from depot_groupe_loc.http_server.threader import *
 from depot_groupe_loc.Algorithme.etat import *
@@ -28,7 +28,7 @@ def attendre_impair() :
  
 class Algo() :
 
-    def __init__(self, rotate, run, getDistance, detectMarker, id_robot, Moteur) :
+    def __init__(self, rotate, run, getDistance, detectMarker, id_robot, Moteur, go_back) :
         self.deplacement = Deplacement(rotate, run, getDistance)
         self.rotate = rotate
         self.run = run
@@ -38,6 +38,8 @@ class Algo() :
         self.cycles_disjoints = None
         self.detectMarker = detectMarker
         self.M = Moteur
+        self.rayon = 0
+        self.go_back = go_back
         init_com(id_robot)
 
 
@@ -69,14 +71,14 @@ class Algo() :
         self.deplacement.rotate_next_balise(depart, arrivee, self.carte)
         return arrivee
 
-    def move_to_init_pos(self):
-        next_maker = self.deplacement.next_balise(0, self.id_robot)
+    def move_to_next_marker(self, init_marker):
+        next_maker = self.deplacement.next_balise(init_marker, self.id_robot)
         setter(state = EN_DEPLACEMENT)
         if self.id_robot != 0 : #suppose deja au centre pour la cartographie
             self.deplacement.avancer_au_milieu() # on avance au milieu du cercle avant de chercher la premiere balise
-        self.deplacement.rotate_next_balise()
-        self.rotate(self.carte[next_maker])
-        self.deplacement.run_next_balise(0, self.id_robot)
+        angle = self.carte[next_maker] - self.carte[init_marker]
+        self.rotate(angle)
+        self.deplacement.run(next_maker, 20)
         setter(state = SUR_BALISE, current_marker = next_maker)
 
     def wait_for_turn(self):
@@ -93,6 +95,7 @@ class Algo() :
             cartographie = Carthographie(self.detectMarker, self.getDistance, self.run, self.rotate, self.M)
             cartographie.cartographier()
             self.carte = cartographie.carte.copy()
+            self.rayon = cartographie.rayon
             print(self.carte)
             lien = cartographie.verifier_cycles(self.carte)
             self.carte["cycles_disjoints"] = lien
@@ -110,9 +113,12 @@ class Algo() :
 
         setter(state = EN_DEPLACEMENT)
         self.wait_for_turn() #attendre que le robot avant soit place avant de partir
-        self.move_to_init_pos()
+        self.move_to_next_marker(0)
+        self.go_back(getter(self.id_robot).current_marker, self.rayon)
+
         attendre_pair() # attendre que tous les robots soient place avant de lancer les cycles
         attendre_impair()
+
         derniere_balise = None
         for j in range(2) :
             derniere_balise = self.next_cycle(j % 2)

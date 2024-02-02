@@ -42,7 +42,7 @@ class Carthographie() :
 
         tmp = time.time()
         while time.time() - tmp < 3 :
-            self.M.run(50, 1)
+            self.M.run(60, 1)
         self.M.Stop()
 
         self.rayon = distance / 2 # récupérer le rayon du cercle de marker
@@ -50,7 +50,6 @@ class Carthographie() :
         print("end")
 
     def cartographier(self) :
-        print(0)
         setter(state = EN_DEPLACEMENT)
         print(1)
         self.avancer_au_milieu()
